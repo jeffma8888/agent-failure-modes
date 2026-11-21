@@ -85,7 +85,10 @@ for your question.
    is empty after committing).
 3. `python3 -m pytest tests -q` is green.
 4. `python3 tools/leakscan.py .` is clean - with your private literal list
-   (`.leakscan-private`, gitignored) if you have one.
+   (`.leakscan-private`, gitignored) if you have one. It scans what git would publish
+   (tracked plus untracked, not ignored; `--worktree` walks everything). Exit 2 means
+   the scan proved nothing (unknown flag, missing root, failed self-test, zero files
+   read): never read it as clean.
 5. Commit identity is the repository-local noreply address: check `git config user.email`
    before committing, never rely on a global identity.
 6. If counts changed, `python3 tools/sync_repo_meta.py` prints the repository description;
