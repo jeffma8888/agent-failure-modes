@@ -15,13 +15,17 @@ python3 tools/afm.py from the repository root, python3 "$AFM_ROOT/tools/afm.py" 
   show INC-XXXX [--rule]             print an incident page, or only its rule
   next-id                            the next free id: past every id in tools/corpus.py,
                                      data/incidents.json and origin/main (fetch first)
+  template                           an editable new-incident skeleton: every required
+                                     field (read from tools/build.py), the allowed values,
+                                     the next-id id and where in tools/corpus.py to paste it
 
 `check` prints RANKED CANDIDATES, never a verdict: lexical similarity of a repeat
 and of a near neighbour overlap, so no threshold separates them honestly. Read the
-top pages and decide: same mechanism AND same rule means a recurrence.
+top pages and decide: same mechanism AND same rule means a recurrence. `route`
+SUGGESTS nodes the same lexical way; it never assigns one.
 """
 from __future__ import annotations
-import argparse, ast, json, math, os, re, subprocess, sys
+import argparse, ast, json, math, os, re, subprocess, sys, textwrap
 from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -34,6 +38,9 @@ ROUTE_POOL = 40          # incident hits aggregated per node by `route`
 ROUTE_NODE_WEIGHT = 3.0  # node routing text vs. its incident hits (leave-one-out: tools/eval_afm.py)
 DECISION = "same mechanism AND same rule: add a recurrence to it, else new incident"
 NO_CANDIDATES = "no lexical candidates; that does not prove there is no duplicate"
+ROUTE_CAVEAT = ("Suggestions ranked by word overlap, NOT an assignment: read each node's "
+                "go-here-if and choose by mechanism; if none fits, rephrase the symptom.")
+READ_TOP = 3  # candidate pages to read before deciding (AGENTS.md, write protocol step 2)
 STOP = frozenset("""
 a about above after again against all also am an and any are as at be because been before
 being below between both but by can could did do does doing down during each few for from
@@ -233,6 +240,14 @@ class SourceError(ValueError):
 
 
 INC_ID = re.compile(r"INC-(\d{4})")
+_TREES: dict[str, ast.AST] = {}
+
+
+def _parse(path: str) -> ast.AST:
+    """Parse a source file once per process; never import (run) it."""
+    if path not in _TREES:
+        _TREES[path] = ast.parse(open(path, encoding="utf-8").read(), path)
+    return _TREES[path]
 
 
 def source_ids(path: str) -> list[int]:
@@ -241,7 +256,7 @@ def source_ids(path: str) -> list[int]:
     string starting INC, or that has a "signature" key. Raises SourceError unless the ids
     are literal INC-NNNN strings forming the contiguous sequence INC-0001..INC-N."""
     try:
-        tree = ast.parse(open(path, encoding="utf-8").read(), path)
+        tree = _parse(path)
     except (OSError, SyntaxError, ValueError) as exc:
         raise SourceError(f"cannot read incident ids from {path}: {exc}") from None
     nums: list[int] = []
@@ -303,6 +318,108 @@ def next_id(data: dict, source: str | None = None) -> tuple[str, list[str]]:
     return f"INC-{max(src, built, remote or 0) + 1:04d}", warns
 
 
+# --------------------------------------------------------------------------- template
+
+SCHEMA_NAMES = ("REQUIRED", "OPTIONAL", "SEVERITIES", "STATUSES", "RULE_MAX")
+FIELD_HINTS = {
+    "id": "from next-id; reserves nothing, so fetch and rebase first",
+    "title": "the failure in one line",
+    "date": "the day it happened",
+    "cost": 'honest estimate, e.g. "about 5 hours of silent stall"',
+    "signature": "how you recognise it from the outside",
+    "what": "what happened",
+    "root_cause": "why it happened",
+    "why_hard": "why it was hard to see or to fix",
+    "fix": "what changed",
+    "verification": "what was checked AND what was not",
+}
+
+
+def build_schema(root: str = ROOT) -> dict:
+    """REQUIRED, OPTIONAL, SEVERITIES, STATUSES and RULE_MAX as tools/build.py defines them,
+    read with ast so the template cannot drift from the validator and nothing is executed."""
+    path = os.path.join(root, "tools", "build.py")
+    found = {}
+    try:
+        for node in _parse(path).body:
+            if isinstance(node, ast.Assign):
+                for t in node.targets:
+                    if isinstance(t, ast.Name) and t.id in SCHEMA_NAMES:
+                        found[t.id] = ast.literal_eval(node.value)
+    except (OSError, SyntaxError, ValueError) as exc:
+        raise SourceError(f"cannot read the schema from {path}: {exc}") from None
+    if missing := [n for n in SCHEMA_NAMES if n not in found]:
+        raise SourceError(f"{path}: schema constant(s) {missing} not found as literals")
+    return found
+
+
+def last_batch(source: str) -> tuple[str, int]:
+    """The list named last in `INCIDENTS = A + B + ...` and the line of its closing bracket."""
+    try:
+        tree = _parse(source)
+    except (OSError, SyntaxError, ValueError) as exc:
+        raise SourceError(f"cannot read the incident batches from {source}: {exc}") from None
+    lists, order = {}, []
+    for node in tree.body:
+        target = node.target if isinstance(node, ast.AnnAssign) else (
+            node.targets[0] if isinstance(node, ast.Assign) and len(node.targets) == 1 else None)
+        if not isinstance(target, ast.Name) or node.value is None:
+            continue
+        if isinstance(node.value, ast.List):
+            lists[target.id] = node.value.end_lineno
+        if target.id == "INCIDENTS":
+            names = [n for n in ast.walk(node.value) if isinstance(n, ast.Name)]
+            order = [n.id for n in sorted(names, key=lambda n: (n.lineno, n.col_offset))]
+    name = next((n for n in reversed(order) if n in lists), None)
+    if name is None and "INCIDENTS" in lists:  # a single literal list, no batches
+        name = "INCIDENTS"
+    if name is None:
+        raise SourceError(f"{source}: cannot find the list of incident batches")
+    return name, lists[name]
+
+
+def template(data: dict, nid: str) -> str:
+    """A paste-ready dict literal for a new incident. Placeholders fail the build on purpose."""
+    root = data["root"]
+    schema = build_schema(root)
+    batch, end = last_batch(os.path.join(root, "tools", "corpus.py"))
+    sev = sorted(schema["SEVERITIES"], key=lambda v: SEV_ORDER.get(v, 9))
+    sta = sorted(schema["STATUSES"])
+    classes_with_topics = sorted({k.split("/", 1)[0] for k in data["topics"]})
+    hints = dict(FIELD_HINTS)
+    hints["classes"] = "first entry is the HOME class: it decides where the incident lives"
+    hints["severity"] = " | ".join(sev)
+    hints["status"] = " | ".join(sta) + "; an unshipped fix is open or mitigated, never fixed"
+    hints["rule"] = f"one imperative line, max {schema['RULE_MAX']} characters"
+    values = {"id": nid, "date": "YYYY-MM-DD", "classes": ["CLASS"]}
+    notes = [
+        f"New incident for tools/corpus.py: paste it as the last element of {batch}, before its "
+        f"closing ']' (line {end}), fill every field, then run python3 tools/build.py.",
+        "A repeat of a recorded failure is NOT a new incident: add a dated entry to the canonical's "
+        "`recurrences` instead (afm.py check; AGENTS.md write protocol step 3).",
+        f"Required fields: {', '.join(schema['REQUIRED'])}. Each is a non-empty string except "
+        "classes, a non-empty list. The build rejects every placeholder left below.",
+        "classes: " + ", ".join(data["classes"]),
+        "topic ({class}/{slug}, pick with afm.py route) is required when the home class has topics: "
+        + ", ".join(classes_with_topics),
+        f"Optional: {', '.join(schema['OPTIONAL'])}. Never set recurrence_of on a new record.",
+    ]
+    out = []
+    for note in notes:
+        out += textwrap.wrap(note, 96, initial_indent="# ", subsequent_indent="#   ",
+                             break_on_hyphens=False)
+    out.append("    {")
+    for f in schema["REQUIRED"]:
+        val = json.dumps(values.get(f, ""))
+        hint = f"  # {hints[f]}" if f in hints else ""
+        out.append(f'        "{f}": {val},{hint}')
+        if f == "classes":
+            out.append('        "topic": "CLASS/SLUG",  # required if the home class has topics; else delete')
+    out.append('        # "related": ["INC-XXXX"], "evidence": ["https://... - what it shows"],  # public only')
+    out.append("    },")
+    return "\n".join(out)
+
+
 # --------------------------------------------------------------------------- CLI
 
 def _print_incident(inc: dict, extra: str = "") -> None:
@@ -330,20 +447,26 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("search", help="incidents matching a text")
     p.add_argument("text")
-    p.add_argument("-k", type=positive_int, default=8)
-    p.add_argument("--class", dest="cls")
-    p = sub.add_parser("route", help="catalog nodes for a symptom")
+    p.add_argument("-k", type=positive_int, default=8,
+                   help="number of ranked incidents to print (default: %(default)s)")
+    p.add_argument("--class", dest="cls", help="only incidents in this class")
+    p = sub.add_parser("route", help="catalog nodes for a symptom (a suggestion, not an assignment)")
     p.add_argument("text")
-    p.add_argument("-k", type=positive_int, default=5)
+    p.add_argument("-k", type=positive_int, default=5,
+                   help="number of ranked catalog nodes to print (default: %(default)s)")
     p = sub.add_parser("check", help="candidate duplicates for a draft incident")
     p.add_argument("text")
-    p.add_argument("-k", type=positive_int, default=5)
+    p.add_argument("-k", type=positive_int, default=5,
+                   help="number of ranked candidates to print (default: %(default)s); "
+                        f"read the top {READ_TOP} candidates' pages before deciding")
     p = sub.add_parser("top", help="most-recurrent failures")
-    p.add_argument("-n", type=positive_int, default=20)
+    p.add_argument("-n", type=positive_int, default=20,
+                   help="number of incidents to print (default: %(default)s)")
     p = sub.add_parser("show", help="print an incident page")
     p.add_argument("id")
     p.add_argument("--rule", action="store_true", help="print only the rule")
     sub.add_parser("next-id", help="next free incident id")
+    sub.add_parser("template", help="an editable skeleton for a new incident")
     a = ap.parse_args(argv)
     if a.cmd in ("search", "route", "check") and not tokens(a.text):
         print(f"afm: {a.cmd}: the query has no searchable word (only stopwords, punctuation or "
@@ -366,15 +489,22 @@ def main(argv: list[str] | None = None) -> int:
         nodes = route(data, a.text, a.k)
         if not nodes:
             print("no matching node; start at catalog/README.md")
+            return 0
+        print(ROUTE_CAVEAT)
         for n, r in enumerate(nodes, 1):
-            if r["where"] in data["topics"]:
-                label = data["topics"][r["where"]]["title"]
+            topic = data["topics"].get(r["where"])
+            if topic:
+                label = topic["title"]
             else:
                 meta = data["classes"][r["where"]]
                 label = meta.get("route") or re.split(r"(?<=[.!?])\s+", meta["what"], maxsplit=1)[0]
             ids = f"  hits: {', '.join(r['ids'][:6])}" if r["ids"] else ""
             print(f"{n}. {r['node']}  score {r['score']:.2f}")
             print(f"   {r['where']} - {label}{ids}")
+            if topic:
+                home = len(data["catalog"]["topics"][r["where"]]["incidents"])
+                print(f"   go here if: {topic['go_here_if']}")
+                print(f"   home records: {home}")
         return 0
 
     if a.cmd == "check":
@@ -393,7 +523,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"   signature: {inc['signature']}")
             print(f"   rule: {inc['rule']}")
             print(f"   {inc['file']}")
-        print(f"Read the top pages, then decide - {DECISION}.")
+        print(f"Read the top {min(READ_TOP, len(cands))} candidates' pages (if they are off-topic, refine "
+              f"the query once), then decide - {DECISION}.")
         print('A recurrence is {"date": "YYYY-MM-DD", "note": "max 300 chars"} appended to the '
               "candidate's (canonical) `recurrences` list in tools/corpus.py; then run "
               "python3 tools/build.py.")
@@ -435,6 +566,22 @@ def main(argv: list[str] | None = None) -> int:
         for w in warns:
             print(f"WARNING: {w}", file=sys.stderr)
         return 0
+
+    if a.cmd == "template":
+        try:
+            nid, warns = next_id(data)
+        except SourceError as exc:
+            nid, warns = "INC-NNNN", [f"next-id refused, so the id is a placeholder: {exc}"]
+        try:
+            print(template(data, nid))
+        except SourceError as exc:
+            print(f"afm: template: {exc}", file=sys.stderr)
+            return 2
+        print("reminder: next-id reserves nothing; git fetch origin and rebase before you paste.",
+              file=sys.stderr)
+        for w in warns:
+            print(f"WARNING: {w}", file=sys.stderr)
+        return 2 if nid == "INC-NNNN" else 0
     return 2
 
 

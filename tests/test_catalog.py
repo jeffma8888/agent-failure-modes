@@ -7,7 +7,7 @@ Real-corpus tests run against the actual build output on disk. The budget tests
 a class with many home incidents and no topics cannot fit in one 12 KB node.
 """
 from __future__ import annotations
-import copy, json, os, posixpath, random, re, subprocess, sys
+import ast, copy, json, os, posixpath, random, re, subprocess, sys
 
 import pytest
 
@@ -582,8 +582,18 @@ def test_agents_md_generated_region_matches_corpus(built):
     assert f"- Failure classes: {len(CLASSES)}; topics: {len(TOPICS)}; practices: {len(PRACTICES)}." in region
     for section in ("## Read protocol", "## Write protocol", "## Provenance rules", "## Push checklist"):
         assert section in text
-    for cmd in ("afm.py route", "afm.py search", "afm.py check", "afm.py show", "afm.py top", "afm.py next-id"):
+    for cmd in ("afm.py route", "afm.py search", "afm.py check", "afm.py show", "afm.py top", "afm.py next-id",
+                "afm.py template"):
         assert cmd in text, cmd
+
+
+def test_agents_md_states_the_schema_build_enforces(built):
+    """AGENTS.md lists the required fields and allowed values by hand: pin them to tools/build.py."""
+    text = built["AGENTS.md"]
+    for name in build.REQUIRED:
+        assert re.search(rf"\b{name}\b", text), f"AGENTS.md does not list required field {name!r}"
+    for value in sorted(build.SEVERITIES | build.STATUSES):
+        assert re.search(rf"\b{value}\b", text), f"AGENTS.md does not list allowed value {value!r}"
 
 
 def test_readme_has_the_usage_section(built):
@@ -819,13 +829,16 @@ def _cli(tmp_path, script, *args):
 
 
 AFM_SMOKE = {
-    "help": (["--help"], 0, ["search", "route", "check", "top", "show", "next-id"]),
+    "help": (["--help"], 0, ["search", "route", "check", "top", "show", "next-id", "template"]),
     "search": (["search", "a gate reported green while the tests never ran"], 0, ["INC-", "rule:", "incidents/"]),
     "search-class": (["search", "killed by the timeout", "--class", "stage-timeout", "-k", "3"], 0, ["stage-timeout"]),
     "search-bad-class": (["search", "x", "--class", "no-such-class"], 2, []),
-    "route": (["route", "the step was killed by the wall-clock cap"], 0, ["1. catalog/", "score"]),
+    "route": (["route", "the step was killed by the wall-clock cap"], 0,
+              [afm.ROUTE_CAVEAT, "1. catalog/", "score", "go here if: ", "home records: "]),
+    "route-no-match": (["route", "zzqqwwvv"], 0, ["no matching node"]),
     "check": (["check", "a gate reported green while the tests never ran"], 0,
-              ["1. INC-", "similarity", "NOT a verdict", afm.DECISION]),
+              ["1. INC-", "similarity", "NOT a verdict", afm.DECISION, "Read the top 3 candidates' pages"]),
+    "template": (["template"], 0, ['"id": "INC-', '"rule": ""', "tools/corpus.py"]),
     "top": (["top", "-n", "5"], 0, ["  1. INC-", "  5. INC-"]),
     "show": (["show", "INC-0001"], 0, ["---\nid: INC-0001\n", "**Catalog:** [root](../catalog/README.md)"]),
     "show-rule": (["show", "1", "--rule"], 0, ["INC-0001 ["]),
@@ -876,10 +889,91 @@ def test_afm_cli_smoke(tmp_path, case):
         assert int(nid[4:]) > max(int(i["id"][4:]) for i in INCIDENTS)
         assert "git fetch origin" in r.stderr
     if case == "check-no-candidates":
-        assert "1. INC-" not in r.stdout and "Read the top pages" not in r.stdout
+        assert "1. INC-" not in r.stdout and "Read the top" not in r.stdout
+    if case == "route-no-match":
+        assert afm.ROUTE_CAVEAT not in r.stdout
     if case == "show-rule":
         first = next(i for i in INCIDENTS if i["id"] == "INC-0001")
         assert r.stdout.strip() == f"INC-0001 [{first['severity']}]: {first['rule']}"
+
+
+# --------------------------------------------------------------------------- afm usability: template, -k, route
+
+def _skeleton(text: str) -> dict:
+    body = "\n".join(ln for ln in text.splitlines() if not ln.lstrip().startswith("#"))
+    (rec,) = ast.literal_eval(body.strip())
+    return rec
+
+
+def test_afm_template_carries_build_schema_next_id_and_paste_point(data):
+    nid, _ = afm.next_id(data)
+    text = afm.template(data, nid)
+    rec = _skeleton(text)
+    assert rec["id"] == nid
+    assert [f for f in rec if f != "topic"] == build.REQUIRED  # every required field, in order
+    lines = {ln.split(":", 1)[0].strip(): ln for ln in text.splitlines() if ln.startswith('        "')}
+    assert all(v in lines['"severity"'] for v in build.SEVERITIES)
+    assert all(v in lines['"status"'] for v in build.STATUSES)
+    assert f"max {build.RULE_MAX} characters" in lines['"rule"']
+    for cid in CLASSES:
+        assert cid in text
+    corpus = os.path.join(ROOT, "tools", "corpus.py")
+    src = open(corpus, encoding="utf-8").read().splitlines()
+    last = re.search(r"^INCIDENTS\b.*?(\w+)\s*$", "\n".join(src), re.M).group(1)
+    batch, end = afm.last_batch(corpus)
+    assert batch == last and src[end - 1].strip() == "]"
+    assert f"last element of {batch}" in text and f"(line {end})" in " ".join(text.split())
+
+
+def test_afm_template_placeholders_fail_the_build_until_filled(data):
+    """Two-sided: the raw skeleton is rejected field by field; a filled-in one is accepted."""
+    fx = fixture()
+    nid = f"INC-{len(fx['incidents']) + 1:04d}"
+    raw = _skeleton(afm.template(data, nid))
+    errs = build.validate(fx["incidents"] + [raw], fx["classes"], fx["topics"], fx["practices"])
+    for needle in ("missing required field 'title'", "severity ''", "status ''", "unknown class 'CLASS'",
+                   "YYYY-MM-DD"):
+        assert any(needle in e for e in errs), (needle, errs)
+    filled = {**{f: "filled in" for f in build.TEXT_FIELDS}, "id": nid, "date": "2026-02-02",
+              "classes": ["beta"], "severity": "low", "status": "open", "rule": "Do the filled thing."}
+    assert set(filled) == set(raw) - {"topic"}
+    assert build.validate(fx["incidents"] + [filled], fx["classes"], fx["topics"], fx["practices"]) == []
+
+
+def test_afm_template_cli_keeps_the_skeleton_when_next_id_refuses(data, monkeypatch, capsys):
+    monkeypatch.setattr(afm, "load", lambda: data)
+    monkeypatch.setattr(afm, "next_id", lambda d: (_ for _ in ()).throw(afm.SourceError("missing INC-0002")))
+    assert afm.main(["template"]) == 2
+    out = capsys.readouterr()
+    assert '"id": "INC-NNNN"' in out.out and "missing INC-0002" in out.err
+
+
+@pytest.mark.parametrize("cmd, default", [("search", 8), ("route", 5), ("check", 5)])
+def test_afm_k_help_states_the_default_it_uses(data, monkeypatch, capsys, cmd, default):
+    with pytest.raises(SystemExit) as exc:
+        afm.main([cmd, "--help"])
+    assert exc.value.code == 0
+    assert f"(default: {default})" in " ".join(capsys.readouterr().out.split())
+    seen = []
+    monkeypatch.setattr(afm, "load", lambda: data)
+    monkeypatch.setattr(afm, cmd, lambda d, text, k, *rest: seen.append(k) or [])
+    assert afm.main([cmd, "gate"]) == 0 and seen == [default]
+    assert afm.main([cmd, "gate", "-k", "2"]) == 0 and seen == [default, 2]
+
+
+def test_afm_route_prints_the_caveat_and_each_topic_go_here_if_and_size(data, monkeypatch, capsys):
+    query = "the step was killed by the wall-clock cap"
+    monkeypatch.setattr(afm, "load", lambda: data)
+    assert afm.main(["route", query, "-k", "5"]) == 0
+    out = capsys.readouterr().out
+    assert out.splitlines()[0] == afm.ROUTE_CAVEAT and "NOT an assignment" in afm.ROUTE_CAVEAT
+    nodes = afm.route(data, query, 5)
+    topics = [n["where"] for n in nodes if n["where"] in data["topics"]]
+    assert topics and len(topics) < len(nodes), "query should reach both a topic and a class node"
+    assert out.count("go here if: ") == out.count("home records: ") == len(topics)
+    for key in topics:
+        assert f"   go here if: {data['topics'][key]['go_here_if']}\n" in out
+        assert f"   home records: {len(data['catalog']['topics'][key]['incidents'])}\n" in out
 
 
 # --------------------------------------------------------------------------- sync_repo_meta
@@ -927,10 +1021,33 @@ def test_repo_description_never_exceeds_the_github_cap():
 def test_sync_repo_meta_prints_by_default_and_applies_only_on_request(monkeypatch, capsys):
     calls = []
     monkeypatch.setattr(sync_repo_meta.subprocess, "run", lambda *a, **k: calls.append(a[0]))
+    text = sync_repo_meta.description()
     assert sync_repo_meta.main([]) == 0
-    assert calls == [] and capsys.readouterr().out.strip() == sync_repo_meta.description()
-    assert sync_repo_meta.main(["--apply"]) == 0
-    assert calls == [["gh", "repo", "edit", "--description", sync_repo_meta.description()]]
+    out = capsys.readouterr()
+    assert calls == [] and out.out.strip() == text and "--apply --repo OWNER/NAME" in out.err
+    assert sync_repo_meta.main(["--apply", "--repo", "owner/name"]) == 0
+    assert calls == [["gh", "repo", "edit", "owner/name", "--description", text]]
+
+
+def test_sync_repo_meta_dry_run_names_the_target_it_would_edit(monkeypatch, capsys):
+    calls = []
+    monkeypatch.setattr(sync_repo_meta.subprocess, "run", lambda *a, **k: calls.append(a[0]))
+    assert sync_repo_meta.main(["--repo", "owner/name"]) == 0
+    out = capsys.readouterr()
+    assert calls == [] and out.out.strip() == sync_repo_meta.description()
+    assert "dry run" in out.err and "gh repo edit owner/name" in out.err
+
+
+@pytest.mark.parametrize("argv", [["--apply"], ["--apply", "--repo", "not a repo"],
+                                  ["--repo", "/local/path"], ["--repo", "owner/name/extra"]])
+def test_sync_repo_meta_never_applies_without_a_named_repo(monkeypatch, capsys, argv):
+    """--apply edits external metadata: the target is named, never inferred from a clone's origin."""
+    calls = []
+    monkeypatch.setattr(sync_repo_meta.subprocess, "run", lambda *a, **k: calls.append(a[0]))
+    with pytest.raises(SystemExit) as exc:
+        sync_repo_meta.main(argv)
+    assert exc.value.code == 2 and calls == []
+    assert "OWNER/NAME" in capsys.readouterr().err
 
 
 def test_sync_repo_meta_cli_smoke(tmp_path):
