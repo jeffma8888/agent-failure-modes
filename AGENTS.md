@@ -11,7 +11,8 @@ Every command below runs from the repository root. Elsewhere, set `AFM_ROOT` to 
 - call each tool by path: `python3 "$AFM_ROOT/tools/afm.py" route "..."`; `build.py` and
   `sync_repo_meta.py` work the same way.
 - the scanner takes the checkout as its positional root (there is no `--repo` flag):
-  `python3 "$AFM_ROOT/tools/leakscan.py" "$AFM_ROOT"`.
+  `python3 "$AFM_ROOT/tools/leakscan.py" "$AFM_ROOT"`. A subdirectory root scans its
+  subtree; the private list comes from the repository top.
 - tests: `uv run --directory "$AFM_ROOT" --with pytest python -m pytest tests -q`, or
   `python3 -m pytest tests -q` from the root if pytest is installed. afm.py is stdlib-only.
 
@@ -65,10 +66,10 @@ for your question.
    it decides where the incident lives. The `rule` is one imperative line, max 400 characters.
 5. **Topic.** If the home class has topics (its catalog node shows a Topics table), set
    `"topic": "{class}/{slug}"`. `afm.py route` suggests, it does not assign: read each
-   candidate's go-here-if (route prints it) and choose by mechanism. At most 3 home
-   incidents per topic class may stay at class level. Only a class with more than 22 home
-   incidents has topics; each topic holds 6 to 25 home records (recurrence records count)
-   and is never empty. A new topic is registered in `TOPICS` in `tools/corpus.py` (title max 70,
+   topic's go-here-if or class routing text (route prints them) and choose by mechanism.
+   At most 3 home incidents per topic class may stay at class level. Only a class with
+   more than 22 home incidents has topics; each topic holds 6 to 25 home records
+   (recurrence records count) and is never empty. A new topic is registered in `TOPICS` in `tools/corpus.py` (title max 70,
    go_here_if max 200, rule max 400); the build refuses one that breaks these limits.
 6. **Never** set `recurrence_of` on a new record: it exists for historical duplicates that
    already have an id. It must point at an earlier canonical in the same class and topic.
@@ -96,14 +97,18 @@ for your question.
 2. `python3 tools/build.py` leaves no diff and no untracked file (`git status --porcelain`
    is empty after committing).
 3. `python3 -m pytest tests -q` is green.
-4. `python3 tools/leakscan.py .` is clean. It scans what git would publish (tracked plus
-   untracked, not ignored; `--worktree` walks everything). Read its last line,
-   `clean: no banned tokens in N file(s) scanned under ROOT (...; P public + Q private
-   rules)`: ROOT is your checkout and N is not 0. Exit 2 means the scan proved nothing
-   (unknown flag, missing root, failed self-test, zero files read). Q = 0 means no
-   `.leakscan-private` (gitignored): the scan is structural-only, so say so in your commit
-   or PR verification. The maintainer runs the private gate before publishing; never copy
-   the private list into a clone.
+4. `python3 tools/leakscan.py .` exits 0. It scans what git would publish NOW: index blob
+   and working copy of every tracked file, untracked files not ignored, path names;
+   symlinks as target strings, binaries as raw bytes (counted). NOT history or submodule
+   contents: a leak committed then redacted still ships in the older commit, so rewrite it
+   out and read `git log -p origin/main..` before pushing. Last line: `clean: no banned
+   tokens in N file(s) ... under ROOT (...; P public + Q private rules)`: ROOT is your
+   checkout, N > 0. Exit 2 means the scan proved nothing (bad flag or root, failed git probe
+   or self-test, an unreadable listed file, zero files read, or a `.leakscan-private` that
+   is present but unreadable, invalid or empty). Q = 0 is structural-only (no list at the
+   repository top): say so in your commit or PR verification. The maintainer runs the
+   private gate before publishing; never copy the private list into a clone (a
+   publishable one fails the scan).
 5. Commit identity is the repository-local noreply address: check `git config user.email`
    before committing, never rely on a global identity.
 6. If counts changed, `python3 tools/sync_repo_meta.py` prints the repository description.

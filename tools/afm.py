@@ -38,8 +38,9 @@ ROUTE_POOL = 40          # incident hits aggregated per node by `route`
 ROUTE_NODE_WEIGHT = 3.0  # node routing text vs. its incident hits (leave-one-out: tools/eval_afm.py)
 DECISION = "same mechanism AND same rule: add a recurrence to it, else new incident"
 NO_CANDIDATES = "no lexical candidates; that does not prove there is no duplicate"
-ROUTE_CAVEAT = ("Suggestions ranked by word overlap, NOT an assignment: read each node's "
-                "go-here-if and choose by mechanism; if none fits, rephrase the symptom.")
+ROUTE_CAVEAT = ("Suggestions ranked by word overlap, NOT an assignment: read topic "
+                "go-here-if or class routing text and choose by mechanism; if none fits, "
+                "rephrase the symptom.")
 READ_TOP = 3  # candidate pages to read before deciding (AGENTS.md, write protocol step 2)
 STOP = frozenset("""
 a about above after again against all also am an and any are as at be because been before

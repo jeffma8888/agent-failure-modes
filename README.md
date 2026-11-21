@@ -104,7 +104,7 @@ If you have hit a failure that generalises and does not fit any existing class, 
 
 ```
 python3 tools/build.py          # rebuild everything from tools/corpus.py
-python3 tools/leakscan.py .     # scan what git would publish for banned tokens (root is the argument)
+python3 tools/leakscan.py .     # scan what git would publish now (not history) for banned tokens
 python3 -m pytest tests/        # run the invariants
 python3 tools/afm.py --help     # query the corpus
 python3 tools/sync_repo_meta.py # print the repository description computed from the corpus
