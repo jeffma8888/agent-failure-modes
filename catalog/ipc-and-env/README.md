@@ -8,7 +8,7 @@ The loop breaks on its runtime environment rather than its logic: a rotated sock
 
 **You are probably here if:** Every step fails the same way, code unchanged: stale socket, expired or cached credential, missing or inherited env var, wrong PATH, HOME or runtime, or sleep.
 
-22 incidents filed here (22 occurrences); 14 more filed elsewhere are also tagged ipc-and-env.
+22 incidents filed here (22 occurrences); 15 more filed elsewhere are also tagged ipc-and-env.
 
 ## Incidents
 
@@ -98,9 +98,10 @@ The 7 entries below are listed by title only so this node stays under 12 KB. Ope
 
 ## Also tagged ipc-and-env
 
-14 incidents filed under another home class also carry this class. Listed by the node where they live:
+15 incidents filed under another home class also carry this class. Listed by the node where they live:
 
 - [concurrency](../concurrency/README.md): INC-0011, INC-0305, INC-0558
+- [tooling-paths/tool-defaults-not-target](../tooling-paths/tool-defaults-not-target.md): INC-0307, INC-0673
 - [tooling-paths/tree-lacks-what-job-needs](../tooling-paths/tree-lacks-what-job-needs.md): INC-0181, INC-0188
 - [delegation](../delegation/README.md): INC-0017
 - [delegation/order-collides-with-rule-or-guard](../delegation/order-collides-with-rule-or-guard.md): INC-0270
@@ -109,7 +110,6 @@ The 7 entries below are listed by title only so this node stays under 12 KB. Ope
 - [observability/misleading-metrics-and-status](../observability/misleading-metrics-and-status.md): INC-0053
 - [observability/missing-or-unverifiable-receipts](../observability/missing-or-unverifiable-receipts.md): INC-0036
 - [tooling-paths/sandbox-refuses-allowed-target](../tooling-paths/sandbox-refuses-allowed-target.md): INC-0094
-- [tooling-paths/tool-defaults-not-target](../tooling-paths/tool-defaults-not-target.md): INC-0307
 - [tooling-paths/zsh-expansion-surprises](../tooling-paths/zsh-expansion-surprises.md): INC-0248
 
 ## Practices touching this class

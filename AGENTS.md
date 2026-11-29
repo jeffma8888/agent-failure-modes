@@ -17,7 +17,7 @@ Every command below runs from the repository root. Elsewhere, set `AFM_ROOT` to 
   `python3 -m pytest tests -q` from the root if pytest is installed. afm.py is stdlib-only.
 
 <!-- BEGIN GENERATED: agents-stats -->
-- Incidents: 637 (595 canonical, 42 recurrence records, 0 dated repeat entries, 637 occurrences in total).
+- Incidents: 674 (632 canonical, 42 recurrence records, 25 dated repeat entries, 699 occurrences in total).
 - Failure classes: 18; topics: 54; practices: 5.
 - Highest occurrence count: 10 (INC-0274).
 <!-- END GENERATED: agents-stats -->
