@@ -485,7 +485,12 @@ def test_n1_odd_path_is_one_escaped_record(repo):
 
 def test_n2_git_missing_and_git_failing_are_labelled_apart(repo, base):
     d, ceiling = repo
-    r = run(d, ceiling=ceiling, PATH="")
+    r = run(d, ceiling=ceiling, PATH="")  # inside a work tree: refuse (E1), never degrade
+    assert r.returncode == 2 and "git unavailable" in r.stderr, r.stdout + r.stderr
+    assert not said_clean(r.stdout)
+    plain = os.path.join(base, "plain")
+    write(Path(plain, "notes.md"), CLEAN)
+    r = run(plain, ceiling=base, PATH="")  # no repository anywhere: a walk is honest
     assert r.returncode == 0 and "git unavailable" in r.stdout, r.stdout + r.stderr
     bad = os.path.join(base, "bad.gitconfig")
     write(Path(bad), "[core\n")  # git refuses to start: not the same as "not a repository"
@@ -494,3 +499,40 @@ def test_n2_git_missing_and_git_failing_are_labelled_apart(repo, base):
     assert "git publish set" in run(d, ceiling=ceiling).stdout
     r = run(d, "--worktree", ceiling=ceiling, GIT_CONFIG_GLOBAL=bad)  # the escape hatch works
     assert r.returncode == 0 and "--worktree" in r.stdout, r.stdout + r.stderr
+
+
+# E1/E2 (re-verification): missing git never passes an unread index; a file that
+# replaces a submodule checkout is what `git add -A` would publish.
+
+def test_e1_missing_git_inside_a_repo_cannot_pass_a_staged_leak(repo):
+    d, ceiling = repo
+    write(Path(d, "notes.md"), LEAK)
+    git(d, "add", "notes.md")
+    write(Path(d, "notes.md"), CLEAN)  # redacted on disk, still leaking in the index
+    assert run(d, ceiling=ceiling).returncode == 1
+    r = run(d, ceiling=ceiling, PATH="")
+    assert r.returncode == 2 and not said_clean(r.stdout), r.stdout + r.stderr
+    r = run(d, "--worktree", ceiling=ceiling, PATH="")  # explicit hygiene walk still runs
+    assert r.returncode == 0 and "--worktree" in r.stdout, r.stdout + r.stderr
+
+
+@pytest.mark.parametrize("kind", ["file", "symlink"])
+def test_e2_working_replacement_of_a_gitlink_is_scanned(repo, kind):
+    d, ceiling = repo
+    child = os.path.join(d, "child")
+    write(Path(child, "inner.md"), CLEAN)
+    git(child, "init", "-q")
+    git(child, "add", ".")
+    git(child, "-c", "user.name=t", "-c", "user.email=t" + "@" + "t.invalid", "commit", "-qm", "c")
+    git(d, "add", "child")
+    r = run(d, ceiling=ceiling)
+    assert r.returncode == 0 and "1 submodule(s) not scanned" in r.stdout, r.stdout
+    subprocess.run(["rm", "-rf", child], check=True)
+    if kind == "file":
+        write(Path(child), LEAK)
+    else:
+        os.symlink("/Users/" + "someone/secret", child)
+    r = run(d, ceiling=ceiling)
+    assert r.returncode == 1 and "child" in r.stdout, r.stdout + r.stderr
+    assert "0 submodule(s) not scanned" in r.stdout, r.stdout
+

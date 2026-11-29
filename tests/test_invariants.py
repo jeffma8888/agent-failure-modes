@@ -96,10 +96,11 @@ def test_every_class_has_at_least_one_incident():
 
 def test_incident_content_has_no_banned_tokens():
     """The scanner enforces this on files - assert it against the source of truth too."""
+    rules = rules_for(ROOT)  # once: each call probes git, and this loop runs ~5,000 times
     for inc in INCIDENTS:
         for field in ("title", "signature", "what", "root_cause", "why_hard",
                       "fix", "verification", "rule"):
-            hits = scan_text(inc[field], rules_for(ROOT))
+            hits = scan_text(inc[field], rules)
             assert not hits, f"{inc['id']} field {field!r} leaked: {hits}"
 
 

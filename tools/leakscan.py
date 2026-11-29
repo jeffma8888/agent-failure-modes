@@ -177,6 +177,21 @@ def text_views(data: bytes) -> tuple[list[str], bool]:
             data.decode("utf-16-le", "ignore"), data.decode("utf-16-be", "ignore")], True
 
 
+def dotgit_above(root: str) -> str | None:
+    """The first .git entry at or above root, stopping where git discovery stops
+    (GIT_CEILING_DIRECTORIES); None if there is none. Needs no git binary."""
+    ceilings = {os.path.realpath(c) for c in
+                os.environ.get("GIT_CEILING_DIRECTORIES", "").split(os.pathsep) if c}
+    d = os.path.realpath(root)
+    while True:
+        if os.path.lexists(os.path.join(d, ".git")):
+            return os.path.join(d, ".git")
+        parent = os.path.dirname(d)
+        if parent == d or parent in ceilings:
+            return None
+        d = parent
+
+
 def git_top(root: str) -> tuple[str | None, str]:
     """(repository top, why) for root. top None means walk; why says which case.
 
@@ -187,7 +202,13 @@ def git_top(root: str) -> tuple[str | None, str]:
         p = subprocess.run(["git", "-C", root, "rev-parse", "--is-inside-work-tree"],
                            capture_output=True, text=True)
     except OSError as exc:
-        return None, f"git unavailable ({type(exc).__name__}), cannot list what git would publish"
+        if marker := dotgit_above(root):
+            # A walk cannot read the index, so a staged leak would pass: refuse, never degrade.
+            raise ScanError(f"git unavailable ({type(exc).__name__}) but {root!r} is inside a git "
+                            f"work tree ({marker!r}): the index cannot be read, so a default scan "
+                            f"would miss staged content - install git, or pass --worktree for a "
+                            f"hygiene-only walk that is not a publication scan")
+        return None, f"git unavailable ({type(exc).__name__}), not inside a git work tree"
     if p.returncode != 0:
         if "not a git repository" in p.stderr:
             return None, "not a git work tree"
@@ -312,7 +333,20 @@ def scan_git(root: str, top: str, rules: list) -> Scan:
         s.path_name(rel)
         modes = {m for m, _o in ents}
         if GITLINK in modes:
-            s.submodules += 1
+            # Only the gitlink object (a commit id) is skipped. A regular file or symlink now
+            # standing at that path is what `git add -A` would stage, so it is scanned.
+            try:
+                wt = read_entry(top, rel)
+            except OSError as exc:
+                s.errors.append((rel, f"working-tree replacement of a submodule unreadable "
+                                      f"({exc.strerror or exc})"))
+                continue
+            if wt is None:  # a checked-out (or absent) submodule: contents not scanned
+                s.submodules += 1
+                continue
+            s.content(rel, [wt[0]])
+            s.scanned += 1
+            s.links += wt[1]
             continue
         if not modes <= FILE_MODES | LINK_MODES:
             s.errors.append((rel, f"unsupported index mode {', '.join(sorted(modes))}"))

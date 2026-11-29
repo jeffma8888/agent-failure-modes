@@ -103,7 +103,7 @@ for your question.
    contents: a leak committed then redacted still ships in the older commit, so rewrite it
    out and read `git log -p origin/main..` before pushing. Last line: `clean: no banned
    tokens in N file(s) ... under ROOT (...; P public + Q private rules)`: ROOT is your
-   checkout, N > 0. Exit 2 means the scan proved nothing (bad flag or root, failed git probe
+   checkout, N > 0, and it says `git publish set` (a walk is hygiene, never the gate). Exit 2 means the scan proved nothing (bad flag or root, failed git probe
    or self-test, an unreadable listed file, zero files read, or a `.leakscan-private` that
    is present but unreadable, invalid or empty). Q = 0 is structural-only (no list at the
    repository top): say so in your commit or PR verification. The maintainer runs the
