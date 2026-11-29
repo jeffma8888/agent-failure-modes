@@ -8,18 +8,19 @@ Usable output, prior evidence or completion state is lost or left inaccessible. 
 
 **You are probably here if:** An interruption or edit loses output or prior evidence, or reviewed or completed work stays blocked or looks unfinished behind a hold or stale state.
 
-15 incidents filed here (16 occurrences); 19 more filed elsewhere are also tagged checkpoint.
+15 incidents filed here (17 occurrences); 20 more filed elsewhere are also tagged checkpoint.
 
 ## Incidents
 
 This class has no topics, so this node is the leaf. Ordered by occurrences, then severity, then id.
 
 ### [INC-0516](../../incidents/INC-0516-backlog-rows-stayed-open-after-their-fixes-merged-so-the-bac.md) - Backlog rows stayed open after their fixes merged, so the backlog no longer showed what was done
-- occurrences 2, severity low, status mitigated
+- occurrences 3, severity low, status mitigated
 - **Signature:** The backlog lists as open rows whose fixes are already on the main line.
 - **Rule:** Update a backlog row status with the merge commit at the time its fix merges, so the backlog stays the record of what is done.
 - **Recurrences:**
   - 2026-11-26 - An approval was already in the review log, but the document header still called the same revision a draft. A later reviewer noticed the split; update the visible status in the same change that records approval.
+  - 2026-11-29 - For four days a folder index showed outdated statuses for two documents: status had been changed in each document and never in the index. A third-round reviewer found it. Keep one status source, or update every copy in the same change and compare the copies by script.
 
 ### [INC-0006](../../incidents/INC-0006-checkpoint-first-a-killed-step-that-already-wrote-its-output.md) - Checkpoint-first: a killed step that already wrote its output still counts
 - occurrences 1, severity medium, status fixed
@@ -93,15 +94,15 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 
 ## Also tagged checkpoint
 
-19 incidents filed under another home class also carry this class. Listed by the node where they live:
+20 incidents filed under another home class also carry this class. Listed by the node where they live:
 
 - [identity-and-keying/approval-names-wrong-commit](../identity-and-keying/approval-names-wrong-commit.md): INC-0164, INC-0175, INC-0261
+- [false-green/verified-a-different-target](../false-green/verified-a-different-target.md): INC-0284, INC-0686
 - [stage-timeout/work-outgrows-enforced-timeouts](../stage-timeout/work-outgrows-enforced-timeouts.md): INC-0002, INC-0025
 - [tooling-paths/chain-ran-on-after-failure](../tooling-paths/chain-ran-on-after-failure.md): INC-0050, INC-0294
 - [delegation/stalled-behind-one-owner-or-decision](../delegation/stalled-behind-one-owner-or-decision.md): INC-0277
 - [detector-fail-closed](../detector-fail-closed/README.md): INC-0034
 - [false-green/green-but-cases-never-ran](../false-green/green-but-cases-never-ran.md): INC-0258
-- [false-green/verified-a-different-target](../false-green/verified-a-different-target.md): INC-0284
 - [identity-and-keying](../identity-and-keying/README.md): INC-0341
 - [identity-and-keying/replacement-record-malformed](../identity-and-keying/replacement-record-malformed.md): INC-0279
 - [observability/misleading-metrics-and-status](../observability/misleading-metrics-and-status.md): INC-0605

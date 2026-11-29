@@ -8,7 +8,7 @@ The planned scope, contract or claim does not match what the work can actually d
 
 **You are probably here if:** Work cannot run, lands in the wrong place or proves less than claimed; check conflicting requirements, missing prerequisites, wrong scope or unchecked callers.
 
-124 incidents filed here (132 occurrences); 61 more filed elsewhere are also tagged spec-and-scope.
+134 incidents filed here (152 occurrences); 65 more filed elsewhere are also tagged spec-and-scope.
 
 ## Topics
 
@@ -16,15 +16,15 @@ n = occurrences: incidents filed in the topic plus their repeats.
 
 | Topic | Go here if | n | Link |
 |---|---|---|---|
-| Claims or instructions say more than the evidence supports | A question is already answered, a diagnosis is only conditional, a value has no source, or a landing summary claims more work than the author delivered. | 20 | [claims-outrun-available-evidence](claims-outrun-available-evidence.md) |
-| Requirements, units, or hard limits cannot hold together | A duration exceeds its cap, a count has no unit, a complete identity cannot fit the transport, or a validator rejects a value its producer must emit. | 19 | [requirements-and-limits-collide](requirements-and-limits-collide.md) |
-| A cited baseline, count, line, or digest no longer matches its source | A baseline, count, citation, finding, or ruling no longer matches its source; moved or signed bytes differ, or review re-reads unchanged ranges and misses the actual delta. | 17 | [records-drift-or-lose-provenance](records-drift-or-lose-provenance.md) |
+| Claims or instructions say more than the evidence supports | A question is already answered, a diagnosis is only conditional, a value has no source, or a landing summary claims more work than the author delivered. | 27 | [claims-outrun-available-evidence](claims-outrun-available-evidence.md) |
+| Requirements, units, or hard limits cannot hold together | A duration exceeds its cap, a count has no unit, a complete identity cannot fit the transport, or a validator rejects a value its producer must emit. | 22 | [requirements-and-limits-collide](requirements-and-limits-collide.md) |
+| A cited baseline, count, line, or digest no longer matches its source | A baseline, count, citation, finding, or ruling no longer matches its source; moved or signed bytes differ, or review re-reads unchanged ranges and misses the actual delta. | 21 | [records-drift-or-lose-provenance](records-drift-or-lose-provenance.md) |
+| Green tests omit or misstate required behavior | A named parameter is untested, moved files vanish from a run, coverage summarizes a tier, an oracle pins the wrong detail, or static gates miss a unit regression. | 16 | [tests-do-not-prove-the-contract](tests-do-not-prove-the-contract.md) |
 | Work lands under the wrong owner, path, or write boundary | A task needs unowned files, a brief forbids a required output, a file is never collected, tools disagree on ownership, or a rule covers a whole commit instead of its affected files. | 15 | [wrong-owner-path-or-scope](wrong-owner-path-or-scope.md) |
 | Framework behavior contradicts the design or test | The framework transforms input before a check, swallows a refusal, adds unexpected defaults, makes an undeclared request, or loses behavior when a component is replaced. | 14 | [framework-contract-assumptions](framework-contract-assumptions.md) |
 | Instructions fail a gate or omit the required operation | A gate cannot pass after its preceding step, a required command or parameter is unavailable, a tool exceeds promised effects, a runner cannot reach a check, or cleanup only seeds and leaves old rows. | 13 | [instructions-tools-cannot-follow](instructions-tools-cannot-follow.md) |
-| Green tests omit or misstate required behavior | A named parameter is untested, moved files vanish from a run, coverage summarizes a tier, an oracle pins the wrong detail, or static gates miss a unit regression. | 13 | [tests-do-not-prove-the-contract](tests-do-not-prove-the-contract.md) |
-| A planned step cannot run because its prerequisite is missing | A row needs data, types, a callable seam, a component, or approval that arrives later; pressure grows to invent a stub or weaken the contract. | 11 | [missing-or-late-prerequisites](missing-or-late-prerequisites.md) |
-| A local fix leaves sibling cases or callers broken | A fix leaves sibling payloads or callers using old arguments, state, or commands; a second defect remains, or a tiny conflict hides inconsistent automatically merged code. | 8 | [fix-misses-related-consumers](fix-misses-related-consumers.md) |
+| A planned step cannot run because its prerequisite is missing | A row needs data, types, a callable seam, a component, or approval that arrives later; pressure grows to invent a stub or weaken the contract. | 12 | [missing-or-late-prerequisites](missing-or-late-prerequisites.md) |
+| A local fix leaves sibling cases or callers broken | A fix leaves sibling payloads or callers using old arguments, state, or commands; a second defect remains, or a tiny conflict hides inconsistent automatically merged code. | 10 | [fix-misses-related-consumers](fix-misses-related-consumers.md) |
 
 ## Class-level incidents
 
@@ -42,26 +42,27 @@ Filed in this class but in none of its topics.
 
 ## Also tagged spec-and-scope
 
-61 incidents filed under another home class also carry this class. Listed by the node where they live:
+65 incidents filed under another home class also carry this class. Listed by the node where they live:
 
-- [delegation/brief-or-plan-left-a-gap](../delegation/brief-or-plan-left-a-gap.md): INC-0087, INC-0098, INC-0135, INC-0331
+- [delegation/brief-or-plan-left-a-gap](../delegation/brief-or-plan-left-a-gap.md): INC-0087, INC-0098, INC-0135, INC-0331, INC-0678
+- [false-green/oracle-or-claim-written-from-memory](../false-green/oracle-or-claim-written-from-memory.md): INC-0057, INC-0061, INC-0234, INC-0694
 - [false-green/real-page-or-response-wrong-behind-green](../false-green/real-page-or-response-wrong-behind-green.md): INC-0241, INC-0265, INC-0272, INC-0275
 - [stage-timeout/timeout-policy-and-lifecycle-boundaries](../stage-timeout/timeout-policy-and-lifecycle-boundaries.md): INC-0107, INC-0111, INC-0124, INC-0355
 - [stage-timeout/timing-models-and-critical-path](../stage-timeout/timing-models-and-critical-path.md): INC-0187, INC-0312, INC-0345, INC-0348
 - [stage-timeout/work-outgrows-enforced-timeouts](../stage-timeout/work-outgrows-enforced-timeouts.md): INC-0003, INC-0004, INC-0308, INC-0333
 - [vcs-destruction](../vcs-destruction/README.md): INC-0044, INC-0045, INC-0065, INC-0101
 - [false-green/check-satisfied-by-unrelated-cause](../false-green/check-satisfied-by-unrelated-cause.md): INC-0193, INC-0287, INC-0642
-- [false-green/oracle-or-claim-written-from-memory](../false-green/oracle-or-claim-written-from-memory.md): INC-0057, INC-0061, INC-0234
 - [identity-and-keying/replacement-record-malformed](../identity-and-keying/replacement-record-malformed.md): INC-0130, INC-0157, INC-0182
 - [test-isolation/passes-warm-fails-clean](../test-isolation/passes-warm-fails-clean.md): INC-0110, INC-0297, INC-0299
 - [checkpoint](../checkpoint/README.md): INC-0160, INC-0268
+- [concurrency](../concurrency/README.md): INC-0066, INC-0700
 - [detector-fail-closed](../detector-fail-closed/README.md): INC-0052, INC-0366
 - [false-green/proxy-artifact-cited-as-evidence](../false-green/proxy-artifact-cited-as-evidence.md): INC-0315, INC-0658
 - [identity-and-keying/key-is-a-proxy](../identity-and-keying/key-is-a-proxy.md): INC-0149, INC-0359
 - [observability/clock-labels-without-clock-evidence](../observability/clock-labels-without-clock-evidence.md): INC-0274, INC-0350
 - [tooling-paths/valid-alone-fails-in-host](../tooling-paths/valid-alone-fails-in-host.md): INC-0090, INC-0171
-- [concurrency](../concurrency/README.md): INC-0066
 - [delegation/reviewer-not-independent-or-free](../delegation/reviewer-not-independent-or-free.md): INC-0337
+- [detector-fail-open/wrong-parser-or-pattern](../detector-fail-open/wrong-parser-or-pattern.md): INC-0690
 - [false-green/count-or-total-computed-wrong](../false-green/count-or-total-computed-wrong.md): INC-0323
 - [false-green/mutation-witness-proves-less](../false-green/mutation-witness-proves-less.md): INC-0336
 - [false-green/verified-a-different-target](../false-green/verified-a-different-target.md): INC-0035

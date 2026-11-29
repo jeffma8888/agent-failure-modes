@@ -432,6 +432,16 @@ One rule per incident, ordered by severity then id.
 - **[INC-0673 / medium]** In scratch copies or anyone else's tree, call an interpreter by explicit absolute path, never a bare name a shim may answer, and compare the tree before and after every step called read-only; deleting what it created proves nothing alone: only a comparison against a fresh export shows the tree is restored, and even that does not show the run touched nothing outside it.
 - **[INC-0674 / medium]** Make every verifier exit nonzero on any failure or mismatch, and prove it with a planted failure before citing its exit status; in a report, call a result an assertion only if a failing value would turn the run red, and label everything else as observed output.
 - **[INC-0675 / medium]** Reject unknown flags, nonexistent scan roots and zero-file scans; report the examined file count and loaded rule count before accepting a clean safety gate.
+- **[INC-0677 / medium]** When a finding is quantified over every row, close it only on a complete per-row table produced under a written test, and have the reviewer rule on that table; the instances a review lists are samples of the scope, never the scope.
+- **[INC-0678 / medium]** Before sweeping a per-row property, list every place the document makes that kind of promise about a row (acceptance, exit tests, verification or test-level assignments) and sweep all of them; read each row together with the test level the document assigns to it.
+- **[INC-0680 / medium]** After any revision, diff old against new for removed words in every acceptance line and exit test, and compare each changed clause with the source requirement it traces to; neither a change in length nor a check that added text is sourced shows that a condition survived.
+- **[INC-0681 / medium]** Before accepting a test as sufficient evidence of closure, compare the population it covers with the one the source requirement names (every, all, none), and require coverage of the full stated population.
+- **[INC-0683 / medium]** Before reporting a pass, compare the check's exact predicate with the requirement, test the required relationship rather than an easier substitute, and state the predicate actually tested.
+- **[INC-0684 / medium]** Bound each parser, assertion, or count to its intended section before matching entries; test that an identical row elsewhere has no effect, and inspect sibling checks for the same fault when it is found.
+- **[INC-0689 / medium]** Evaluate and identify every supplied instance of a repeatable option, or reject repetition explicitly; verify that each requested group has a corresponding result.
+- **[INC-0694 / medium]** Treat a reviewer's suggested fix as unreviewed text: before forwarding it, apply it to a copy, hold it to the same checks as the author's text (its sources, decisions reserved elsewhere, inherited gates), and send any conflict to both reviewer and author for a ruling.
+- **[INC-0695 / medium]** Paste the report itself into the final message, verify the recipient-visible payload rather than accepting a send confirmation as proof of its contents, and retain any referenced file until the reader confirms receipt.
+- **[INC-0697 / medium]** Track a never-run write brief as pending; close the thread or cancel the brief before a target's status changes, and if it has already edited the target, restore the protected bytes from version control and append the new material with a script that proves both parts are unchanged.
 - **[INC-0046 / low]** In any script that writes externally, order every fallible local step first and every external write last, and dry-run the WHOLE script end to end against scratch copies before the real run, not just its hardest step.
 - **[INC-0047 / low]** In ordered rewrite lists (sed scripts, replacement files, routing tables) put specific rules before general ones, and verify on the OUTPUT, not on the rules.
 - **[INC-0048 / low]** Never cite an identifier produced by a step that has not returned yet. If call B needs a value from call A, B goes in a later block and quotes what A actually returned.
@@ -683,6 +693,21 @@ One rule per incident, ordered by severity then id.
 - **[INC-0671 / low]** Resolve every cross-reference into a corpus with that corpus's own lookup (check, search or show) and read the record before using the id; never carry an id from one repository's numbering into another unresolved.
 - **[INC-0672 / low]** Make every pre-commit scrub load the leak guard's own pattern source, run it before staging and fail closed when it cannot load; fix a leak found in an unpushed head by amending that head alone, never by a later commit.
 - **[INC-0676 / low]** Mark a repeat only after comparing the candidate and canonical for the same mechanism AND the same preventing rule; topic membership or lexical similarity alone never establishes recurrence.
+- **[INC-0679 / low]** Before choosing a dependency edge, compare the gates each candidate would add to downstream rows and milestones against the current graph, considering only candidates that satisfy the prerequisite.
+- **[INC-0682 / low]** Derive capacity-based milestone durations by dividing each milestone's item count by the plan's stated delivery rate, never by feel, and recalculate whenever either input changes.
+- **[INC-0685 / low]** Keep added punctuation outside verbatim quotes and verify the complete text inside each pair of quotation marks against a contiguous span of the source.
+- **[INC-0686 / low]** Rerun every reported check after the last edit and report only that run's output; output captured before any later write describes a different artifact, however small the edit.
+- **[INC-0687 / low]** Pass dash-led search patterns via the search tool's explicit pattern option; treat an option error as a failed check, not as zero matches.
+- **[INC-0688 / low]** Read the current target and diff after a failed patch before retrying; reconcile any writes already made and verify the completed change appears exactly once.
+- **[INC-0690 / low]** Treat a lexical router's first hit as a candidate: read the topic's admission criterion and compare it with the record's mechanism before assigning the topic.
+- **[INC-0691 / low]** Search for duplicates once per mechanism using short symptom wording rather than the whole draft, and read the plausible catalog matches before deciding that no precedent exists.
+- **[INC-0692 / low]** Compare every factual clause of a generalized record with its source row before validating and remove any claim the row does not state, such as an unstated consequence: a rewrite may drop detail but never add it.
+- **[INC-0693 / low]** Watch the exact paths of the expected checkpoint files instead of monitoring an entire folder that the watcher's owner also writes to.
+- **[INC-0696 / low]** Recover the author's report and include its open questions before sending the next reviewer's brief.
+- **[INC-0698 / low]** Open the backing artifacts for evidence used to justify a confidence grade, and assess the grade on the support you can verify rather than counting an inaccessible artifact as corroboration.
+- **[INC-0699 / low]** Name the step that produced each reported result, and reread the note against the actual tool output to separate what the tool printed from what you derived independently.
+- **[INC-0700 / low]** Read briefs in the required order, resolve any overriding instructions before acting on either brief, and issue governed reads in a later block.
+- **[INC-0701 / low]** Fetch and search the entire current source page before stating that particular text is absent.
 
 ## Practices
 

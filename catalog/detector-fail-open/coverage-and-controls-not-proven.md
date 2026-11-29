@@ -6,9 +6,16 @@
 
 **Rule:** Prove intended checker scope with explicit baseline, collected-target and per-observation evidence plus known-bad and known-good controls; require known events to be observed, distinguish empty results from failed collection and scan the full publishable range before accepting silence.
 
-10 incidents, 10 occurrences. Ordered by occurrences, then severity, then id.
+11 incidents, 12 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
+
+### [INC-0675](../../incidents/INC-0675-a-leak-scanner-reported-clean-after-an-option-was-mistaken-f.md) - A leak scanner reported clean after an option was mistaken for a nonexistent scan root
+- occurrences 2, severity medium, status fixed
+- **Signature:** A scanner exits zero and reports clean for a nonexistent root after examining zero files and loading zero private rules.
+- **Rule:** Reject unknown flags, nonexistent scan roots and zero-file scans; report the examined file count and loaded rule count before accepting a clean safety gate.
+- **Recurrences:**
+  - 2026-11-27 - A pre-commit scan reported no hits after reading an empty diff even though three paths had changed. The preceding diff summary exposed the zero coverage; the follow-up rule required an input count before trusting a clean scan.
 
 ### [INC-0596](../../incidents/INC-0596-an-observer-recorded-zero-denied-connects-while-it-also-miss.md) - An observer recorded zero denied connects while it also missed the server's database connect, so zero denied proved nothing
 - occurrences 1, severity high, status mitigated
@@ -50,12 +57,12 @@
 - **Signature:** Cases that were meant to be excluded from a run executed anyway.
 - **Rule:** List the collected files before a filtered run and stop if any excluded file is still collected
 
-### [INC-0675](../../incidents/INC-0675-a-leak-scanner-reported-clean-after-an-option-was-mistaken-f.md) - A leak scanner reported clean after an option was mistaken for a nonexistent scan root
-- occurrences 1, severity medium, status fixed
-- **Signature:** A scanner exits zero and reports clean for a nonexistent root after examining zero files and loading zero private rules.
-- **Rule:** Reject unknown flags, nonexistent scan roots and zero-file scans; report the examined file count and loaded rule count before accepting a clean safety gate.
-
 ### [INC-0504](../../incidents/INC-0504-a-branch-scrubbed-a-local-path-in-a-later-commit-and-a-range.md) - A branch scrubbed a local path in a later commit, and a range scan found it still in history
 - occurrences 1, severity low, status mitigated
 - **Signature:** The final tree passes a leak scan, and a scan of every commit of the range does not.
 - **Rule:** Scan every commit of a range, not only the final tree, before merging anything that will be pushed; a scrub in a later commit does not clean history.
+
+### [INC-0691](../../incidents/INC-0691-whole-draft-duplicate-queries-missed-three-precedents-that-s.md) - Whole-draft duplicate queries missed three precedents that shorter symptom queries and bounded reads found
+- occurrences 1, severity low, status mitigated
+- **Signature:** Whole-draft duplicate queries produce noisy hits; short queries about the mechanism and targeted catalog reads identify closer precedents.
+- **Rule:** Search for duplicates once per mechanism using short symptom wording rather than the whole draft, and read the plausible catalog matches before deciding that no precedent exists.

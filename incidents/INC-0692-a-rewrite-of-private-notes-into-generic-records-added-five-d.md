@@ -1,0 +1,48 @@
+---
+id: INC-0692
+title: A rewrite of private notes into generic records added five details that the source rows do not contain
+date: 2026-11-27
+classes: [spec-and-scope]
+severity: low
+status: mitigated
+topic: spec-and-scope/claims-outrun-available-evidence
+occurrences: 1
+---
+
+# INC-0692 - A rewrite of private notes into generic records added five details that the source rows do not contain
+
+**Catalog:** [root](../catalog/README.md) / [spec-and-scope](../catalog/spec-and-scope/README.md) / [Claims or instructions say more than the evidence supports](../catalog/spec-and-scope/claims-outrun-available-evidence.md)
+
+**Cost:** Five unsupported details in the first draft of a set of generic records, found and removed on a re-read against the source rows.
+
+## Signature - how you recognise it
+
+A generic record states a detail, for example a consequence, that reads naturally but cannot be pointed to in the row it was written from.
+
+## What happened
+
+A curator rewrote rows of a private log into generic records. The first draft contained five details that were not in the source rows, for example a consequence nobody had stated. The curator re-read each record against its row, found the five, and removed them with edits that assert exactly one match.
+
+## Root cause
+
+The drafted records included factual claims that could not be traced to their source rows.
+
+## Why it was hard to see
+
+A plausible detail can read as part of the source even when the row does not state it; only comparing the factual clauses with that row tests support.
+
+## Fix
+
+Each record was re-read against its source row and the five details were removed with assert-one-match edits. Rule adopted: a rewrite may drop detail but never add it.
+
+## Verification
+
+Checked: the curator re-read each record against its row and removed five details. Not stated in the input: any comparison of the final records with their rows by a second reader.
+
+## Transferable rule
+
+> Compare every factual clause of a generalized record with its source row before validating and remove any claim the row does not state, such as an unstated consequence: a rewrite may drop detail but never add it.
+
+## Related
+
+[INC-0645](./INC-0645-the-agent-taught-its-own-testability-choice-a-query-function.md) [INC-0647](./INC-0647-a-paraphrase-that-added-a-motive-to-a-ruled-out-role-type-ha.md)

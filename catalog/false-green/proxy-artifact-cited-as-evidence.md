@@ -6,7 +6,7 @@
 
 **Rule:** Cite only evidence that directly establishes the claimed fact: open the artifact and check it holds what it claims (digests, bodies, byte equality, a runtime result), retain it, and copy every id or value verbatim from the output of the call that produced it, after that call has returned.
 
-10 incidents, 12 occurrences. Ordered by occurrences, then severity, then id.
+11 incidents, 13 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -62,3 +62,8 @@
 - occurrences 1, severity low, status mitigated
 - **Signature:** A recorded SHA has the tool-produced prefix but a hand-added suffix that does not match the real commit.
 - **Rule:** Never lengthen, shorten or retype a SHA by hand; every SHA in a record is a verbatim copy of tool output at the length shown. For a different length, obtain that form from git before writing the record.
+
+### [INC-0699](../../incidents/INC-0699-a-review-log-sentence-made-an-author-s-separate-comparison-s.md) - A review-log sentence made an author's separate comparison sound like checker output
+- occurrences 1, severity low, status open
+- **Signature:** A note makes a result sound like tool output even though a separate comparison produced it.
+- **Rule:** Name the step that produced each reported result, and reread the note against the actual tool output to separate what the tool printed from what you derived independently.

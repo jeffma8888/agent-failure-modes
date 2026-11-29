@@ -19,9 +19,9 @@ A gate's verdict does not come from the work it vouches for. Green while cases n
 
 **Ask:** Did this verdict come from exercising the exact target with checks that distinguish its real defects from setup failures, or from unrun cases, unrelated signals, defaults or proxy evidence?
 
-**Incidents:** 133 filed here, 66 more from other classes tagged with it. **Catalog node:** [catalog/false-green/](catalog/false-green/README.md)
+**Incidents:** 136 filed here, 77 more from other classes tagged with it. **Catalog node:** [catalog/false-green/](catalog/false-green/README.md)
 
-**Topics:** [A negative, absence or presence check passed for an unrelated reason](catalog/false-green/check-satisfied-by-unrelated-cause.md) (12), [A reported count, total or ledger does not match what ran](catalog/false-green/count-or-total-computed-wrong.md) (7), [The gate was green but the cases it vouches for never executed](catalog/false-green/green-but-cases-never-ran.md) (15), [A mutant or red-first witness does not prove what it is named for](catalog/false-green/mutation-witness-proves-less.md) (14), [A test oracle, locator or review claim came from memory, not source](catalog/false-green/oracle-or-claim-written-from-memory.md) (15), [An artifact that looks like evidence was cited but proves no fact](catalog/false-green/proxy-artifact-cited-as-evidence.md) (12), [Tests pass but the real page, status or session is wrong](catalog/false-green/real-page-or-response-wrong-behind-green.md) (12), [A red, blocked or failing result came from setup or environment](catalog/false-green/red-for-the-wrong-reason.md) (14), [A gate verdict came from a wrapper, pipe, chain or last line](catalog/false-green/step-failed-but-gate-passed.md) (12), [A test stays green with the behavior removed or broken](catalog/false-green/test-cannot-see-the-defect.md) (11), [Verified a shortcut, a part or an old revision instead of what ships](catalog/false-green/verified-a-different-target.md) (11)
+**Topics:** [A negative, absence or presence check passed for an unrelated reason](catalog/false-green/check-satisfied-by-unrelated-cause.md) (13), [A reported count, total or ledger does not match what ran](catalog/false-green/count-or-total-computed-wrong.md) (9), [The gate was green but the cases it vouches for never executed](catalog/false-green/green-but-cases-never-ran.md) (15), [A mutant or red-first witness does not prove what it is named for](catalog/false-green/mutation-witness-proves-less.md) (14), [A test oracle, locator or review claim came from memory, not source](catalog/false-green/oracle-or-claim-written-from-memory.md) (16), [An artifact that looks like evidence was cited but proves no fact](catalog/false-green/proxy-artifact-cited-as-evidence.md) (13), [Tests pass but the real page, status or session is wrong](catalog/false-green/real-page-or-response-wrong-behind-green.md) (12), [A red, blocked or failing result came from setup or environment](catalog/false-green/red-for-the-wrong-reason.md) (14), [A gate verdict came from a wrapper, pipe, chain or last line](catalog/false-green/step-failed-but-gate-passed.md) (12), [A test stays green with the behavior removed or broken](catalog/false-green/test-cannot-see-the-defect.md) (11), [Verified a shortcut, a part or an old revision instead of what ships](catalog/false-green/verified-a-different-target.md) (12)
 
 ## stage-timeout
 
@@ -63,7 +63,7 @@ Independent agents or sessions contend for one shared resource - a rate-limited 
 
 **Ask:** How many live agents share this one resource right now, and what happens to the one you are waiting on when a second appears?
 
-**Incidents:** 19 filed here, 17 more from other classes tagged with it. **Catalog node:** [catalog/concurrency/](catalog/concurrency/README.md)
+**Incidents:** 20 filed here, 17 more from other classes tagged with it. **Catalog node:** [catalog/concurrency/](catalog/concurrency/README.md)
 
 ## vcs-destruction
 
@@ -79,9 +79,9 @@ Delegated work misfires at the handoff between lead and worker. The brief leaves
 
 **Ask:** Does this handoff name verified inputs, the deliverable and scope, an allowed execution path, a free independent worker and a checked completion signal, rather than assume any of them?
 
-**Incidents:** 48 filed here, 25 more from other classes tagged with it. **Catalog node:** [catalog/delegation/](catalog/delegation/README.md)
+**Incidents:** 51 filed here, 28 more from other classes tagged with it. **Catalog node:** [catalog/delegation/](catalog/delegation/README.md)
 
-**Topics:** [The brief or plan left a gap the worker fell through](catalog/delegation/brief-or-plan-left-a-gap.md) (8), [Teammates finished on disk; the reply never came or went unnoticed](catalog/delegation/finished-on-disk-no-reply.md) (8), [A record is guessed or stale, or lives only in a message or worktree](catalog/delegation/guessed-or-stale-id-name-path.md) (6), [Your order collided with a tool rule, permission ceiling, guard or pin](catalog/delegation/order-collides-with-rule-or-guard.md) (8), [The reviewer or runner you named was not independent or not free](catalog/delegation/reviewer-not-independent-or-free.md) (9), [Parallel work stalls behind one busy owner, open decision or slot cap](catalog/delegation/stalled-behind-one-owner-or-decision.md) (7)
+**Topics:** [The brief or plan left a gap the worker fell through](catalog/delegation/brief-or-plan-left-a-gap.md) (12), [Teammates finished on disk; the reply never came or went unnoticed](catalog/delegation/finished-on-disk-no-reply.md) (9), [A record is guessed or stale, or lives only in a message or worktree](catalog/delegation/guessed-or-stale-id-name-path.md) (6), [Your order collided with a tool rule, permission ceiling, guard or pin](catalog/delegation/order-collides-with-rule-or-guard.md) (8), [The reviewer or runner you named was not independent or not free](catalog/delegation/reviewer-not-independent-or-free.md) (10), [Parallel work stalls behind one busy owner, open decision or slot cap](catalog/delegation/stalled-behind-one-owner-or-decision.md) (7)
 
 ## detector-fail-open
 
@@ -89,9 +89,9 @@ A monitor or safety check silently never fires: a wrong regex flavor, the wrong 
 
 **Ask:** Have you fed this detector a known-bad sample and watched it fire, AND a known-good sample and watched it stay silent?
 
-**Incidents:** 33 filed here, 21 more from other classes tagged with it. **Catalog node:** [catalog/detector-fail-open/](catalog/detector-fail-open/README.md)
+**Incidents:** 35 filed here, 21 more from other classes tagged with it. **Catalog node:** [catalog/detector-fail-open/](catalog/detector-fail-open/README.md)
 
-**Topics:** [The checker ran but its target coverage is unproven](catalog/detector-fail-open/coverage-and-controls-not-proven.md) (10), [A broken guard implementation still appears valid](catalog/detector-fail-open/guard-defaults-and-negative-controls.md) (6), [Syntax matching accepts decoys or rejects valid forms](catalog/detector-fail-open/syntax-shapes-and-benign-decoys.md) (7), [A parser or pattern reads the wrong evidence](catalog/detector-fail-open/wrong-parser-or-pattern.md) (10)
+**Topics:** [The checker ran but its target coverage is unproven](catalog/detector-fail-open/coverage-and-controls-not-proven.md) (12), [A broken guard implementation still appears valid](catalog/detector-fail-open/guard-defaults-and-negative-controls.md) (6), [Syntax matching accepts decoys or rejects valid forms](catalog/detector-fail-open/syntax-shapes-and-benign-decoys.md) (7), [A parser or pattern reads the wrong evidence](catalog/detector-fail-open/wrong-parser-or-pattern.md) (13)
 
 ## detector-fail-closed
 
@@ -99,7 +99,7 @@ A monitor or check fires when it should not: it reports a correct artifact as br
 
 **Ask:** Before acting on this check's accusation, have you verified the ACCUSATION against the primary source - and could the check's own normalisation, base path or parser be the thing that disagrees?
 
-**Incidents:** 15 filed here, 5 more from other classes tagged with it. **Catalog node:** [catalog/detector-fail-closed/](catalog/detector-fail-closed/README.md)
+**Incidents:** 17 filed here, 5 more from other classes tagged with it. **Catalog node:** [catalog/detector-fail-closed/](catalog/detector-fail-closed/README.md)
 
 ## stale-module
 
@@ -107,7 +107,7 @@ Running code or recorded instructions do not match the current source and ruling
 
 **Ask:** Which source version and current ruling does this process or record reflect, and do its paths, exports, lists and baseline match the version actually used?
 
-**Incidents:** 8 filed here, 5 more from other classes tagged with it. **Catalog node:** [catalog/stale-module/](catalog/stale-module/README.md)
+**Incidents:** 9 filed here, 5 more from other classes tagged with it. **Catalog node:** [catalog/stale-module/](catalog/stale-module/README.md)
 
 ## checkpoint
 
@@ -115,7 +115,7 @@ Usable output, prior evidence or completion state is lost or left inaccessible. 
 
 **Ask:** Before interruption, editing or a hold, what usable output and prior bytes are preserved, and how will completed or reviewed work stay identifiable and able to proceed under the actual rules?
 
-**Incidents:** 15 filed here, 19 more from other classes tagged with it. **Catalog node:** [catalog/checkpoint/](catalog/checkpoint/README.md)
+**Incidents:** 15 filed here, 20 more from other classes tagged with it. **Catalog node:** [catalog/checkpoint/](catalog/checkpoint/README.md)
 
 ## tooling-paths
 
@@ -123,9 +123,9 @@ The shell or tool layer betrays you: command substitution runs inside a string y
 
 **Ask:** Will any character in this string be interpreted rather than stored, and from what directory does this tool actually resolve paths?
 
-**Incidents:** 75 filed here, 31 more from other classes tagged with it. **Catalog node:** [catalog/tooling-paths/](catalog/tooling-paths/README.md)
+**Incidents:** 78 filed here, 32 more from other classes tagged with it. **Catalog node:** [catalog/tooling-paths/](catalog/tooling-paths/README.md)
 
-**Topics:** [A helper or runner reads your argument as a different kind or name](catalog/tooling-paths/argument-read-as-other-kind.md) (10), [A shell chain ran on after a failed step, or a refusal sank safe steps](catalog/tooling-paths/chain-ran-on-after-failure.md) (8), [An edit anchor or text match hit different bytes than you meant](catalog/tooling-paths/edit-or-match-hit-wrong-bytes.md) (9), [A relative path or link resolves from a different root than assumed](catalog/tooling-paths/path-resolves-from-wrong-root.md) (6), [Sandbox cannot resolve or authorize the target you actually meant](catalog/tooling-paths/sandbox-refuses-allowed-target.md) (6), [The tool's own resolution or defaults, not the target, caused it](catalog/tooling-paths/tool-defaults-not-target.md) (13), [The checkout or dependency tree you ran in lacks what the job needs](catalog/tooling-paths/tree-lacks-what-job-needs.md) (7), [Code valid alone fails in the host runtime, module form or generator](catalog/tooling-paths/valid-alone-fails-in-host.md) (8), [zsh reads your variable differently: colon modifier, word split, array](catalog/tooling-paths/zsh-expansion-surprises.md) (8)
+**Topics:** [A helper or runner reads your argument as a different kind or name](catalog/tooling-paths/argument-read-as-other-kind.md) (12), [A shell chain ran on after a failed step, or a refusal sank safe steps](catalog/tooling-paths/chain-ran-on-after-failure.md) (10), [An edit anchor or text match hit different bytes than you meant](catalog/tooling-paths/edit-or-match-hit-wrong-bytes.md) (10), [A relative path or link resolves from a different root than assumed](catalog/tooling-paths/path-resolves-from-wrong-root.md) (7), [Sandbox cannot resolve or authorize the target you actually meant](catalog/tooling-paths/sandbox-refuses-allowed-target.md) (6), [The tool's own resolution or defaults, not the target, caused it](catalog/tooling-paths/tool-defaults-not-target.md) (13), [The checkout or dependency tree you ran in lacks what the job needs](catalog/tooling-paths/tree-lacks-what-job-needs.md) (7), [Code valid alone fails in the host runtime, module form or generator](catalog/tooling-paths/valid-alone-fails-in-host.md) (8), [zsh reads your variable differently: colon modifier, word split, array](catalog/tooling-paths/zsh-expansion-surprises.md) (10)
 
 ## test-isolation
 
@@ -143,9 +143,9 @@ The signal you trust hides the truth: an outcome flag masks a chronically over-b
 
 **Ask:** Are you reading a distribution or a single number, a delta or a lifetime average - and could the measurement itself be denied?
 
-**Incidents:** 46 filed here, 58 more from other classes tagged with it. **Catalog node:** [catalog/observability/](catalog/observability/README.md)
+**Incidents:** 46 filed here, 59 more from other classes tagged with it. **Catalog node:** [catalog/observability/](catalog/observability/README.md)
 
-**Topics:** [Timestamp labels disagree with the actual clock](catalog/observability/clock-labels-without-clock-evidence.md) (16), [A reassuring signal contradicts the underlying evidence](catalog/observability/misleading-metrics-and-status.md) (15), [Missing evidence keeps findings unverified](catalog/observability/missing-or-unverifiable-receipts.md) (14)
+**Topics:** [Timestamp labels disagree with the actual clock](catalog/observability/clock-labels-without-clock-evidence.md) (17), [A reassuring signal contradicts the underlying evidence](catalog/observability/misleading-metrics-and-status.md) (15), [Missing evidence keeps findings unverified](catalog/observability/missing-or-unverifiable-receipts.md) (20)
 
 ## spec-and-scope
 
@@ -153,9 +153,9 @@ The planned scope, contract or claim does not match what the work can actually d
 
 **Ask:** Do the planned scope, prerequisites, limits and tool behavior agree with each other and current evidence, and do the changed callers and tests cover every required behavior?
 
-**Incidents:** 124 filed here, 61 more from other classes tagged with it. **Catalog node:** [catalog/spec-and-scope/](catalog/spec-and-scope/README.md)
+**Incidents:** 134 filed here, 65 more from other classes tagged with it. **Catalog node:** [catalog/spec-and-scope/](catalog/spec-and-scope/README.md)
 
-**Topics:** [Claims or instructions say more than the evidence supports](catalog/spec-and-scope/claims-outrun-available-evidence.md) (20), [A local fix leaves sibling cases or callers broken](catalog/spec-and-scope/fix-misses-related-consumers.md) (8), [Framework behavior contradicts the design or test](catalog/spec-and-scope/framework-contract-assumptions.md) (14), [Instructions fail a gate or omit the required operation](catalog/spec-and-scope/instructions-tools-cannot-follow.md) (13), [A planned step cannot run because its prerequisite is missing](catalog/spec-and-scope/missing-or-late-prerequisites.md) (11), [A cited baseline, count, line, or digest no longer matches its source](catalog/spec-and-scope/records-drift-or-lose-provenance.md) (17), [Requirements, units, or hard limits cannot hold together](catalog/spec-and-scope/requirements-and-limits-collide.md) (19), [Green tests omit or misstate required behavior](catalog/spec-and-scope/tests-do-not-prove-the-contract.md) (13), [Work lands under the wrong owner, path, or write boundary](catalog/spec-and-scope/wrong-owner-path-or-scope.md) (15)
+**Topics:** [Claims or instructions say more than the evidence supports](catalog/spec-and-scope/claims-outrun-available-evidence.md) (27), [A local fix leaves sibling cases or callers broken](catalog/spec-and-scope/fix-misses-related-consumers.md) (10), [Framework behavior contradicts the design or test](catalog/spec-and-scope/framework-contract-assumptions.md) (14), [Instructions fail a gate or omit the required operation](catalog/spec-and-scope/instructions-tools-cannot-follow.md) (13), [A planned step cannot run because its prerequisite is missing](catalog/spec-and-scope/missing-or-late-prerequisites.md) (12), [A cited baseline, count, line, or digest no longer matches its source](catalog/spec-and-scope/records-drift-or-lose-provenance.md) (21), [Requirements, units, or hard limits cannot hold together](catalog/spec-and-scope/requirements-and-limits-collide.md) (22), [Green tests omit or misstate required behavior](catalog/spec-and-scope/tests-do-not-prove-the-contract.md) (16), [Work lands under the wrong owner, path, or write boundary](catalog/spec-and-scope/wrong-owner-path-or-scope.md) (15)
 
 ## identity-and-keying
 
@@ -165,4 +165,4 @@ An identifier or claim binds data, approval or ownership to the wrong object or 
 
 **Incidents:** 37 filed here, 20 more from other classes tagged with it. **Catalog node:** [catalog/identity-and-keying/](catalog/identity-and-keying/README.md)
 
-**Topics:** [An approval or activation names the wrong commit or line of history](catalog/identity-and-keying/approval-names-wrong-commit.md) (9), [A name, path string or digest stands in for the real identity, drifts](catalog/identity-and-keying/key-is-a-proxy.md) (7), [A newly minted id or name collides with one already in use](catalog/identity-and-keying/new-id-already-taken.md) (9), [A file-replacement (supersession) record is refused or claims too much](catalog/identity-and-keying/replacement-record-malformed.md) (12)
+**Topics:** [An approval or activation names the wrong commit or line of history](catalog/identity-and-keying/approval-names-wrong-commit.md) (9), [A name, path string or digest stands in for the real identity, drifts](catalog/identity-and-keying/key-is-a-proxy.md) (7), [A newly minted id or name collides with one already in use](catalog/identity-and-keying/new-id-already-taken.md) (10), [A file-replacement (supersession) record is refused or claims too much](catalog/identity-and-keying/replacement-record-malformed.md) (12)

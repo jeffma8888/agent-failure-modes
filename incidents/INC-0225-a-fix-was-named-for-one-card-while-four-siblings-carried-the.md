@@ -6,7 +6,7 @@ classes: [spec-and-scope, delegation]
 severity: medium
 status: fixed
 topic: spec-and-scope/fix-misses-related-consumers
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0225 - A fix was named for one card while four siblings carried the same command
@@ -42,6 +42,12 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 ## Transferable rule
 
 > When applying a fix, search for siblings of the named instance and report them
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-27 - A rule from one review finding (refuse writes after a lease expires) was applied to one kind of write on a channel and not to the other; a second-model reviewer found it. Rule adopted: list every operation that crosses the boundary and apply the rule to each.
 
 ## Related
 

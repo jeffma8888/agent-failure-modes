@@ -6,7 +6,7 @@ classes: [observability, false-green]
 severity: low
 status: mitigated
 topic: observability/missing-or-unverifiable-receipts
-occurrences: 1
+occurrences: 5
 ---
 
 # INC-0666 - A reviewer began grading from partial reads: a file view clipped in the middle and a criterion read only up to its waiver clause
@@ -42,6 +42,15 @@ Each slip was caught by the reviewer in the same run (the omission marker, a re-
 ## Transferable rule
 
 > Never grade from a partial read: if a view shows an omission marker or fewer bytes than the file holds, re-read in ranges until it is whole; read each criterion to its last clause, and open every requirement a section claims to satisfy, before writing a verdict on it.
+
+## Recurrences
+
+Occurrences: 5. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-27 - A loop's output was clipped by one line; a marker said it was showing 30 of 31 lines, and the curator caught it from the marker. Rule restated: re-run any command whose output shows a clip marker.
+- 2026-11-27 - A review began from a full-file view that omitted text. Truncation markers exposed the gap; the follow-up rule required re-reading in ranges before relying on the view.
+- 2026-11-29 - A reviewer fed a tool result that the display had clipped to a JSON decoder, which failed on the incomplete payload. The parse error exposed it; the follow-up rule was to request only the fields needed so the whole response fits.
+- 2026-11-29 - A reviewer's first search of a thread's history returned a clipped copy of a brief. The exact wording was recovered from the stored transcript; the follow-up rule treats a brief recovered from search as clipped until its last line is seen.
 
 ## Related
 

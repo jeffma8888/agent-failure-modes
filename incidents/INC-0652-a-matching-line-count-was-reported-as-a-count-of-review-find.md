@@ -6,7 +6,7 @@ classes: [false-green, tooling-paths]
 severity: low
 status: fixed
 topic: false-green/count-or-total-computed-wrong
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0652 - A matching-line count was reported as a count of review findings
@@ -42,6 +42,12 @@ A recount produced nine occurrences versus six matching lines, consistent with t
 ## Transferable rule
 
 > When reporting matches, count individual occurrences with `rg -o ... | wc -l`, not matching lines with `rg -c`; state the unit and cross-check the count before a verdict.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-27 - An audit counted table rows where its unit was requirement-to-work-item pairs. Flattening the pairs and recounting showed that the first tally answered a different question.
 
 ## Related
 

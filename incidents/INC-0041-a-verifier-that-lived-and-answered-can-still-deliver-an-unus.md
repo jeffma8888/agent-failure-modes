@@ -6,7 +6,7 @@ classes: [observability, verdict-token, delegation]
 severity: high
 status: mitigated
 topic: observability/missing-or-unverifiable-receipts
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0041 - A verifier that lived and answered can still deliver an unusable verdict
@@ -42,6 +42,12 @@ Re-measuring all thirteen claims by hand found zero document defects; the report
 ## Transferable rule
 
 > A verifier that answers is not a verifier that reported: transport AND the stored log can truncate at the same boundary, losing the finding entirely. Have the verifier write its full report to a FILE and reply with only the verdict table. A summary line asserting a count is a claim about findings, not a finding - never quote a partial trace as a result.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-27 - A long document was sent in a reply and hit the response limit immediately after the outline. The visible cutoff exposed the incomplete delivery; the follow-up rule called for section-by-section writes to disk.
 
 ## Related
 

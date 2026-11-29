@@ -6,9 +6,16 @@
 
 **Rule:** Pair every negative or absence check with a positive control from the same read and state that must flip it, use one negative per rejection reason, assert the exact error or element rather than any match, and for a reaction assert the target is absent before the action and present after it.
 
-12 incidents, 12 occurrences. Ordered by occurrences, then severity, then id.
+12 incidents, 13 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
+
+### [INC-0318](../../incidents/INC-0318-a-path-guard-probed-only-with-nonexistent-paths-could-never.md) - A path guard probed only with nonexistent paths could never fail
+- occurrences 2, severity medium, status fixed
+- **Signature:** Every negative target returned allowed because the probed paths did not exist.
+- **Rule:** Negative targets must exist; pair every guard with a positive control that must return the other value, and run one selftest on the real unpatched checker
+- **Recurrences:**
+  - 2026-11-29 - A refusal check was planned before the operation it was supposed to reject would exist, so absence could stand in for refusal. The reviewer missed it on the first pass and found it when rechecking negative cases. Check that the operation exists before testing refusal.
 
 ### [INC-0601](../../incidents/INC-0601-a-nested-driver-deleted-node-options-so-a-preload-capture-ne.md) - A nested driver deleted NODE_OPTIONS, so a preload capture never reached the nested harness and a zero counted from copied receipts was not zero
 - occurrences 1, severity high, status mitigated
@@ -44,11 +51,6 @@
 - occurrences 1, severity medium, status fixed
 - **Signature:** An assertion passed on a decoy that merely contained the expected text.
 - **Rule:** Prove a claim on the exact element or attribute, and show the oracle rejects a decoy
-
-### [INC-0318](../../incidents/INC-0318-a-path-guard-probed-only-with-nonexistent-paths-could-never.md) - A path guard probed only with nonexistent paths could never fail
-- occurrences 1, severity medium, status fixed
-- **Signature:** Every negative target returned allowed because the probed paths did not exist.
-- **Rule:** Negative targets must exist; pair every guard with a positive control that must return the other value, and run one selftest on the real unpatched checker
 
 ### [INC-0642](../../incidents/INC-0642-a-quote-check-passed-on-the-collector-s-own-annotations-beca.md) - A quote check passed on the collector's own annotations because it only asked whether the text appeared anywhere in the capture file
 - occurrences 1, severity medium, status fixed

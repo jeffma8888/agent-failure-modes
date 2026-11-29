@@ -6,16 +6,27 @@
 
 **Rule:** Write each claim from the primary artifact or confirmed observation, mark unavailable facts and owner-bound gaps explicitly, and never replace missing evidence with an expected outcome or requested scope.
 
-18 incidents, 20 occurrences. Ordered by occurrences, then severity, then id.
+21 incidents, 27 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
+### [INC-0626](../../incidents/INC-0626-a-landing-subject-was-written-from-the-lead-s-expectation-of.md) - A landing subject was written from the lead's expectation of what a plan revision covered, and the author report said less
+- occurrences 5, severity low, status mitigated
+- **Signature:** A commit subject names a wider range than the artifact it lands.
+- **Rule:** Write a landing subject from the artifact's own header or report, not from what you expect it covers.
+- **Recurrences:**
+  - [INC-0631](../../incidents/INC-0631-a-landing-subject-s-assignment-range-was-again-written-from.md) - 2026-11-07 - A landing subject's assignment range was again written from the lead's own brief instead of the author report; the second time
+  - 2026-11-27 - A plan review log overstated what a work item covered when the author summarized it from memory. The author caught it by rereading the item; quote the item when recording its scope.
+  - 2026-11-29 - A lead wrote an exact expected count of changed lines (20) into a teammate's brief before running the comparison that gives it; the comparison, run before sending, gave 21. Compute a figure, then write it.
+  - 2026-11-29 - A lead's coordination note gave a dependency-edge count from memory (43) where the reviewer's count was 37; the figure should have been copied from the report that holds it.
+
 ### [INC-0648](../../incidents/INC-0648-a-current-project-thesis-relied-on-a-shutdown-report-that-ha.md) - A current project thesis relied on a shutdown report that had already been reversed
-- occurrences 2, severity medium, status mitigated
+- occurrences 3, severity medium, status mitigated
 - **Signature:** A dated secondary report supports a present-tense market premise, while the primary status source records a later reversal.
 - **Rule:** Check every current-event premise against the primary status source at write time and record the check date; use secondary reporting to establish historical events, not present state.
 - **Recurrences:**
   - 2026-11-25 - A research author assumed a precedent product still took new customers and offered it as a deployable alternative; its live docs said new-customer signup was closed and pointed elsewhere. Caught when the author fetched the live docs: a present-state premise again went unchecked at write time.
+  - 2026-11-29 - A vendor profile missed a published ownership change and a later access dispute that predated the write-up. A later reviewer flagged the omissions; the lead re-fetched the pages and found the text. Check the vendor's latest announcements, not just its product pages.
 
 ### [INC-0089](../../incidents/INC-0089-a-qa-question-claimed-a-credential-or-fact-was-undefined-whe.md) - A QA question claimed a credential or fact was undefined when the cut already defined it, and a restore through a gated write needed a satisfying seed
 - occurrences 2, severity low, status fixed
@@ -23,13 +34,6 @@
 - **Rule:** Search the oracle before recording a question, and design seeds for the gates that tests pass through.
 - **Recurrences:**
   - 2026-11-26 - A design reviewer first classified an unresolved tier as a contradiction; the upstream handoff note already recorded it as a hold owned by an external approver. Caught on re-reading the handoff before the finding was issued; a gap is now classified by its stated owner first.
-
-### [INC-0626](../../incidents/INC-0626-a-landing-subject-was-written-from-the-lead-s-expectation-of.md) - A landing subject was written from the lead's expectation of what a plan revision covered, and the author report said less
-- occurrences 2, severity low, status mitigated
-- **Signature:** A commit subject names a wider range than the artifact it lands.
-- **Rule:** Write a landing subject from the artifact's own header or report, not from what you expect it covers.
-- **Recurrences:**
-  - [INC-0631](../../incidents/INC-0631-a-landing-subject-s-assignment-range-was-again-written-from.md) - 2026-11-07 - A landing subject's assignment range was again written from the lead's own brief instead of the author report; the second time
 
 ### [INC-0300](../../incidents/INC-0300-a-ruling-presumed-the-result-its-check-would-show.md) - A ruling presumed the result its check would show
 - occurrences 1, severity medium, status fixed
@@ -86,17 +90,11 @@
 - **Signature:** A brief says a baseline ran with a variable unset, and the script that produced the baseline sets it.
 - **Rule:** State a baseline environment from the script or log that produced it, never from memory; an implementer who sees a premise contradict the artifact follows the artifact and reports it.
 
-### [INC-0538](../../incidents/INC-0538-a-dispatch-draft-marked-every-unsourced-value-for-the-lead-t.md) - A dispatch draft marked every unsourced value for the lead to bind instead of guessing
-- occurrences 1, severity low, status mitigated
-- **Signature:** A packet contains values with no source in any record, such as a credential location, a clock setting or a build mode.
-- **Rule:** When a value is missing, mark it for the owner to bind and list the gap; never fill it with a precedent or a guess.
+The 6 entries below are listed by title only so this node stays under 12 KB. Open the page, or run `python3 tools/afm.py show INC-XXXX`, for its signature and rule.
 
-### [INC-0593](../../incidents/INC-0593-a-packet-author-who-could-not-read-the-rulings-file-marked-e.md) - A packet author who could not read the rulings file marked every claim resting on it, so the recheck knew what to verify
-- occurrences 1, severity low, status mitigated
-- **Signature:** A packet states ruling-dependent facts that its author could not check against the source.
-- **Rule:** When you cannot read a source, mark every claim that rests on it so the next checker knows what to verify.
-
-### [INC-0676](../../incidents/INC-0676-topic-grouping-was-mistaken-for-evidence-that-neighbouring-i.md) - Topic grouping was mistaken for evidence that neighbouring incidents were repeats
-- occurrences 1, severity low, status mitigated
-- **Signature:** A taxonomy pass marks same-topic neighbours as repeats even though their mechanisms or preventing rules differ.
-- **Rule:** Mark a repeat only after comparing the candidate and canonical for the same mechanism AND the same preventing rule; topic membership or lexical similarity alone never establishes recurrence.
+- [INC-0538](../../incidents/INC-0538-a-dispatch-draft-marked-every-unsourced-value-for-the-lead-t.md) - A dispatch draft marked every unsourced value for the lead to bind instead of guessing (n=1, low)
+- [INC-0593](../../incidents/INC-0593-a-packet-author-who-could-not-read-the-rulings-file-marked-e.md) - A packet author who could not read the rulings file marked every claim resting on it, so the recheck knew what to verify (n=1, low)
+- [INC-0676](../../incidents/INC-0676-topic-grouping-was-mistaken-for-evidence-that-neighbouring-i.md) - Topic grouping was mistaken for evidence that neighbouring incidents were repeats (n=1, low)
+- [INC-0692](../../incidents/INC-0692-a-rewrite-of-private-notes-into-generic-records-added-five-d.md) - A rewrite of private notes into generic records added five details that the source rows do not contain (n=1, low)
+- [INC-0698](../../incidents/INC-0698-a-high-confidence-label-in-an-approved-document-leaned-in-pa.md) - A HIGH confidence label in an approved document leaned in part on a self-reported post whose linked repository no longer resolves (n=1, low)
+- [INC-0701](../../incidents/INC-0701-a-review-log-said-a-phrase-was-gone-even-though-the-current.md) - A review log said a phrase was gone even though the current source page contained it (n=1, low)

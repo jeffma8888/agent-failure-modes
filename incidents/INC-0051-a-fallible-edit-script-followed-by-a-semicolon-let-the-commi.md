@@ -6,7 +6,7 @@ classes: [tooling-paths, false-green]
 severity: low
 status: fixed
 topic: tooling-paths/chain-ran-on-after-failure
-occurrences: 1
+occurrences: 3
 ---
 
 # INC-0051 - A fallible edit script followed by a semicolon let the commit run on a partial result
@@ -42,6 +42,13 @@ The traceback was seen in the output and a stat of the commit showed only two of
 ## Transferable rule
 
 > Validate all preconditions before the first write, and never let a later step run after an earlier one failed: join dependent steps with a short-circuit and, not a semicolon.
+
+## Recurrences
+
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-27 - A four-file update failed an assertion after one write. The next shell command still committed the partial result under a message describing all four files; the traceback and the commit contents exposed the mismatch.
+- 2026-11-29 - A size check failed after the first file of a multi-file update had changed. The short-circuit correctly stopped the commit this time, but the assertion still left partial local changes; the retry had to account for the file already changed.
 
 ## Related
 

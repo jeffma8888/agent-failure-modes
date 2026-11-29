@@ -6,7 +6,7 @@
 
 **Rule:** Verify the exact thing that ships with the canonical gate's own commands: the merged stack, every caller of a changed helper, the full branch range, a revision that holds the fix. A focused run, one branch or one option alone proves only itself; ask what two safe changes combined let a consumer confuse. A test that launches a runner runs it on a probe file, never the whole suite.
 
-11 incidents, 11 occurrences. Ordered by occurrences, then severity, then id.
+12 incidents, 12 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -64,3 +64,8 @@
 - occurrences 1, severity low, status fixed
 - **Signature:** A worktree only check passed where the branch range check failed.
 - **Rule:** A worktree only whitespace check is not range proof; run the check over the branch range, exclude generator output by path, never reformat it, and keep every other path clean.
+
+### [INC-0686](../../incidents/INC-0686-a-final-edit-made-a-reported-check-total-stale.md) - A final edit made a reported check total stale
+- occurrences 1, severity low, status mitigated
+- **Signature:** A check runs on draft wording, and a later revision is reported or validated without rerunning it on the final text.
+- **Rule:** Rerun every reported check after the last edit and report only that run's output; output captured before any later write describes a different artifact, however small the edit.

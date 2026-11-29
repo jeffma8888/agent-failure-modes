@@ -6,23 +6,25 @@
 
 **Rule:** Prove extraction and classification against actual-format records, malformed input and adversarial decoys inside the full failure boundary; require plausible parsed values and the exact intended output evidence before trusting silence or a match.
 
-8 incidents, 10 occurrences. Ordered by occurrences, then severity, then id.
+9 incidents, 13 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
 ### [INC-0018](../../incidents/INC-0018-fail-open-detector-pipe-alternation-matches-nothing-under-on.md) - Fail-open detector: pipe alternation matches nothing under one regex flavor
-- occurrences 2, severity high, status fixed
+- occurrences 3, severity high, status fixed
 - **Signature:** A monitor built on `grep -E 'A\|B'` or `grep 'A\|B'` prints nothing while the eye clearly sees both patterns in the log. A negative result is being read as health.
 - **Rule:** A negative result from a detector is NOT evidence of health. Every alarm must be proven against a KNOWN-BAD sample before it is trusted (fires) and against a known-good sample (does not fire). Fail-open monitoring is worse than none. And know your regex flavor: `\|` is alternation in BRE but a LITERAL pipe in ripgrep - use plain `|`.
 - **Recurrences:**
   - 2026-11-25 - A reviewer used an escaped alternation in a ripgrep expression, carrying over basic grep syntax. The expression looked for a literal pipe instead of selecting either alternative.
+  - 2026-11-29 - A review search carried over escape syntax from a different search tool. The tool guard caught the incompatible syntax before that search could be used as evidence.
 
 ### [INC-0019](../../incidents/INC-0019-fail-open-detector-parsing-the-wrong-column-reports-healthy.md) - Fail-open detector: parsing the wrong column reports healthy
-- occurrences 2, severity high, status fixed
+- occurrences 3, severity high, status fixed
 - **Signature:** A cookie- or config-file parser produces empty output that reads as 'nothing to report' when in fact every row is unparseable because the code is reading the wrong field.
 - **Rule:** A parser that fails silently by returning nothing is indistinguishable from a healthy sample. Sanity-check every parser by asserting that its rows come back with PLAUSIBLE values; if every row is unparseable, you have the wrong column, not a healthy system. Never make an alarm's positive answer look like its negative answer.
 - **Recurrences:**
   - 2026-11-25 - In a document review, a scan for names returned no matches because the field selector supplied empty input. Testing the complete scan on an input it should match exposed the blind spot before the silence was credited as a pass.
+  - 2026-11-27 - While curating records, an extraction pattern stopped at the hyphens in file names and printed nothing. The curator read the empty output as a failed extraction, not as zero matches. Rule restated: check an extraction's empty output against a line that must match.
 
 ### [INC-0029](../../incidents/INC-0029-when-a-check-reports-missing-content-the-extractor-is-the-fi.md) - When a check reports missing content, the extractor is the first suspect
 - occurrences 1, severity high, status fixed
@@ -53,3 +55,8 @@
 - occurrences 1, severity low, status fixed
 - **Signature:** A file passes the pre-commit scrub and then fails the leak guard on a term the scrub does not list.
 - **Rule:** Make every pre-commit scrub load the leak guard's own pattern source, run it before staging and fail closed when it cannot load; fix a leak found in an unpushed head by amending that head alone, never by a later commit.
+
+### [INC-0690](../../incidents/INC-0690-a-lexical-topic-router-ranked-a-wrong-topic-first-for-three.md) - A lexical topic router ranked a wrong topic first for three records because it matched incidental words, not the mechanism
+- occurrences 1, severity low, status mitigated
+- **Signature:** A router's first-ranked topic shares a word with the record (a word such as label, memory or fix), but the topic's go-here-if line describes a different mechanism.
+- **Rule:** Treat a lexical router's first hit as a candidate: read the topic's admission criterion and compare it with the record's mechanism before assigning the topic.

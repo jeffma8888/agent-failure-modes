@@ -6,7 +6,7 @@ classes: [spec-and-scope]
 severity: low
 status: mitigated
 topic: spec-and-scope/claims-outrun-available-evidence
-occurrences: 2
+occurrences: 5
 ---
 
 # INC-0626 - A landing subject was written from the lead's expectation of what a plan revision covered, and the author report said less
@@ -45,9 +45,12 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 5. Repeats of this failure are recorded here instead of as new incidents.
 
 - [INC-0631](./INC-0631-a-landing-subject-s-assignment-range-was-again-written-from.md) - 2026-11-07 - A landing subject's assignment range was again written from the lead's own brief instead of the author report; the second time
+- 2026-11-27 - A plan review log overstated what a work item covered when the author summarized it from memory. The author caught it by rereading the item; quote the item when recording its scope.
+- 2026-11-29 - A lead wrote an exact expected count of changed lines (20) into a teammate's brief before running the comparison that gives it; the comparison, run before sending, gave 21. Compute a figure, then write it.
+- 2026-11-29 - A lead's coordination note gave a dependency-edge count from memory (43) where the reviewer's count was 37; the figure should have been copied from the report that holds it.
 
 ## Related
 

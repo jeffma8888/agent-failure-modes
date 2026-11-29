@@ -6,7 +6,7 @@
 
 **Rule:** Never let a tool guess what a token is: pass each item once in its one explicit form, check which name and options the runner actually takes before briefing a run, treat a selection error before any test as 'not run'; a tool that cannot tell must fail closed, never create or copy by guess.
 
-10 incidents, 10 occurrences. Ordered by occurrences, then severity, then id.
+12 incidents, 12 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -35,6 +35,11 @@
 - **Signature:** A candidate test must run before approval but the normal row selection would pick the active predecessor.
 - **Rule:** When a run-before-approve needs a swap, ask for a runtime route with a trap restore instead of editing identity records, and give it no credit.
 
+### [INC-0689](../../incidents/INC-0689-a-checker-silently-evaluated-only-the-first-occurrence-of-a.md) - A checker silently evaluated only the first occurrence of a repeated option
+- occurrences 1, severity medium, status fixed
+- **Signature:** The same command-line option is supplied with several argument groups; the tool appears to finish normally but emits a result for only the first group.
+- **Rule:** Evaluate and identify every supplied instance of a repeatable option, or reject repetition explicitly; verify that each requested group has a corresponding result.
+
 ### [INC-0519](../../incidents/INC-0519-a-root-was-passed-to-a-landing-helper-by-name-and-by-path-an.md) - A root was passed to a landing helper by name and by path, and the cleanup removed a file twice and stopped
 - occurrences 1, severity low, status mitigated
 - **Signature:** The same item is given to a helper in two forms, and a later step acts on it twice.
@@ -49,3 +54,8 @@
 - occurrences 1, severity low, status mitigated
 - **Signature:** A runner cannot run one case, so people ask for private drivers.
 - **Rule:** A second request for a part-row driver means the runner needs a case filter; until it has one, ask for each sanction.
+
+### [INC-0687](../../incidents/INC-0687-a-dash-led-search-pattern-was-interpreted-as-an-option.md) - A dash-led search pattern was interpreted as an option
+- occurrences 1, severity low, status mitigated
+- **Signature:** A search fails with an option error only when the text being searched for starts with a hyphen.
+- **Rule:** Pass dash-led search patterns via the search tool's explicit pattern option; treat an option error as a failed check, not as zero matches.

@@ -6,7 +6,7 @@
 
 **Rule:** Before minting an identifier, check every place that kind of identifier has ever lived (history, branches, other writers' entries, generated defaults), not only the current list of survivors; namespace shared short names by owner, check uniqueness globally rather than per batch, and never key derived state on an id a rejection or rename can recycle.
 
-8 incidents, 9 occurrences. Ordered by occurrences, then severity, then id.
+8 incidents, 10 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -16,6 +16,13 @@
 - **Rule:** Before minting an id, check every place ids have ever lived (branch names, commit subjects, plan text), not only the current list; a checker that reads only the current list cannot catch reuse.
 - **Recurrences:**
   - 2026-11-19 - Two sessions minted INC-0632: one pushed it 2026-11-07, the other committed it locally 2026-11-08 without fetching. The 2026-11-19 reconcile kept the published id and renumbered five local records; next-id was then made to read source and origin/main and refuse gaps. Cost: one merge and review.
+
+### [INC-0671](../../incidents/INC-0671-an-incident-id-from-a-private-log-was-read-as-an-id-in-a-pub.md) - An incident id from a private log was read as an id in a public corpus that numbers its records separately
+- occurrences 2, severity low, status mitigated
+- **Signature:** A note or brief says a failure is already recorded under an id, and the id has the target corpus's format but comes from a different log.
+- **Rule:** Resolve every cross-reference into a corpus with that corpus's own lookup (check, search or show) and read the record before using the id; never carry an id from one repository's numbering into another unresolved.
+- **Recurrences:**
+  - 2026-11-27 - A curator's skip note carried an index local to its scratch module into a public log, where the index names nothing; found by reading the changed rows before commit. Rule restated: resolve every local index to its minted id before a note leaves the scratch module.
 
 ### [INC-0027](../../incidents/INC-0027-a-cache-keyed-on-a-recycled-id-judged-each-record-on-its-pre.md) - A cache keyed on a recycled id judged each record on its predecessor's evidence
 - occurrences 1, severity critical, status fixed
@@ -46,8 +53,3 @@
 - occurrences 1, severity low, status fixed
 - **Signature:** A generated migration silently narrowed a status to fewer states than the field allows.
 - **Rule:** Give each field that persists a state set its own enum name per table, and check the generated SQL for every state before generating types
-
-### [INC-0671](../../incidents/INC-0671-an-incident-id-from-a-private-log-was-read-as-an-id-in-a-pub.md) - An incident id from a private log was read as an id in a public corpus that numbers its records separately
-- occurrences 1, severity low, status mitigated
-- **Signature:** A note or brief says a failure is already recorded under an id, and the id has the target corpus's format but comes from a different log.
-- **Rule:** Resolve every cross-reference into a corpus with that corpus's own lookup (check, search or show) and read the record before using the id; never carry an id from one repository's numbering into another unresolved.

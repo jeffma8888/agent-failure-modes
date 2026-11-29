@@ -6,7 +6,7 @@ classes: [identity-and-keying, delegation]
 severity: low
 status: mitigated
 topic: identity-and-keying/new-id-already-taken
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0671 - An incident id from a private log was read as an id in a public corpus that numbers its records separately
@@ -42,6 +42,12 @@ The curator's lookup showed the mismatch before any record was written. Not chec
 ## Transferable rule
 
 > Resolve every cross-reference into a corpus with that corpus's own lookup (check, search or show) and read the record before using the id; never carry an id from one repository's numbering into another unresolved.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-27 - A curator's skip note carried an index local to its scratch module into a public log, where the index names nothing; found by reading the changed rows before commit. Rule restated: resolve every local index to its minted id before a note leaves the scratch module.
 
 ## Related
 

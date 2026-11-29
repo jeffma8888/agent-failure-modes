@@ -8,7 +8,7 @@ The signal you trust hides the truth: an outcome flag masks a chronically over-b
 
 **You are probably here if:** Logs, timing, counts or status look reassuring, but the underlying run, evidence or reported chronology cannot be verified.
 
-46 incidents filed here (50 occurrences); 58 more filed elsewhere are also tagged observability.
+46 incidents filed here (59 occurrences); 59 more filed elsewhere are also tagged observability.
 
 ## Topics
 
@@ -16,21 +16,23 @@ n = occurrences: incidents filed in the topic plus their repeats.
 
 | Topic | Go here if | n | Link |
 |---|---|---|---|
-| Timestamp labels disagree with the actual clock | A ruling, brief or receipt has a time ahead of the clock, a guessed label or a quoted clock value no call returned. | 16 | [clock-labels-without-clock-evidence](clock-labels-without-clock-evidence.md) |
+| Missing evidence keeps findings unverified | You cannot verify a finding from inspectable evidence of the actual run, and repeated inspection still leaves the same questions open. | 20 | [missing-or-unverifiable-receipts](missing-or-unverifiable-receipts.md) |
+| Timestamp labels disagree with the actual clock | A ruling, brief or receipt has a time ahead of the clock, a guessed label or a quoted clock value no call returned. | 17 | [clock-labels-without-clock-evidence](clock-labels-without-clock-evidence.md) |
 | A reassuring signal contradicts the underlying evidence | The reported result looks settled, but inspecting the actual target does not support what the signal or summary claims. | 15 | [misleading-metrics-and-status](misleading-metrics-and-status.md) |
-| Missing evidence keeps findings unverified | You cannot verify a finding from inspectable evidence of the actual run, and repeated inspection still leaves the same questions open. | 14 | [missing-or-unverifiable-receipts](missing-or-unverifiable-receipts.md) |
 
 ## Class-level incidents
 
 Filed in this class but in none of its topics.
 
 ### [INC-0358](../../incidents/INC-0358-a-restated-rule-gained-a-qualifier-the-original-ruling-never.md) - A restated rule gained a qualifier the original ruling never had
-- occurrences 3, severity medium, status fixed
+- occurrences 5, severity medium, status fixed
 - **Signature:** A ruling said to report every sample over a limit at once, but the spec that restated it said to report only eligible samples.
 - **Rule:** When a ruling is restated in a spec, copy its population word for word; a qualifier borrowed from another purpose narrows an alarm, so diff every restated condition against the ruling's own words and fix each sibling copy
 - **Recurrences:**
   - 2026-11-26 - A design document labelled one choice as the upstream requirements document's default, but the label contradicted that document's own option set; a second-model reviewer found it.
   - 2026-11-26 - In the next version of the same design document, upstream priorities and conditions were paraphrased under a default label, so the requirements document appeared to say something it did not; the reviewer required verbatim quotes of upstream priorities and conditions.
+  - 2026-11-27 - Fixing a finding, a plan author rewrote an acceptance line and replaced the requirement's qualifier (a representative sample) with a weaker one (the sample its owner names), adding a new blocking defect; a second-model reviewer caught it on re-verification.
+  - 2026-11-27 - Three plan items misstated an upstream design: a role restriction and a budget scope had no source, and a conditional default lost its condition. The author found them by rereading the design. Preserve stated conditions and put open choices in explicit decision items.
 
 ### [INC-0562](../../incidents/INC-0562-the-first-real-run-of-a-new-egress-observer-on-unchanged-mai.md) - The first real run of a new egress observer on unchanged main caught the dev server phoning home, and the agent stopped instead of widening the allowlist
 - occurrences 1, severity medium, status mitigated
@@ -44,7 +46,7 @@ Filed in this class but in none of its topics.
 
 ## Also tagged observability
 
-58 incidents filed under another home class also carry this class. Listed by the node where they live:
+59 incidents filed under another home class also carry this class. Listed by the node where they live:
 
 - [false-green/green-but-cases-never-ran](../false-green/green-but-cases-never-ran.md): INC-0239, INC-0253, INC-0266, INC-0283
 - [ipc-and-env](../ipc-and-env/README.md): INC-0049, INC-0059, INC-0068, INC-0325
@@ -54,10 +56,10 @@ Filed in this class but in none of its topics.
 - [detector-fail-open/coverage-and-controls-not-proven](../detector-fail-open/coverage-and-controls-not-proven.md): INC-0037, INC-0140, INC-0292
 - [detector-fail-open/wrong-parser-or-pattern](../detector-fail-open/wrong-parser-or-pattern.md): INC-0019, INC-0029, INC-0077
 - [false-green/count-or-total-computed-wrong](../false-green/count-or-total-computed-wrong.md): INC-0252, INC-0259, INC-0310
+- [false-green/proxy-artifact-cited-as-evidence](../false-green/proxy-artifact-cited-as-evidence.md): INC-0228, INC-0247, INC-0699
 - [spec-and-scope/requirements-and-limits-collide](../spec-and-scope/requirements-and-limits-collide.md): INC-0127, INC-0334, INC-0352
 - [detector-fail-closed](../detector-fail-closed/README.md): INC-0032, INC-0033
 - [false-green/oracle-or-claim-written-from-memory](../false-green/oracle-or-claim-written-from-memory.md): INC-0042, INC-0062
-- [false-green/proxy-artifact-cited-as-evidence](../false-green/proxy-artifact-cited-as-evidence.md): INC-0228, INC-0247
 - [false-green/real-page-or-response-wrong-behind-green](../false-green/real-page-or-response-wrong-behind-green.md): INC-0244, INC-0273
 - [spec-and-scope](../spec-and-scope/README.md): INC-0026, INC-0262
 - [spec-and-scope/records-drift-or-lose-provenance](../spec-and-scope/records-drift-or-lose-provenance.md): INC-0235, INC-0346

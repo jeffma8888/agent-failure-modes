@@ -6,7 +6,7 @@ classes: [detector-fail-open, observability]
 severity: high
 status: fixed
 topic: detector-fail-open/wrong-parser-or-pattern
-occurrences: 2
+occurrences: 3
 ---
 
 # INC-0019 - Fail-open detector: parsing the wrong column reports healthy
@@ -45,9 +45,10 @@ With field 5 read correctly, the parser surfaced two long-expired credentials th
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-25 - In a document review, a scan for names returned no matches because the field selector supplied empty input. Testing the complete scan on an input it should match exposed the blind spot before the silence was credited as a pass.
+- 2026-11-27 - While curating records, an extraction pattern stopped at the hyphens in file names and printed nothing. The curator read the empty output as a failed extraction, not as zero matches. Rule restated: check an extraction's empty output against a line that must match.
 
 ## Related
 

@@ -3,26 +3,46 @@
  "root": "catalog/README.md",
  "core": "catalog/CORE.md",
  "counts": {
-  "incidents": 676,
+  "incidents": 701,
   "classes": 18,
   "topics": 54,
   "practices": 5,
   "recurrence_records": 47,
-  "recorded_repeats": 27,
-  "occurrences": 703
+  "recorded_repeats": 63,
+  "occurrences": 764
  },
  "most_recurrent": [
   [
    "INC-0274",
-   10
+   11
   ],
   [
    "INC-0128",
    6
   ],
   [
+   "INC-0207",
+   5
+  ],
+  [
+   "INC-0358",
+   5
+  ],
+  [
    "INC-0611",
    5
+  ],
+  [
+   "INC-0626",
+   5
+  ],
+  [
+   "INC-0666",
+   5
+  ],
+  [
+   "INC-0127",
+   4
   ],
   [
    "INC-0650",
@@ -33,7 +53,19 @@
    4
   ],
   [
+   "INC-0018",
+   3
+  ],
+  [
+   "INC-0019",
+   3
+  ],
+  [
    "INC-0062",
+   3
+  ],
+  [
+   "INC-0098",
    3
   ],
   [
@@ -41,15 +73,19 @@
    3
   ],
   [
-   "INC-0207",
-   3
-  ],
-  [
-   "INC-0358",
+   "INC-0198",
    3
   ],
   [
    "INC-0640",
+   3
+  ],
+  [
+   "INC-0648",
+   3
+  ],
+  [
+   "INC-0051",
    3
   ],
   [
@@ -58,6 +94,10 @@
   ],
   [
    "INC-0390",
+   3
+  ],
+  [
+   "INC-0516",
    3
   ],
   [
@@ -77,15 +117,19 @@
    2
   ],
   [
-   "INC-0018",
-   2
-  ],
-  [
-   "INC-0019",
-   2
-  ],
-  [
    "INC-0039",
+   2
+  ],
+  [
+   "INC-0041",
+   2
+  ],
+  [
+   "INC-0066",
+   2
+  ],
+  [
+   "INC-0105",
    2
   ],
   [
@@ -93,15 +137,15 @@
    2
   ],
   [
-   "INC-0127",
-   2
-  ],
-  [
    "INC-0132",
    2
   ],
   [
-   "INC-0198",
+   "INC-0212",
+   2
+  ],
+  [
+   "INC-0225",
    2
   ],
   [
@@ -114,6 +158,14 @@
   ],
   [
    "INC-0249",
+   2
+  ],
+  [
+   "INC-0254",
+   2
+  ],
+  [
+   "INC-0259",
    2
   ],
   [
@@ -133,6 +185,14 @@
    2
   ],
   [
+   "INC-0302",
+   2
+  ],
+  [
+   "INC-0318",
+   2
+  ],
+  [
    "INC-0490",
    2
   ],
@@ -141,7 +201,7 @@
    2
   ],
   [
-   "INC-0648",
+   "INC-0675",
    2
   ],
   [
@@ -151,66 +211,6 @@
   [
    "INC-0089",
    2
-  ],
-  [
-   "INC-0444",
-   2
-  ],
-  [
-   "INC-0447",
-   2
-  ],
-  [
-   "INC-0464",
-   2
-  ],
-  [
-   "INC-0481",
-   2
-  ],
-  [
-   "INC-0483",
-   2
-  ],
-  [
-   "INC-0516",
-   2
-  ],
-  [
-   "INC-0524",
-   2
-  ],
-  [
-   "INC-0581",
-   2
-  ],
-  [
-   "INC-0626",
-   2
-  ],
-  [
-   "INC-0653",
-   2
-  ],
-  [
-   "INC-0002",
-   1
-  ],
-  [
-   "INC-0005",
-   1
-  ],
-  [
-   "INC-0011",
-   1
-  ],
-  [
-   "INC-0014",
-   1
-  ],
-  [
-   "INC-0015",
-   1
   ]
  ],
  "classes": {
@@ -230,9 +230,9 @@
   },
   "false-green": {
    "node": "catalog/false-green/README.md",
-   "home": 133,
-   "also_tagged": 66,
-   "occurrences": 137,
+   "home": 136,
+   "also_tagged": 77,
+   "occurrences": 143,
    "topics": [
     "false-green/check-satisfied-by-unrelated-cause",
     "false-green/count-or-total-computed-wrong",
@@ -316,7 +316,18 @@
     "INC-0660",
     "INC-0662",
     "INC-0666",
-    "INC-0675"
+    "INC-0675",
+    "INC-0677",
+    "INC-0680",
+    "INC-0681",
+    "INC-0683",
+    "INC-0684",
+    "INC-0685",
+    "INC-0688",
+    "INC-0689",
+    "INC-0695",
+    "INC-0698",
+    "INC-0701"
    ]
   },
   "stage-timeout": {
@@ -428,9 +439,9 @@
   },
   "concurrency": {
    "node": "catalog/concurrency/README.md",
-   "home": 19,
+   "home": 20,
    "also_tagged": 17,
-   "occurrences": 22,
+   "occurrences": 24,
    "topics": [],
    "class_level": [
     "INC-0011",
@@ -451,7 +462,8 @@
     "INC-0558",
     "INC-0575",
     "INC-0585",
-    "INC-0587"
+    "INC-0587",
+    "INC-0700"
    ],
    "also_tagged_ids": [
     "INC-0012",
@@ -516,9 +528,9 @@
   },
   "delegation": {
    "node": "catalog/delegation/README.md",
-   "home": 48,
-   "also_tagged": 25,
-   "occurrences": 48,
+   "home": 51,
+   "also_tagged": 28,
+   "occurrences": 54,
    "topics": [
     "delegation/brief-or-plan-left-a-gap",
     "delegation/finished-on-disk-no-reply",
@@ -556,14 +568,17 @@
     "INC-0651",
     "INC-0655",
     "INC-0657",
-    "INC-0671"
+    "INC-0671",
+    "INC-0693",
+    "INC-0694",
+    "INC-0697"
    ]
   },
   "detector-fail-open": {
    "node": "catalog/detector-fail-open/README.md",
-   "home": 33,
+   "home": 35,
    "also_tagged": 21,
-   "occurrences": 35,
+   "occurrences": 40,
    "topics": [
     "detector-fail-open/coverage-and-controls-not-proven",
     "detector-fail-open/guard-defaults-and-negative-controls",
@@ -600,9 +615,9 @@
   },
   "detector-fail-closed": {
    "node": "catalog/detector-fail-closed/README.md",
-   "home": 15,
+   "home": 17,
    "also_tagged": 5,
-   "occurrences": 16,
+   "occurrences": 18,
    "topics": [],
    "class_level": [
     "INC-0032",
@@ -619,7 +634,9 @@
     "INC-0552",
     "INC-0564",
     "INC-0569",
-    "INC-0653"
+    "INC-0653",
+    "INC-0684",
+    "INC-0693"
    ],
    "also_tagged_ids": [
     "INC-0029",
@@ -631,9 +648,9 @@
   },
   "stale-module": {
    "node": "catalog/stale-module/README.md",
-   "home": 8,
+   "home": 9,
    "also_tagged": 5,
-   "occurrences": 8,
+   "occurrences": 9,
    "topics": [],
    "class_level": [
     "INC-0021",
@@ -643,7 +660,8 @@
     "INC-0405",
     "INC-0414",
     "INC-0577",
-    "INC-0598"
+    "INC-0598",
+    "INC-0697"
    ],
    "also_tagged_ids": [
     "INC-0064",
@@ -656,8 +674,8 @@
   "checkpoint": {
    "node": "catalog/checkpoint/README.md",
    "home": 15,
-   "also_tagged": 19,
-   "occurrences": 16,
+   "also_tagged": 20,
+   "occurrences": 17,
    "topics": [],
    "class_level": [
     "INC-0006",
@@ -695,14 +713,15 @@
     "INC-0341",
     "INC-0428",
     "INC-0598",
-    "INC-0605"
+    "INC-0605",
+    "INC-0686"
    ]
   },
   "tooling-paths": {
    "node": "catalog/tooling-paths/README.md",
-   "home": 75,
-   "also_tagged": 31,
-   "occurrences": 78,
+   "home": 78,
+   "also_tagged": 32,
+   "occurrences": 86,
    "topics": [
     "tooling-paths/argument-read-as-other-kind",
     "tooling-paths/chain-ran-on-after-failure",
@@ -750,7 +769,8 @@
     "INC-0356",
     "INC-0368",
     "INC-0652",
-    "INC-0675"
+    "INC-0675",
+    "INC-0684"
    ]
   },
   "test-isolation": {
@@ -806,8 +826,8 @@
   "observability": {
    "node": "catalog/observability/README.md",
    "home": 46,
-   "also_tagged": 58,
-   "occurrences": 50,
+   "also_tagged": 59,
+   "occurrences": 59,
    "topics": [
     "observability/clock-labels-without-clock-evidence",
     "observability/misleading-metrics-and-status",
@@ -876,14 +896,15 @@
     "INC-0554",
     "INC-0558",
     "INC-0638",
-    "INC-0654"
+    "INC-0654",
+    "INC-0699"
    ]
   },
   "spec-and-scope": {
    "node": "catalog/spec-and-scope/README.md",
-   "home": 124,
-   "also_tagged": 61,
-   "occurrences": 132,
+   "home": 134,
+   "also_tagged": 65,
+   "occurrences": 152,
    "topics": [
     "spec-and-scope/claims-outrun-available-evidence",
     "spec-and-scope/fix-misses-related-consumers",
@@ -960,14 +981,18 @@
     "INC-0366",
     "INC-0640",
     "INC-0642",
-    "INC-0658"
+    "INC-0658",
+    "INC-0678",
+    "INC-0690",
+    "INC-0694",
+    "INC-0700"
    ]
   },
   "identity-and-keying": {
    "node": "catalog/identity-and-keying/README.md",
    "home": 37,
    "also_tagged": 20,
-   "occurrences": 38,
+   "occurrences": 39,
    "topics": [
     "identity-and-keying/approval-names-wrong-commit",
     "identity-and-keying/key-is-a-proxy",
@@ -1005,7 +1030,7 @@
   "delegation/brief-or-plan-left-a-gap": {
    "title": "The brief or plan left a gap the worker fell through",
    "node": "catalog/delegation/brief-or-plan-left-a-gap.md",
-   "occurrences": 8,
+   "occurrences": 12,
    "incidents": [
     "INC-0016",
     "INC-0087",
@@ -1014,13 +1039,15 @@
     "INC-0298",
     "INC-0331",
     "INC-0507",
-    "INC-0644"
+    "INC-0644",
+    "INC-0678",
+    "INC-0696"
    ]
   },
   "delegation/finished-on-disk-no-reply": {
    "title": "Teammates finished on disk; the reply never came or went unnoticed",
    "node": "catalog/delegation/finished-on-disk-no-reply.md",
-   "occurrences": 8,
+   "occurrences": 9,
    "incidents": [
     "INC-0091",
     "INC-0128",
@@ -1029,7 +1056,8 @@
     "INC-0449",
     "INC-0451",
     "INC-0573",
-    "INC-0630"
+    "INC-0630",
+    "INC-0695"
    ]
   },
   "delegation/guessed-or-stale-id-name-path": {
@@ -1063,7 +1091,7 @@
   "delegation/reviewer-not-independent-or-free": {
    "title": "The reviewer or runner you named was not independent or not free",
    "node": "catalog/delegation/reviewer-not-independent-or-free.md",
-   "occurrences": 9,
+   "occurrences": 10,
    "incidents": [
     "INC-0220",
     "INC-0337",
@@ -1093,7 +1121,7 @@
   "detector-fail-open/coverage-and-controls-not-proven": {
    "title": "The checker ran but its target coverage is unproven",
    "node": "catalog/detector-fail-open/coverage-and-controls-not-proven.md",
-   "occurrences": 10,
+   "occurrences": 12,
    "incidents": [
     "INC-0037",
     "INC-0069",
@@ -1104,7 +1132,8 @@
     "INC-0372",
     "INC-0504",
     "INC-0596",
-    "INC-0675"
+    "INC-0675",
+    "INC-0691"
    ]
   },
   "detector-fail-open/guard-defaults-and-negative-controls": {
@@ -1137,7 +1166,7 @@
   "detector-fail-open/wrong-parser-or-pattern": {
    "title": "A parser or pattern reads the wrong evidence",
    "node": "catalog/detector-fail-open/wrong-parser-or-pattern.md",
-   "occurrences": 10,
+   "occurrences": 13,
    "incidents": [
     "INC-0018",
     "INC-0019",
@@ -1146,13 +1175,14 @@
     "INC-0078",
     "INC-0118",
     "INC-0224",
-    "INC-0672"
+    "INC-0672",
+    "INC-0690"
    ]
   },
   "false-green/check-satisfied-by-unrelated-cause": {
    "title": "A negative, absence or presence check passed for an unrelated reason",
    "node": "catalog/false-green/check-satisfied-by-unrelated-cause.md",
-   "occurrences": 12,
+   "occurrences": 13,
    "incidents": [
     "INC-0058",
     "INC-0082",
@@ -1171,7 +1201,7 @@
   "false-green/count-or-total-computed-wrong": {
    "title": "A reported count, total or ledger does not match what ran",
    "node": "catalog/false-green/count-or-total-computed-wrong.md",
-   "occurrences": 7,
+   "occurrences": 9,
    "incidents": [
     "INC-0070",
     "INC-0174",
@@ -1228,7 +1258,7 @@
   "false-green/oracle-or-claim-written-from-memory": {
    "title": "A test oracle, locator or review claim came from memory, not source",
    "node": "catalog/false-green/oracle-or-claim-written-from-memory.md",
-   "occurrences": 15,
+   "occurrences": 16,
    "incidents": [
     "INC-0042",
     "INC-0056",
@@ -1242,13 +1272,14 @@
     "INC-0530",
     "INC-0578",
     "INC-0651",
-    "INC-0657"
+    "INC-0657",
+    "INC-0694"
    ]
   },
   "false-green/proxy-artifact-cited-as-evidence": {
    "title": "An artifact that looks like evidence was cited but proves no fact",
    "node": "catalog/false-green/proxy-artifact-cited-as-evidence.md",
-   "occurrences": 12,
+   "occurrences": 13,
    "incidents": [
     "INC-0228",
     "INC-0232",
@@ -1259,7 +1290,8 @@
     "INC-0408",
     "INC-0634",
     "INC-0637",
-    "INC-0658"
+    "INC-0658",
+    "INC-0699"
    ]
   },
   "false-green/real-page-or-response-wrong-behind-green": {
@@ -1342,7 +1374,7 @@
   "false-green/verified-a-different-target": {
    "title": "Verified a shortcut, a part or an old revision instead of what ships",
    "node": "catalog/false-green/verified-a-different-target.md",
-   "occurrences": 11,
+   "occurrences": 12,
    "incidents": [
     "INC-0035",
     "INC-0145",
@@ -1354,7 +1386,8 @@
     "INC-0284",
     "INC-0344",
     "INC-0421",
-    "INC-0474"
+    "INC-0474",
+    "INC-0686"
    ]
   },
   "identity-and-keying/approval-names-wrong-commit": {
@@ -1390,7 +1423,7 @@
   "identity-and-keying/new-id-already-taken": {
    "title": "A newly minted id or name collides with one already in use",
    "node": "catalog/identity-and-keying/new-id-already-taken.md",
-   "occurrences": 9,
+   "occurrences": 10,
    "incidents": [
     "INC-0027",
     "INC-0079",
@@ -1424,7 +1457,7 @@
   "observability/clock-labels-without-clock-evidence": {
    "title": "Timestamp labels disagree with the actual clock",
    "node": "catalog/observability/clock-labels-without-clock-evidence.md",
-   "occurrences": 16,
+   "occurrences": 17,
    "incidents": [
     "INC-0274",
     "INC-0350",
@@ -1467,7 +1500,7 @@
   "observability/missing-or-unverifiable-receipts": {
    "title": "Missing evidence keeps findings unverified",
    "node": "catalog/observability/missing-or-unverifiable-receipts.md",
-   "occurrences": 14,
+   "occurrences": 20,
    "incidents": [
     "INC-0036",
     "INC-0041",
@@ -1488,7 +1521,7 @@
   "spec-and-scope/claims-outrun-available-evidence": {
    "title": "Claims or instructions say more than the evidence supports",
    "node": "catalog/spec-and-scope/claims-outrun-available-evidence.md",
-   "occurrences": 20,
+   "occurrences": 27,
    "incidents": [
     "INC-0089",
     "INC-0300",
@@ -1507,13 +1540,16 @@
     "INC-0660",
     "INC-0662",
     "INC-0668",
-    "INC-0676"
+    "INC-0676",
+    "INC-0692",
+    "INC-0698",
+    "INC-0701"
    ]
   },
   "spec-and-scope/fix-misses-related-consumers": {
    "title": "A local fix leaves sibling cases or callers broken",
    "node": "catalog/spec-and-scope/fix-misses-related-consumers.md",
-   "occurrences": 8,
+   "occurrences": 10,
    "incidents": [
     "INC-0086",
     "INC-0173",
@@ -1522,7 +1558,8 @@
     "INC-0459",
     "INC-0466",
     "INC-0499",
-    "INC-0536"
+    "INC-0536",
+    "INC-0677"
    ]
   },
   "spec-and-scope/framework-contract-assumptions": {
@@ -1569,7 +1606,7 @@
   "spec-and-scope/missing-or-late-prerequisites": {
    "title": "A planned step cannot run because its prerequisite is missing",
    "node": "catalog/spec-and-scope/missing-or-late-prerequisites.md",
-   "occurrences": 11,
+   "occurrences": 12,
    "incidents": [
     "INC-0063",
     "INC-0075",
@@ -1581,13 +1618,14 @@
     "INC-0269",
     "INC-0304",
     "INC-0353",
-    "INC-0429"
+    "INC-0429",
+    "INC-0679"
    ]
   },
   "spec-and-scope/records-drift-or-lose-provenance": {
    "title": "A cited baseline, count, line, or digest no longer matches its source",
    "node": "catalog/spec-and-scope/records-drift-or-lose-provenance.md",
-   "occurrences": 17,
+   "occurrences": 21,
    "incidents": [
     "INC-0055",
     "INC-0147",
@@ -1604,13 +1642,15 @@
     "INC-0639",
     "INC-0646",
     "INC-0647",
-    "INC-0659"
+    "INC-0659",
+    "INC-0680",
+    "INC-0685"
    ]
   },
   "spec-and-scope/requirements-and-limits-collide": {
    "title": "Requirements, units, or hard limits cannot hold together",
    "node": "catalog/spec-and-scope/requirements-and-limits-collide.md",
-   "occurrences": 19,
+   "occurrences": 22,
    "incidents": [
     "INC-0071",
     "INC-0102",
@@ -1626,13 +1666,14 @@
     "INC-0650",
     "INC-0655",
     "INC-0669",
-    "INC-0670"
+    "INC-0670",
+    "INC-0682"
    ]
   },
   "spec-and-scope/tests-do-not-prove-the-contract": {
    "title": "Green tests omit or misstate required behavior",
    "node": "catalog/spec-and-scope/tests-do-not-prove-the-contract.md",
-   "occurrences": 13,
+   "occurrences": 16,
    "incidents": [
     "INC-0105",
     "INC-0159",
@@ -1646,7 +1687,9 @@
     "INC-0391",
     "INC-0535",
     "INC-0568",
-    "INC-0584"
+    "INC-0584",
+    "INC-0681",
+    "INC-0683"
    ]
   },
   "spec-and-scope/wrong-owner-path-or-scope": {
@@ -1801,7 +1844,7 @@
   "tooling-paths/argument-read-as-other-kind": {
    "title": "A helper or runner reads your argument as a different kind or name",
    "node": "catalog/tooling-paths/argument-read-as-other-kind.md",
-   "occurrences": 10,
+   "occurrences": 12,
    "incidents": [
     "INC-0137",
     "INC-0518",
@@ -1812,13 +1855,15 @@
     "INC-0581",
     "INC-0582",
     "INC-0597",
-    "INC-0604"
+    "INC-0604",
+    "INC-0687",
+    "INC-0689"
    ]
   },
   "tooling-paths/chain-ran-on-after-failure": {
    "title": "A shell chain ran on after a failed step, or a refusal sank safe steps",
    "node": "catalog/tooling-paths/chain-ran-on-after-failure.md",
-   "occurrences": 8,
+   "occurrences": 10,
    "incidents": [
     "INC-0046",
     "INC-0050",
@@ -1833,7 +1878,7 @@
   "tooling-paths/edit-or-match-hit-wrong-bytes": {
    "title": "An edit anchor or text match hit different bytes than you meant",
    "node": "catalog/tooling-paths/edit-or-match-hit-wrong-bytes.md",
-   "occurrences": 9,
+   "occurrences": 10,
    "incidents": [
     "INC-0024",
     "INC-0030",
@@ -1843,13 +1888,14 @@
     "INC-0475",
     "INC-0561",
     "INC-0574",
-    "INC-0664"
+    "INC-0664",
+    "INC-0688"
    ]
   },
   "tooling-paths/path-resolves-from-wrong-root": {
    "title": "A relative path or link resolves from a different root than assumed",
    "node": "catalog/tooling-paths/path-resolves-from-wrong-root.md",
-   "occurrences": 6,
+   "occurrences": 7,
    "incidents": [
     "INC-0177",
     "INC-0212",
@@ -1922,7 +1968,7 @@
   "tooling-paths/zsh-expansion-surprises": {
    "title": "zsh reads your variable differently: colon modifier, word split, array",
    "node": "catalog/tooling-paths/zsh-expansion-surprises.md",
-   "occurrences": 8,
+   "occurrences": 10,
    "incidents": [
     "INC-0165",
     "INC-0207",

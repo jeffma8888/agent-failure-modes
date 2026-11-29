@@ -6,7 +6,7 @@ classes: [false-green, observability]
 severity: medium
 status: fixed
 topic: false-green/count-or-total-computed-wrong
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0259 - Sum every runner the earlier record summed
@@ -42,6 +42,12 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 ## Transferable rule
 
 > Compute a total with the same formula as the earlier record, covering every runner
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A revision audit searched only one column and missed a requirement identifier present in a second column. Restoring the field coverage used in the preceding round exposed the miss.
 
 ## Related
 

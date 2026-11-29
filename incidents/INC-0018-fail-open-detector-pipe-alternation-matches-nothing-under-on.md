@@ -6,7 +6,7 @@ classes: [detector-fail-open]
 severity: high
 status: fixed
 topic: detector-fail-open/wrong-parser-or-pattern
-occurrences: 2
+occurrences: 3
 ---
 
 # INC-0018 - Fail-open detector: pipe alternation matches nothing under one regex flavor
@@ -45,9 +45,10 @@ A synthetic 'credential refresh failed' line in a tmp file caused the fixed matc
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-25 - A reviewer used an escaped alternation in a ripgrep expression, carrying over basic grep syntax. The expression looked for a literal pipe instead of selecting either alternative.
+- 2026-11-29 - A review search carried over escape syntax from a different search tool. The tool guard caught the incompatible syntax before that search could be used as evidence.
 
 ## Related
 

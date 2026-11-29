@@ -8,7 +8,7 @@ Independent agents or sessions contend for one shared resource - a rate-limited 
 
 **You are probably here if:** Jobs stall, race or vanish because several agents or runs share one thing: a provider quota, a host lock or load gate, a cluster, a worktree, a script.
 
-19 incidents filed here (22 occurrences); 17 more filed elsewhere are also tagged concurrency.
+20 incidents filed here (24 occurrences); 17 more filed elsewhere are also tagged concurrency.
 
 ## Incidents
 
@@ -22,6 +22,13 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
   - 2026-11-19 - A lead issued a teammate spawn and the write of a tracking file in one parallel batch, so the file recorded a thread id the spawn had not yet returned; a later retain call on that id failed with thread not found.
   - 2026-11-26 - A tracking log and a durable note recorded a guessed commit hash in the parallel batch that created the commit. The lead found the mismatch after reading the commit output.
   - 2026-11-26 - Second time in one evening: a lead wrote a spawned thread's id into a retain call, a roster and a memory note in the batch after the spawn, from an id it had composed, not read; the retain failed with thread not found. The roster write must now quote the spawn output line.
+
+### [INC-0066](../../incidents/INC-0066-a-worker-s-end-of-run-cleanup-deleted-a-shared-scratch-direc.md) - A worker's end-of-run cleanup deleted a shared scratch directory, taking the coordinator's live watcher and its log with it
+- occurrences 2, severity medium, status mitigated
+- **Signature:** Two agents are told to use the same scratch directory, and one of them finishes by deleting the directory recursively.
+- **Rule:** Delete only the files you created, by name, never a parent directory you were pointed at; a successful create-parents call says nothing about ownership. Give each worker its own scratch subdirectory, never run a live control process from shared temp space, and report every delete.
+- **Recurrences:**
+  - 2026-11-29 - An author's end-of-run clean-up removed cache files in the lead's scratch folder that the author had not created; reported in the author's own account. Rule restated: delete only what you created.
 
 ### [INC-0011](../../incidents/INC-0011-concurrent-agent-brains-silently-starve-and-kill-each-other.md) - Concurrent agent brains silently starve and kill each other
 - occurrences 1, severity critical, status mitigated
@@ -37,11 +44,6 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - occurrences 1, severity high, status mitigated
 - **Signature:** A release compares text and removes a link that may now belong to another holder.
 - **Rule:** A release removes a lock only after proving, under the guard, that the lock target is the caller's own recorded stage.
-
-### [INC-0066](../../incidents/INC-0066-a-worker-s-end-of-run-cleanup-deleted-a-shared-scratch-direc.md) - A worker's end-of-run cleanup deleted a shared scratch directory, taking the coordinator's live watcher and its log with it
-- occurrences 1, severity medium, status mitigated
-- **Signature:** Two agents are told to use the same scratch directory, and one of them finishes by deleting the directory recursively.
-- **Rule:** Delete only the files you created, by name, never a parent directory you were pointed at; a successful create-parents call says nothing about ownership. Give each worker its own scratch subdirectory, never run a live control process from shared temp space, and report every delete.
 
 ### [INC-0117](../../incidents/INC-0117-signalling-a-process-group-of-only-zombie-members-returned-a.md) - Signalling a process group of only zombie members returned a permission error on macOS
 - occurrences 1, severity medium, status fixed
@@ -78,23 +80,16 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - **Signature:** Every runtime job, from a full suite to one read-only browser check, waits for the same host one-minute load average to fall under a fixed limit, while processes the team does not own set that load.
 - **Rule:** Do not let one host-wide load threshold admit every job alike: size the gate to the job, attribute the load to its owners first, and reserve capacity for any observation that has a deadline.
 
-### [INC-0575](../../incidents/INC-0575-a-lock-design-passed-its-own-14-tests-and-a-reviewer-s-four.md) - A lock design passed its own 14 tests, and a reviewer's four forced interleavings each broke it
-- occurrences 1, severity medium, status mitigated
-- **Signature:** Tests of the happy paths pass, and timing between two steps of publication is untested.
-- **Rule:** A lock or queue needs tests that force a signal or cancel between every pair of publication steps; publish ownership atomically and only when complete.
+The 8 entries below are listed by title only so this node stays under 12 KB. Open the page, or run `python3 tools/afm.py show INC-XXXX`, for its signature and rule.
 
-### [INC-0445](../../incidents/INC-0445-a-migration-lock-covered-the-whole-branch-when-it-needed-to.md) - A migration lock covered the whole branch when it needed to cover only the generators and schema paths
-- occurrences 1, severity low, status fixed
-- **Signature:** A second branch idled although most of its work did not touch the locked resource.
-- **Rule:** Scope a lock to the shared paths and commands it protects, not the whole branch, and state how a second branch rejoins after the holder merges
-
-The 5 entries below are listed by title only so this node stays under 12 KB. Open the page, or run `python3 tools/afm.py show INC-XXXX`, for its signature and rule.
-
+- [INC-0575](../../incidents/INC-0575-a-lock-design-passed-its-own-14-tests-and-a-reviewer-s-four.md) - A lock design passed its own 14 tests, and a reviewer's four forced interleavings each broke it (n=1, medium)
+- [INC-0445](../../incidents/INC-0445-a-migration-lock-covered-the-whole-branch-when-it-needed-to.md) - A migration lock covered the whole branch when it needed to cover only the generators and schema paths (n=1, low)
 - [INC-0471](../../incidents/INC-0471-drafts-proposed-test-database-ports-by-reading-tracked-text.md) - Drafts proposed test database ports by reading tracked text, and two clashed with each other and two with live listeners (n=1, low)
 - [INC-0544](../../incidents/INC-0544-a-walk-load-limit-was-unreachable-because-the-host-floor-wit.md) - A walk load limit was unreachable because the host floor without any team job sat above it (n=1, low)
 - [INC-0556](../../incidents/INC-0556-a-polling-host-lock-does-not-serve-waiters-in-order-so-a-tes.md) - A polling host lock does not serve waiters in order, so a test run queued after its own setup took the lock first and failed on a database setup had not created (n=1, low)
 - [INC-0557](../../incidents/INC-0557-the-lock-holder-waited-for-the-load-to-fall-while-still-hold.md) - The lock holder waited for the load to fall while still holding the host lock, and eleven agents fed that one lock, so waits of 20 minutes became normal (n=1, low)
 - [INC-0558](../../incidents/INC-0558-two-agents-cancelled-their-queued-heavy-jobs-by-task-id-duri.md) - Two agents cancelled their queued heavy jobs by task id during a pause, but the queued shells survived; one later took the host lock and ran its test after the agent had reported it cancelled (n=1, low)
+- [INC-0700](../../incidents/INC-0700-a-parallel-batch-issued-later-reads-before-either-of-two-ord.md) - A parallel batch issued later reads before either of two ordered briefs could govern them (n=1, low)
 
 ## Also tagged concurrency
 

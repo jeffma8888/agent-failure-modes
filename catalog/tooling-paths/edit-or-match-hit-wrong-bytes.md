@@ -6,7 +6,7 @@
 
 **Rule:** Treat strings as bytes the tool will interpret: quote heredocs (<<'EOF'), anchor replacements on the whole unique line and diff afterwards, put specific rewrite rules before general ones, strip escape codes and trailing padding before matching, exclude your own command from process searches, and assert the match count.
 
-9 incidents, 9 occurrences. Ordered by occurrences, then severity, then id.
+10 incidents, 10 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -51,3 +51,8 @@
 - occurrences 1, severity low, status mitigated
 - **Signature:** An edited document displays backslash escape spellings where line breaks or punctuation were intended.
 - **Rule:** Treat edit arguments as literal text unless decoding is documented; supply the actual intended characters and read the changed file on disk after every edit.
+
+### [INC-0688](../../incidents/INC-0688-retrying-a-failed-patch-inserted-the-same-guard-a-second-tim.md) - Retrying a failed patch inserted the same guard a second time
+- occurrences 1, severity low, status mitigated
+- **Signature:** A patch reports an error; the same change is retried, and inspection finds two copies of the insertion on disk.
+- **Rule:** Read the current target and diff after a failed patch before retrying; reconcile any writes already made and verify the completed change appears exactly once.

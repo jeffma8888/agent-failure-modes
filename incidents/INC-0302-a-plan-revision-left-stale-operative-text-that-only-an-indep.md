@@ -6,7 +6,7 @@ classes: [spec-and-scope, false-green]
 severity: medium
 status: fixed
 topic: spec-and-scope/records-drift-or-lose-provenance
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0302 - A plan revision left stale operative text that only an independent review caught
@@ -42,6 +42,12 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 ## Transferable rule
 
 > After a revision, check every operative sentence and count against the replacement, using a reviewer who did not write it
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A wrong count in a draft brief was first patched by adding a correction inside the sentence, which left the old count operative beside the new one; the writer rewrote the sentence whole before sending.
 
 ## Related
 

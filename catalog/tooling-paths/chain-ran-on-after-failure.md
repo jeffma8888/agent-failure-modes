@@ -6,9 +6,17 @@
 
 **Rule:** Validate every precondition before the first write, join dependent steps with && (never ; or a pipe into a formatter), print each step's exit status, put external and destructive writes last, split the chain at every approval boundary, and dry-run the WHOLE script on scratch copies.
 
-8 incidents, 8 occurrences. Ordered by occurrences, then severity, then id.
+8 incidents, 10 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
+
+### [INC-0051](../../incidents/INC-0051-a-fallible-edit-script-followed-by-a-semicolon-let-the-commi.md) - A fallible edit script followed by a semicolon let the commit run on a partial result
+- occurrences 3, severity low, status fixed
+- **Signature:** A script that writes several files is followed by a commit joined with a semicolon, and the script's output contains a traceback.
+- **Rule:** Validate all preconditions before the first write, and never let a later step run after an earlier one failed: join dependent steps with a short-circuit and, not a semicolon.
+- **Recurrences:**
+  - 2026-11-27 - A four-file update failed an assertion after one write. The next shell command still committed the partial result under a message describing all four files; the traceback and the commit contents exposed the mismatch.
+  - 2026-11-29 - A size check failed after the first file of a multi-file update had changed. The short-circuit correctly stopped the commit this time, but the assertion still left partial local changes; the retry had to account for the file already changed.
 
 ### [INC-0357](../../incidents/INC-0357-a-landing-helper-piped-a-guarded-commit-into-a-formatter-so.md) - A landing helper piped a guarded commit into a formatter, so the guard's failure did not stop the cleanup
 - occurrences 3, severity low, status fixed
@@ -37,8 +45,3 @@
 - occurrences 1, severity low, status fixed
 - **Signature:** A single shell command performs an edit, a commit and a push, and the push is subject to a per-call human approval rule.
 - **Rule:** Never bundle unattended-safe steps with a step that needs a human's approval. Split the chain at the approval boundary so a refusal costs only the gated step.
-
-### [INC-0051](../../incidents/INC-0051-a-fallible-edit-script-followed-by-a-semicolon-let-the-commi.md) - A fallible edit script followed by a semicolon let the commit run on a partial result
-- occurrences 1, severity low, status fixed
-- **Signature:** A script that writes several files is followed by a commit joined with a semicolon, and the script's output contains a traceback.
-- **Rule:** Validate all preconditions before the first write, and never let a later step run after an earlier one failed: join dependent steps with a short-circuit and, not a semicolon.

@@ -6,14 +6,16 @@
 
 **Rule:** Maintain an executable per-case inventory tying each required behavior to a collected assertion and qualifying run, with discovery witnesses, stable oracles, and whole-suite comparison after product changes.
 
-13 incidents, 13 occurrences. Ordered by occurrences, then severity, then id.
+15 incidents, 16 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
 ### [INC-0105](../../incidents/INC-0105-a-function-signature-named-in-the-plan-but-never-called-by-a.md) - A function signature named in the plan but never called by any test shipped ignoring its second argument
-- occurrences 1, severity medium, status fixed
+- occurrences 2, severity medium, status fixed
 - **Signature:** The plan names a parameter that no test exercises.
 - **Rule:** Every planned parameter needs a test that makes it matter.
+- **Recurrences:**
+  - 2026-11-27 - A plan's decision story made a ruling that no later story's acceptance tested, so the implementation could ignore it unseen; found by a pass over every item the plan decides. Rule adopted: every decision a story makes needs a later story whose acceptance tests it.
 
 ### [INC-0159](../../incidents/INC-0159-a-second-reader-of-the-same-registry-file-was-at-risk-of-rep.md) - A second reader of the same registry file was at risk of replacing the first
 - occurrences 1, severity medium, status fixed
@@ -59,6 +61,16 @@
 - occurrences 1, severity medium, status mitigated
 - **Signature:** A branch that changes product code passes type, lint, identity and backlog checks, but no whole-unit comparison ran.
 - **Rule:** A branch that changes product code merges only after a whole-unit comparison equal to the frozen baseline.
+
+### [INC-0681](../../incidents/INC-0681-a-reviewer-accepted-a-planned-check-of-one-record-as-proof-f.md) - A reviewer accepted a planned check of one record as proof for a requirement covering every record
+- occurrences 1, severity medium, status mitigated
+- **Signature:** A review closes a finding by quoting a test line about one instance (the last event, the first item) while the requirement it traces to says every, all or none.
+- **Rule:** Before accepting a test as sufficient evidence of closure, compare the population it covers with the one the source requirement names (every, all, none), and require coverage of the full stated population.
+
+### [INC-0683](../../incidents/INC-0683-a-prerequisite-audit-reported-a-pass-after-checking-for-any.md) - A prerequisite audit reported a pass after checking for any document instead of the required one
+- occurrences 1, severity medium, status mitigated
+- **Signature:** An audit checks that each item reaches some predecessor of the required type and reports a pass, although the plan requires a particular predecessor per item.
+- **Rule:** Before reporting a pass, compare the check's exact predicate with the requirement, test the required relationship rather than an easier substitute, and state the predicate actually tested.
 
 ### [INC-0387](../../incidents/INC-0387-one-review-asked-to-delete-an-error-text-assertion-while-ano.md) - One review asked to delete an error-text assertion while another asked to pin the text
 - occurrences 1, severity low, status fixed

@@ -1,0 +1,48 @@
+---
+id: INC-0694
+title: A pre-relay simulation found an unlisted capability in one review amendment and gate changes for thirteen stories from dependency edits
+date: 2026-11-27
+classes: [false-green, delegation, spec-and-scope]
+severity: medium
+status: mitigated
+topic: false-green/oracle-or-claim-written-from-memory
+occurrences: 1
+---
+
+# INC-0694 - A pre-relay simulation found an unlisted capability in one review amendment and gate changes for thirteen stories from dependency edits
+
+**Catalog:** [root](../catalog/README.md) / [false-green](../catalog/false-green/README.md) / [A test oracle, locator or review claim came from memory, not source](../catalog/false-green/oracle-or-claim-written-from-memory.md)
+
+**Cost:** The simulation exposed one unlisted capability and changes to the inherited gates of thirteen stories that the review had not reported; no downstream effect or repair time was stated.
+
+## Signature - how you recognise it
+
+A review supplies ready-made replacement text for its repairs and the lead forwards it; nobody has applied it to the document and looked at what else changes.
+
+## What happened
+
+A reviewer of a planning document supplied exact replacement text for its repairs, and in earlier rounds the lead had passed such text to the author as given. This time the lead simulated it before sending: it applied the replacements to a copy, diffed the gates each story inherits, and read each replacement against its requirement. One replacement turned out to require a client capability (reading audit through the command-line client) that the requirement's command list does not include and that the plan leaves to a design document to decide. The dependency edits also changed which gates thirteen stories inherit, which the review did not report.
+
+## Root cause
+
+Earlier rounds forwarded exact replacements as supplied. In this round the review did not report the downstream effect of the dependency edits.
+
+## Why it was hard to see
+
+Ready-to-paste text can look complete even though its assumptions and downstream effects need separate checks against the requirement and the dependency graph.
+
+## Fix
+
+Before relaying, the lead applied the replacements to a copy, diffed the inherited gates and read each replacement against its requirement. Rule adopted: any conflict found this way goes to both reviewer and author for a ruling.
+
+## Verification
+
+Checked: the replacements were applied to a copy, the inherited gates were diffed, and each replacement was read against its requirement. Not stated in the input: whether the replacement text relayed as given in earlier rounds was re-examined, how the conflict was ruled, or what was done about the changed gates.
+
+## Transferable rule
+
+> Treat a reviewer's suggested fix as unreviewed text: before forwarding it, apply it to a copy, hold it to the same checks as the author's text (its sources, decisions reserved elsewhere, inherited gates), and send any conflict to both reviewer and author for a ruling.
+
+## Related
+
+[INC-0062](./INC-0062-a-reviewer-s-claim-about-framework-behaviour-was-wrong-and-a.md) [INC-0220](./INC-0220-a-reviewer-proposed-text-was-at-risk-of-being-applied-by-its.md) [INC-0576](./INC-0576-a-reviewer-tested-a-proposed-supersession-line-with-the-real.md) [INC-0057](./INC-0057-a-revision-that-closed-every-finding-introduced-new-defects.md) [INC-0667](./INC-0667-a-requirements-document-s-option-set-settled-a-question-the.md)

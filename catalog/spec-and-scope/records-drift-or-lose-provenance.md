@@ -6,16 +6,24 @@
 
 **Rule:** Pin derived records to current source revisions, preserve reviewed bytes, and reconcile citations, counts, rulings, and signatures against the exact source; diff unchanged ranges before reviewing the actual delta.
 
-16 incidents, 17 occurrences. Ordered by occurrences, then severity, then id.
+18 incidents, 21 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
 ### [INC-0198](../../incidents/INC-0198-a-ledger-derived-from-a-token-range-went-stale-when-a-row-jo.md) - A ledger derived from a token range went stale when a row joined the range
-- occurrences 2, severity medium, status fixed
+- occurrences 3, severity medium, status fixed
 - **Signature:** The ledger no longer matched the plan.
 - **Rule:** Regenerate a ledger derived from a range at each revision and state the derived count
 - **Recurrences:**
   - 2026-11-19 - Hand-typed incident and class counts in a public repository description went stale as the corpus grew. A human noticed; tools/sync_repo_meta.py now generates the description from the corpus and the push checklist requires it. Cost: stale metadata and correction; no time estimate.
+  - 2026-11-27 - A traceability table and the per-item trace column represented the same mapping but disagreed in about twenty places. A consistency script exposed the divergence; compare the mappings mechanically or generate one from the other.
+
+### [INC-0302](../../incidents/INC-0302-a-plan-revision-left-stale-operative-text-that-only-an-indep.md) - A plan revision left stale operative text that only an independent review caught
+- occurrences 2, severity medium, status fixed
+- **Signature:** A revised plan still directed work to a superseded file and carried wrong counts.
+- **Rule:** After a revision, check every operative sentence and count against the replacement, using a reviewer who did not write it
+- **Recurrences:**
+  - 2026-11-29 - A wrong count in a draft brief was first patched by adding a correction inside the sentence, which left the old count operative beside the new one; the writer rewrote the sentence whole before sending.
 
 ### [INC-0055](../../incidents/INC-0055-a-scope-cut-was-mapped-against-the-previous-version-of-its-b.md) - A scope cut was mapped against the previous version of its baseline document
 - occurrences 1, severity medium, status fixed
@@ -46,11 +54,6 @@
 - occurrences 1, severity medium, status fixed
 - **Signature:** Correct line citations became off by one after a later plan revision.
 - **Rule:** Cite plan rows by identity; line drift alone is not a finding
-
-### [INC-0302](../../incidents/INC-0302-a-plan-revision-left-stale-operative-text-that-only-an-indep.md) - A plan revision left stale operative text that only an independent review caught
-- occurrences 1, severity medium, status fixed
-- **Signature:** A revised plan still directed work to a superseded file and carried wrong counts.
-- **Rule:** After a revision, check every operative sentence and count against the replacement, using a reviewer who did not write it
 
 ### [INC-0326](../../incidents/INC-0326-a-signer-recomputed-the-declared-digest-before-signing-and-k.md) - A signer recomputed the declared digest before signing and kept the signature outside the hashed range
 - occurrences 1, severity medium, status fixed
@@ -87,7 +90,17 @@
 - **Signature:** A stored preference line states a motive or positive goal where the source stated only an exclusion, and a later decline cites that goal as its reason.
 - **Rule:** When compressing a preference, keep its polarity and scope (out versus merely ranked lower); never turn a motive clause into a gate, and use a stored preference as a reject reason only if it agrees with the rubric that scores it.
 
+### [INC-0680](../../incidents/INC-0680-re-checks-of-a-plan-revision-could-not-see-removed-condition.md) - Re-checks of a plan revision could not see removed conditions: one listed cells that got shorter, one checked only added text
+- occurrences 1, severity medium, status mitigated
+- **Signature:** A revision is verified by a proxy (which cells got shorter, whether the added text is sourced), and a condition the source requires is missing from a line that grew or was rewritten.
+- **Rule:** After any revision, diff old against new for removed words in every acceptance line and exit test, and compare each changed clause with the source requirement it traces to; neither a change in length nor a check that added text is sourced shows that a condition survived.
+
 ### [INC-0659](../../incidents/INC-0659-a-reviewer-called-a-correct-release-count-wrong-because-the.md) - A reviewer called a correct release count wrong because the feed had moved on since the document's date, and the real defect was a missing as-of date
 - occurrences 1, severity low, status mitigated
 - **Signature:** A review marks a number or a state as wrong after checking the live source, the document's date shows it was right when written, and the sentence carries no as-of date.
 - **Rule:** Write every time-varying fact with an as-of date; when reviewing one, check the document's date before calling it wrong, and report currency (stale since) separately from accuracy (wrong on its date).
+
+### [INC-0685](../../incidents/INC-0685-sentence-punctuation-changed-the-bytes-inside-purportedly-ex.md) - Sentence punctuation changed the bytes inside purportedly exact quotes
+- occurrences 1, severity low, status mitigated
+- **Signature:** An exact-span check cannot find the text inside the quotation marks, but finds it when surrounding sentence punctuation is removed.
+- **Rule:** Keep added punctuation outside verbatim quotes and verify the complete text inside each pair of quotation marks against a contiguous span of the source.

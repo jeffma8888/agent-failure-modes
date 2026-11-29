@@ -6,7 +6,7 @@ classes: [checkpoint]
 severity: low
 status: mitigated
 topic: null
-occurrences: 2
+occurrences: 3
 ---
 
 # INC-0516 - Backlog rows stayed open after their fixes merged, so the backlog no longer showed what was done
@@ -45,9 +45,10 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-26 - An approval was already in the review log, but the document header still called the same revision a draft. A later reviewer noticed the split; update the visible status in the same change that records approval.
+- 2026-11-29 - For four days a folder index showed outdated statuses for two documents: status had been changed in each document and never in the index. A third-round reviewer found it. Keep one status source, or update every copy in the same change and compare the copies by script.
 
 ## Related
 

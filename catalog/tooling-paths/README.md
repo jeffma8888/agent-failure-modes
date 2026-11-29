@@ -8,7 +8,7 @@ The shell or tool layer betrays you: command substitution runs inside a string y
 
 **You are probably here if:** A command did other than you typed: a value truncated, a path refused or resolved elsewhere, a chain ran on after a failure, the wrong binary or tree answered.
 
-75 incidents filed here (78 occurrences); 31 more filed elsewhere are also tagged tooling-paths.
+78 incidents filed here (86 occurrences); 32 more filed elsewhere are also tagged tooling-paths.
 
 ## Topics
 
@@ -17,13 +17,13 @@ n = occurrences: incidents filed in the topic plus their repeats.
 | Topic | Go here if | n | Link |
 |---|---|---|---|
 | The tool's own resolution or defaults, not the target, caused it | 'command not found' in a log, a syntax check ran the script, a launch with no process or output, a wrapper ran zero tests, a scoped-config error the real build never raises, a fetch called 'blocked' | 13 | [tool-defaults-not-target](tool-defaults-not-target.md) |
-| A helper or runner reads your argument as a different kind or name | A bare file name taken as a root name, an item named twice acted on twice, a revision id refused where the runner wants the base row, an option the runner lacks is requested, a missing db gets created | 10 | [argument-read-as-other-kind](argument-read-as-other-kind.md) |
-| An edit anchor or text match hit different bytes than you meant | Empty () or control characters in a file you just wrote; a symbol vanished or doubled after a 'confined' edit; a rewrite changed only a prefix; zero matches in visible text; a guard matched itself | 9 | [edit-or-match-hit-wrong-bytes](edit-or-match-hit-wrong-bytes.md) |
-| A shell chain ran on after a failed step, or a refusal sank safe steps | A commit, push or cleanup ran although an earlier edit or check failed; the chain saw the formatter's status; a script died in an unrehearsed step; an approval refusal discarded bundled edits. | 8 | [chain-ran-on-after-failure](chain-ran-on-after-failure.md) |
+| A helper or runner reads your argument as a different kind or name | A bare file name taken as a root name, an item named twice acted on twice, a revision id refused where the runner wants the base row, an option the runner lacks is requested, a missing db gets created | 12 | [argument-read-as-other-kind](argument-read-as-other-kind.md) |
+| A shell chain ran on after a failed step, or a refusal sank safe steps | A commit, push or cleanup ran although an earlier edit or check failed; the chain saw the formatter's status; a script died in an unrehearsed step; an approval refusal discarded bundled edits. | 10 | [chain-ran-on-after-failure](chain-ran-on-after-failure.md) |
+| An edit anchor or text match hit different bytes than you meant | Empty () or control characters in a file you just wrote; a symbol vanished or doubled after a 'confined' edit; a rewrite changed only a prefix; zero matches in visible text; a guard matched itself | 10 | [edit-or-match-hit-wrong-bytes](edit-or-match-hit-wrong-bytes.md) |
+| zsh reads your variable differently: colon modifier, word split, array | A value is silently truncated, 'bad object name' on sha:path, a hash equals the hash of empty input, a loop sends one argument or none, one of two files committed, a checker ran without its env. | 10 | [zsh-expansion-surprises](zsh-expansion-surprises.md) |
 | Code valid alone fails in the host runtime, module form or generator | A spec or helper fails at collection or load (fixture name clash, import.meta under CommonJS, non-erasable syntax); a generated file dirties the tree, fails type-check or lint, or cannot round-trip | 8 | [valid-alone-fails-in-host](valid-alone-fails-in-host.md) |
-| zsh reads your variable differently: colon modifier, word split, array | A value is silently truncated, 'bad object name' on sha:path, a hash equals the hash of empty input, a loop sends one argument or none, one of two files committed, a checker ran without its env. | 8 | [zsh-expansion-surprises](zsh-expansion-surprises.md) |
+| A relative path or link resolves from a different root than assumed | Imports or links break after a file moves, is copied or activates at another depth; a relative path lands outside the workspace; a compare follows symlinks into the host; a link dangles from one tree | 7 | [path-resolves-from-wrong-root](path-resolves-from-wrong-root.md) |
 | The checkout or dependency tree you ran in lacks what the job needs | Module not found from a worktree on an older base, a tracked file 'missing' in a sparse checkout, every check exits early, an install hits the network or fails offline, a lockfile regen changes more | 7 | [tree-lacks-what-job-needs](tree-lacks-what-job-needs.md) |
-| A relative path or link resolves from a different root than assumed | Imports or links break after a file moves, is copied or activates at another depth; a relative path lands outside the workspace; a compare follows symlinks into the host; a link dangles from one tree | 6 | [path-resolves-from-wrong-root](path-resolves-from-wrong-root.md) |
 | Sandbox cannot resolve or authorize the target you actually meant | Refused as outside the workspace though the path is allowed, a regex literal blocked as a path, cd to a variable refused, a search refused as a home-directory scan, a setuid tool denied by a profile. | 6 | [sandbox-refuses-allowed-target](sandbox-refuses-allowed-target.md) |
 
 ## Class-level incidents
@@ -47,12 +47,12 @@ Filed in this class but in none of its topics.
 
 ## Also tagged tooling-paths
 
-31 incidents filed under another home class also carry this class. Listed by the node where they live:
+32 incidents filed under another home class also carry this class. Listed by the node where they live:
 
+- [detector-fail-closed](../detector-fail-closed/README.md): INC-0238, INC-0327, INC-0684
 - [false-green/green-but-cases-never-ran](../false-green/green-but-cases-never-ran.md): INC-0196, INC-0203, INC-0356
 - [vcs-destruction](../vcs-destruction/README.md): INC-0114, INC-0162, INC-0309
 - [concurrency](../concurrency/README.md): INC-0117, INC-0368
-- [detector-fail-closed](../detector-fail-closed/README.md): INC-0238, INC-0327
 - [detector-fail-open/coverage-and-controls-not-proven](../detector-fail-open/coverage-and-controls-not-proven.md): INC-0037, INC-0675
 - [false-green/count-or-total-computed-wrong](../false-green/count-or-total-computed-wrong.md): INC-0070, INC-0652
 - [false-green/step-failed-but-gate-passed](../false-green/step-failed-but-gate-passed.md): INC-0280, INC-0322

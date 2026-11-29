@@ -8,7 +8,7 @@ A monitor or check fires when it should not: it reports a correct artifact as br
 
 **You are probably here if:** A check, scanner, lint or guard accuses an artifact you can see is correct: the quote is on the page, the file never ships, the bytes match main.
 
-15 incidents filed here (16 occurrences); 5 more filed elsewhere are also tagged detector-fail-closed.
+17 incidents filed here (18 occurrences); 5 more filed elsewhere are also tagged detector-fail-closed.
 
 ## Incidents
 
@@ -56,6 +56,11 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - **Signature:** A strict denial rule blocks connects the application makes to its own native listeners.
 - **Rule:** Do not widen an egress allowlist to make the app work; attribute each listener by an operating system query, and allow only listeners owned by instrumented processes.
 
+### [INC-0684](../../incidents/INC-0684-whole-file-checks-mistook-rows-outside-the-target-section-fo.md) - Whole-file checks mistook rows outside the target section for evidence
+- occurrences 1, severity medium, status mitigated
+- **Signature:** A check intended for one table parses or counts the whole document; a legend or a second table matches the same pattern.
+- **Rule:** Bound each parser, assertion, or count to its intended section before matching entries; test that an identical row elsewhere has no effect, and inspect sibling checks for the same fault when it is found.
+
 ### [INC-0052](../../incidents/INC-0052-a-hygiene-rule-written-against-surface-syntax-rejects-valid.md) - A hygiene rule written against surface syntax rejects valid cases; enforce the property at the boundary where it happens
 - occurrences 1, severity low, status fixed
 - **Signature:** A rule meant to guarantee a behaviour (no network calls) is phrased as a ban on a syntactic form (no URL literals), and the code under test legitimately handles that form.
@@ -90,6 +95,11 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - occurrences 1, severity low, status mitigated
 - **Signature:** A whitespace check rejects the output of a code generator.
 - **Rule:** Do not hand-edit generated files to satisfy a whitespace check; exempt them by an exact pattern and keep checking all other files.
+
+### [INC-0693](../../incidents/INC-0693-a-folder-watcher-set-to-detect-teammates-checkpoint-files-fi.md) - A folder watcher set to detect teammates' checkpoint files fired three times on its owner's own writes to the same folder
+- occurrences 1, severity low, status open
+- **Signature:** A watcher on a shared folder wakes its owner, and the change it reports is a file the owner wrote.
+- **Rule:** Watch the exact paths of the expected checkpoint files instead of monitoring an entire folder that the watcher's owner also writes to.
 
 ## Also tagged detector-fail-closed
 

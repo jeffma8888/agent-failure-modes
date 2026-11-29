@@ -6,7 +6,7 @@ classes: [observability, spec-and-scope]
 severity: medium
 status: fixed
 topic: observability/clock-labels-without-clock-evidence
-occurrences: 10
+occurrences: 11
 ---
 
 # INC-0274 - Write times from a command output, not from memory
@@ -45,7 +45,7 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 
 ## Recurrences
 
-Occurrences: 10. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 11. Repeats of this failure are recorded here instead of as new incidents.
 
 - [INC-0350](./INC-0350-time-stamps-written-from-an-estimate-ran-ahead-of-the-clock.md) - 2026-11-01 - Time stamps written from an estimate ran ahead of the clock
 - [INC-0373](./INC-0373-two-replies-were-stamped-with-times-ahead-of-the-clock.md) - 2026-11-01 - Two replies were stamped with times ahead of the clock
@@ -56,6 +56,7 @@ Occurrences: 10. Repeats of this failure are recorded here instead of as new inc
 - [INC-0456](./INC-0456-the-lead-wrote-ruling-timestamps-from-memory-three-times-and.md) - 2026-11-02 - The lead wrote ruling timestamps from memory three times and had to correct them
 - [INC-0567](./INC-0567-heading-times-in-several-rulings-and-briefs-ran-thirty-to-se.md) - 2026-11-04 - Heading times in several rulings and briefs ran thirty to seventy minutes ahead of the real clock
 - [INC-0606](./INC-0606-ruling-labels-written-from-an-estimated-clock-ran-up-to-six.md) - 2026-11-04 - Ruling labels written from an estimated clock ran up to six minutes ahead of the real clock
+- 2026-11-29 - A document's status line recorded the date the job was sent, not the date the revision was written two days later; the lead corrected it. Rule restated: write a date from the clock at the time of writing, never from the brief.
 
 ## Related
 

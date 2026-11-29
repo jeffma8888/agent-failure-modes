@@ -6,7 +6,7 @@
 
 **Rule:** Never treat a reply as the only signal of completion. Discriminators: when a teammate shows finished or paused, or its output file stops changing, read the file and the run state at once and grade from disk; check who spoke last per teammate instead of assuming silence means running; read a real clock; never end a turn waiting on a message alone.
 
-8 incidents, 8 occurrences. Ordered by occurrences, then severity, then id.
+9 incidents, 9 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -25,6 +25,11 @@
 - occurrences 1, severity medium, status fixed
 - **Signature:** A teammate finished and replied, but the lead assumed work was still in flight.
 - **Rule:** Verify the last speaker per teammate instead of assuming no news means work is running.
+
+### [INC-0695](../../incidents/INC-0695-an-author-s-final-message-was-the-unexpanded-text-of-a-comma.md) - An author's final message was the unexpanded text of a command meant to print its report; the send confirmation was taken as delivery and the report file deleted
+- occurrences 1, severity medium, status mitigated
+- **Signature:** A teammate's final message is a command substitution, not prose; the file it names no longer exists; and the teammate's closing text says the full report was sent.
+- **Rule:** Paste the report itself into the final message, verify the recipient-visible payload rather than accepting a send confirmation as proof of its contents, and retain any referenced file until the reader confirms receipt.
 
 ### [INC-0449](../../incidents/INC-0449-the-lead-missed-six-teammate-replies-across-a-context-compac.md) - The lead missed six teammate replies across a context compaction and left the critical-path engineer idle for 35 minutes
 - occurrences 1, severity low, status fixed

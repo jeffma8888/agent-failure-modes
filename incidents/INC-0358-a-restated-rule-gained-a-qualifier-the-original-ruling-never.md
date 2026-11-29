@@ -6,7 +6,7 @@ classes: [observability, spec-and-scope]
 severity: medium
 status: fixed
 topic: null
-occurrences: 3
+occurrences: 5
 ---
 
 # INC-0358 - A restated rule gained a qualifier the original ruling never had
@@ -45,10 +45,12 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 
 ## Recurrences
 
-Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 5. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-26 - A design document labelled one choice as the upstream requirements document's default, but the label contradicted that document's own option set; a second-model reviewer found it.
 - 2026-11-26 - In the next version of the same design document, upstream priorities and conditions were paraphrased under a default label, so the requirements document appeared to say something it did not; the reviewer required verbatim quotes of upstream priorities and conditions.
+- 2026-11-27 - Fixing a finding, a plan author rewrote an acceptance line and replaced the requirement's qualifier (a representative sample) with a weaker one (the sample its owner names), adding a new blocking defect; a second-model reviewer caught it on re-verification.
+- 2026-11-27 - Three plan items misstated an upstream design: a role restriction and a budget scope had no source, and a conditional default lost its condition. The author found them by rereading the design. Preserve stated conditions and put open choices in explicit decision items.
 
 ## Related
 

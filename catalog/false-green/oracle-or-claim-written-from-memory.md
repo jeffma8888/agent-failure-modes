@@ -6,7 +6,7 @@
 
 **Rule:** Bind every oracle, locator, identifier and behavior claim to its source of truth at the installed or pinned version: cite the line that renders or defines it and search for each name. Treat a fix or review claim as a new claim to verify, and review independently by deriving your own list before reading the author's. Run a new root green on unchanged code before any mutation.
 
-13 incidents, 15 occurrences. Ordered by occurrences, then severity, then id.
+14 incidents, 16 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -55,10 +55,15 @@
 - **Signature:** A test asserts that a selector for a hidden field matches nothing, and the library renders a hidden input with the field id.
 - **Rule:** A regression root must be green on unchanged code before any mutation; an absence selector for a hidden field must account for the hidden input the library still renders.
 
-### [INC-0657](../../incidents/INC-0657-documentation-urls-and-vendor-quotes-were-cited-from-memory.md) - Documentation URLs and vendor quotes were cited from memory: five links returned 404 and two quotes were no longer on the live pages
+### [INC-0657](../../incidents/INC-0657-documentation-urls-were-cited-from-memory-five-links-returne.md) - Documentation URLs were cited from memory: five links returned 404
 - occurrences 1, severity medium, status mitigated
-- **Signature:** A cited URL or a quoted phrase has no fetch behind it in the current revision: the link returns 404, or the words are not on the page as it reads today.
+- **Signature:** A cited URL has no fetch behind it in the current revision, and the link returns 404.
 - **Rule:** Fetch every URL before you cite it or hand it to anyone, and copy it from the page that loaded; quote only text from a fetch made in the revision that cites it. A remembered or reconstructed route is a guess, and so is wording from an earlier visit.
+
+### [INC-0694](../../incidents/INC-0694-a-pre-relay-simulation-found-an-unlisted-capability-in-one-r.md) - A pre-relay simulation found an unlisted capability in one review amendment and gate changes for thirteen stories from dependency edits
+- occurrences 1, severity medium, status mitigated
+- **Signature:** A review supplies ready-made replacement text for its repairs and the lead forwards it; nobody has applied it to the document and looked at what else changes.
+- **Rule:** Treat a reviewer's suggested fix as unreviewed text: before forwarding it, apply it to a copy, hold it to the same checks as the author's text (its sources, decisions reserved elsewhere, inherited gates), and send any conflict to both reviewer and author for a ruling.
 
 ### [INC-0455](../../incidents/INC-0455-a-provenance-check-that-the-generator-can-never-satisfy-the.md) - A provenance check that the generator can never satisfy: the zero parent id on every snapshot
 - occurrences 1, severity low, status fixed

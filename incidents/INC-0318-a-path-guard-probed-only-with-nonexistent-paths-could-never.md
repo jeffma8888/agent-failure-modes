@@ -6,7 +6,7 @@ classes: [false-green, detector-fail-open]
 severity: medium
 status: fixed
 topic: false-green/check-satisfied-by-unrelated-cause
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0318 - A path guard probed only with nonexistent paths could never fail
@@ -42,6 +42,12 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 ## Transferable rule
 
 > Negative targets must exist; pair every guard with a positive control that must return the other value, and run one selftest on the real unpatched checker
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A refusal check was planned before the operation it was supposed to reject would exist, so absence could stand in for refusal. The reviewer missed it on the first pass and found it when rechecking negative cases. Check that the operation exists before testing refusal.
 
 ## Related
 

@@ -6,7 +6,7 @@ classes: [delegation]
 severity: low
 status: mitigated
 topic: delegation/reviewer-not-independent-or-free
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0635 - A review was assigned to a reviewer by role name, but the reviewer and the author ran the same model, so it was not an independent review
@@ -42,6 +42,12 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 ## Transferable rule
 
 > Choose each reviewer by the model of its thread, checked against the author's thread, not by role name.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A reviewer ran under the same model as the author after a model change, but its header repeated the brief's earlier independence claim. The lead compared it with the index and the stored run record. Check actual run models and do not count a same-model review toward approval.
 
 ## Related
 

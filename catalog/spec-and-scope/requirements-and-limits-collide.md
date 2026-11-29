@@ -6,9 +6,18 @@
 
 **Rule:** Check all requirements together on explicit units and edge cases before signing, including dependency contracts, hard size limits, producer-consumer compatibility, and final-step rounding.
 
-15 incidents, 19 occurrences. Ordered by occurrences, then severity, then id.
+16 incidents, 22 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
+
+### [INC-0127](../../incidents/INC-0127-a-document-already-at-its-hard-size-cap-had-no-room-for-the.md) - A document already at its hard size cap had no room for the next transcription, so the cap was met only after editing
+- occurrences 4, severity medium, status fixed
+- **Signature:** An edit is made first and the size cap is discovered afterward.
+- **Rule:** Plan against a hard cap before the edit, not after.
+- **Recurrences:**
+  - 2026-11-26 - A design document's first five sections used 69 KB of a 70 KB cap before the tail sections existed, forcing about 6 KB of trims over 70 exact-match edits; the skeleton had no per-section byte budget. A template check left to the end also found six sections missing a required table.
+  - 2026-11-27 - A set of thirteen revisions consumed about 5,500 of the 5,548 bytes remaining under a document cap. Repeated byte counts showed that prose had to be trimmed five times during the work instead of budgeting trims first.
+  - 2026-11-27 - Three sections exceeded byte allowances set in a capped document outline. A fill helper exposed the overruns; the follow-up rule required measuring each completed section against its allowance.
 
 ### [INC-0650](../../incidents/INC-0650-an-options-comparison-applied-the-same-hard-constraint-at-di.md) - An options comparison applied the same hard constraint at different severities
 - occurrences 4, severity medium, status fixed
@@ -18,13 +27,6 @@
   - 2026-11-26 - A requirements document's option set listed a con shared by every option under only one of them; a second-model reviewer flagged it.
   - 2026-11-26 - Retagging an elimination to cite a requirement left two options citing one requirement with different tags; the author flagged the pair to the reviewer. Same-condition-same-tag applies to requirements as well as invariants, with the differing condition stated in both cons.
   - 2026-11-26 - While downgrading over-aggressive eliminations in a design document, one option that an approved top-priority requirement rules out was left viable: the requirement was not re-applied to every viable option after the retag. A reviewer's re-verification caught it.
-
-### [INC-0127](../../incidents/INC-0127-a-document-already-at-its-hard-size-cap-had-no-room-for-the.md) - A document already at its hard size cap had no room for the next transcription, so the cap was met only after editing
-- occurrences 2, severity medium, status fixed
-- **Signature:** An edit is made first and the size cap is discovered afterward.
-- **Rule:** Plan against a hard cap before the edit, not after.
-- **Recurrences:**
-  - 2026-11-26 - A design document's first five sections used 69 KB of a 70 KB cap before the tail sections existed, forcing about 6 KB of trims over 70 exact-match edits; the skeleton had no per-section byte budget. A template check left to the end also found six sections missing a required table.
 
 ### [INC-0071](../../incidents/INC-0071-a-plan-claimed-minutes-denominated-stage-times-fit-inside-a.md) - A plan claimed minutes-denominated stage times fit inside a cap stated in seconds
 - occurrences 1, severity medium, status mitigated
@@ -90,3 +92,8 @@
 - occurrences 1, severity low, status fixed
 - **Signature:** A comparison table or con list carries a blocking tag whose subject is one way of building an option, not one of the options the document lists.
 - **Rule:** Attach a blocking or advisory tag only to an option in the document's own option list; describe a bad sub-variant inside its option and say it is not this option, and before promoting a variant to an option check whether an equivalent one is already listed.
+
+### [INC-0682](../../incidents/INC-0682-a-plan-s-milestone-estimates-contradicted-the-delivery-rate.md) - A plan's milestone estimates contradicted the delivery rate the same plan states
+- occurrences 1, severity low, status fixed
+- **Signature:** A milestone's estimate in days differs from its story count divided by the stories-per-day rate stated in the same document.
+- **Rule:** Derive capacity-based milestone durations by dividing each milestone's item count by the plan's stated delivery rate, never by feel, and recalculate whenever either input changes.

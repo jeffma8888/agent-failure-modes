@@ -8,7 +8,7 @@ Running code or recorded instructions do not match the current source and ruling
 
 **You are probably here if:** Merged changes do not take effect, or a packet, registry or exact list disagrees with the current baseline, available paths or exports.
 
-8 incidents filed here (8 occurrences); 5 more filed elsewhere are also tagged stale-module.
+9 incidents filed here (9 occurrences); 5 more filed elsewhere are also tagged stale-module.
 
 ## Incidents
 
@@ -31,6 +31,11 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - occurrences 1, severity medium, status fixed
 - **Signature:** A verifier reports a missing path that was legitimately moved at activation.
 - **Rule:** A verifier must follow moves through history, not require the old path to exist.
+
+### [INC-0697](../../incidents/INC-0697-a-thread-marked-dead-resumed-six-days-later-and-put-a-new-ro.md) - A thread marked dead resumed six days later and put a new round above an approved, append-only review's existing rounds
+- occurrences 1, severity medium, status open
+- **Signature:** A completion message arrives from a thread recorded as dead, and the working-tree status shows a committed file modified.
+- **Rule:** Track a never-run write brief as pending; close the thread or cancel the brief before a target's status changes, and if it has already edited the target, restore the protected bytes from version control and append the new material with a script that proves both parts are unchanged.
 
 ### [INC-0405](../../incidents/INC-0405-the-demo-server-served-a-build-made-before-the-merge-so-a-wa.md) - The demo server served a build made before the merge, so a walk after a source merge would have observed nothing new
 - occurrences 1, severity low, status fixed

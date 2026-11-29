@@ -6,7 +6,7 @@
 
 **Rule:** Trace each step to its actual inputs, declared callable seams, owners, and approvals, then order required prerequisites before consumers without inventing dependencies or stubs.
 
-11 incidents, 11 occurrences. Ordered by occurrences, then severity, then id.
+12 incidents, 12 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -64,3 +64,8 @@
 - occurrences 1, severity low, status fixed
 - **Signature:** A spec raised a wait on something a later row was already scheduled to add.
 - **Rule:** Before waiting on a dependency, read the backlog for the row that owns it; if a later row owns it, ship without it and add no stub
+
+### [INC-0679](../../incidents/INC-0679-dependency-edges-were-chosen-before-working-out-which-gates.md) - Dependency edges were chosen before working out which gates each would spread, and one spread a gate to most of three milestones
+- occurrences 1, severity low, status mitigated
+- **Signature:** After a plan revision adds dependency edges, a milestone-by-milestone comparison with the previous version shows many more rows waiting on one gate.
+- **Rule:** Before choosing a dependency edge, compare the gates each candidate would add to downstream rows and milestones against the current graph, considering only candidates that satisfy the prerequisite.
