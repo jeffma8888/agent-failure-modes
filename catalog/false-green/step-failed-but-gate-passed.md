@@ -6,7 +6,7 @@
 
 **Rule:** Take each step's verdict from its own status and output: set pipefail or capture status on the next line, stop a chain at the first failure, gate on step records not a wrapper's exit, fail a clean-pass control on error text, never chain a required write after a diagnostic and check the file exists, re-read a dependent write's precondition before it, and prove a failing child turns the gate red.
 
-13 incidents, 13 occurrences. Ordered by occurrences, then severity, then id.
+14 incidents, 14 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -58,6 +58,11 @@
 - occurrences 1, severity medium, status mitigated
 - **Signature:** A dependent step succeeds on a record that never reached the state the step requires.
 - **Rule:** A script asserts each dependent step's precondition with a fresh read right before the write and exits before any later step on failure.
+
+### [INC-0674](../../incidents/INC-0674-a-comparison-script-only-counted-and-printed-its-per-case-fa.md) - A comparison script only counted and printed its per-case failures and mismatches, which could never fail the run, and the audit report called them assertions
+- occurrences 1, severity medium, status mitigated
+- **Signature:** A verifier collects per-case failures or mismatches into lists or counters and only prints the totals, so those results have no path to a nonzero exit even where a few hard asserts on other conditions can fail the run, while a report cites the zero exit or calls those per-case checks assertions.
+- **Rule:** Make every verifier exit nonzero on any failure or mismatch, and prove it with a planted failure before citing its exit status; in a report, call a result an assertion only if a failing value would turn the run red, and label everything else as observed output.
 
 ### [INC-0382](../../incidents/INC-0382-a-click-around-walk-that-always-exits-1-from-a-known-gap-can.md) - A click-around walk that always exits 1 from a known gap cannot gate regressions
 - occurrences 1, severity low, status fixed

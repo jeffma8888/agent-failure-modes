@@ -3,13 +3,13 @@
  "root": "catalog/README.md",
  "core": "catalog/CORE.md",
  "counts": {
-  "incidents": 672,
+  "incidents": 674,
   "classes": 18,
   "topics": 54,
   "practices": 5,
   "recurrence_records": 42,
   "recorded_repeats": 25,
-  "occurrences": 697
+  "occurrences": 699
  },
  "most_recurrent": [
   [
@@ -230,9 +230,9 @@
   },
   "false-green": {
    "node": "catalog/false-green/README.md",
-   "home": 131,
+   "home": 132,
    "also_tagged": 64,
-   "occurrences": 135,
+   "occurrences": 136,
    "topics": [
     "false-green/check-satisfied-by-unrelated-cause",
     "false-green/count-or-total-computed-wrong",
@@ -381,7 +381,7 @@
   "ipc-and-env": {
    "node": "catalog/ipc-and-env/README.md",
    "home": 22,
-   "also_tagged": 14,
+   "also_tagged": 15,
    "occurrences": 22,
    "topics": [],
    "class_level": [
@@ -422,7 +422,8 @@
     "INC-0270",
     "INC-0305",
     "INC-0307",
-    "INC-0558"
+    "INC-0558",
+    "INC-0673"
    ]
   },
   "concurrency": {
@@ -561,7 +562,7 @@
   "detector-fail-open": {
    "node": "catalog/detector-fail-open/README.md",
    "home": 32,
-   "also_tagged": 20,
+   "also_tagged": 21,
    "occurrences": 34,
    "topics": [
     "detector-fail-open/coverage-and-controls-not-proven",
@@ -593,7 +594,8 @@
     "INC-0314",
     "INC-0318",
     "INC-0343",
-    "INC-0347"
+    "INC-0347",
+    "INC-0674"
    ]
   },
   "detector-fail-closed": {
@@ -695,9 +697,9 @@
   },
   "tooling-paths": {
    "node": "catalog/tooling-paths/README.md",
-   "home": 71,
+   "home": 72,
    "also_tagged": 31,
-   "occurrences": 74,
+   "occurrences": 75,
    "topics": [
     "tooling-paths/argument-read-as-other-kind",
     "tooling-paths/chain-ran-on-after-failure",
@@ -1294,7 +1296,7 @@
   "false-green/step-failed-but-gate-passed": {
    "title": "A gate verdict came from a wrapper, pipe, chain or last line",
    "node": "catalog/false-green/step-failed-but-gate-passed.md",
-   "occurrences": 13,
+   "occurrences": 14,
    "incidents": [
     "INC-0120",
     "INC-0280",
@@ -1308,7 +1310,8 @@
     "INC-0566",
     "INC-0620",
     "INC-0623",
-    "INC-0625"
+    "INC-0625",
+    "INC-0674"
    ]
   },
   "false-green/test-cannot-see-the-defect": {
@@ -1857,7 +1860,7 @@
   "tooling-paths/tool-defaults-not-target": {
    "title": "The tool's own resolution or defaults, not the target, caused it",
    "node": "catalog/tooling-paths/tool-defaults-not-target.md",
-   "occurrences": 12,
+   "occurrences": 13,
    "incidents": [
     "INC-0060",
     "INC-0072",
@@ -1868,7 +1871,8 @@
     "INC-0469",
     "INC-0603",
     "INC-0640",
-    "INC-0663"
+    "INC-0663",
+    "INC-0673"
    ]
   },
   "tooling-paths/tree-lacks-what-job-needs": {

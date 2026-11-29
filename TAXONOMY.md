@@ -19,9 +19,9 @@ A quality gate reports success while the work is not actually good: vacuous test
 
 **Ask:** Could this gate be green on broken code? What is the smallest wrong change that still passes it?
 
-**Incidents:** 131 filed here, 64 more from other classes tagged with it. **Catalog node:** [catalog/false-green/](catalog/false-green/README.md)
+**Incidents:** 132 filed here, 64 more from other classes tagged with it. **Catalog node:** [catalog/false-green/](catalog/false-green/README.md)
 
-**Topics:** [A negative, absence or presence check passed for an unrelated reason](catalog/false-green/check-satisfied-by-unrelated-cause.md) (12), [A reported count, total or ledger does not match what ran](catalog/false-green/count-or-total-computed-wrong.md) (7), [The gate was green but the cases it vouches for never executed](catalog/false-green/green-but-cases-never-ran.md) (14), [A mutant or red-first witness does not prove what it is named for](catalog/false-green/mutation-witness-proves-less.md) (14), [A test oracle, locator or review claim came from memory, not source](catalog/false-green/oracle-or-claim-written-from-memory.md) (15), [An artifact that looks like evidence was cited but proves no fact](catalog/false-green/proxy-artifact-cited-as-evidence.md) (12), [Tests pass but the real page, status or session is wrong](catalog/false-green/real-page-or-response-wrong-behind-green.md) (12), [A red, blocked or failing result came from setup or environment](catalog/false-green/red-for-the-wrong-reason.md) (13), [A gate verdict came from a wrapper, pipe, chain or last line](catalog/false-green/step-failed-but-gate-passed.md) (13), [A test stays green with the behavior removed or broken](catalog/false-green/test-cannot-see-the-defect.md) (10), [Verified a shortcut, a part or an old revision instead of what ships](catalog/false-green/verified-a-different-target.md) (10)
+**Topics:** [A negative, absence or presence check passed for an unrelated reason](catalog/false-green/check-satisfied-by-unrelated-cause.md) (12), [A reported count, total or ledger does not match what ran](catalog/false-green/count-or-total-computed-wrong.md) (7), [The gate was green but the cases it vouches for never executed](catalog/false-green/green-but-cases-never-ran.md) (14), [A mutant or red-first witness does not prove what it is named for](catalog/false-green/mutation-witness-proves-less.md) (14), [A test oracle, locator or review claim came from memory, not source](catalog/false-green/oracle-or-claim-written-from-memory.md) (15), [An artifact that looks like evidence was cited but proves no fact](catalog/false-green/proxy-artifact-cited-as-evidence.md) (12), [Tests pass but the real page, status or session is wrong](catalog/false-green/real-page-or-response-wrong-behind-green.md) (12), [A red, blocked or failing result came from setup or environment](catalog/false-green/red-for-the-wrong-reason.md) (13), [A gate verdict came from a wrapper, pipe, chain or last line](catalog/false-green/step-failed-but-gate-passed.md) (14), [A test stays green with the behavior removed or broken](catalog/false-green/test-cannot-see-the-defect.md) (10), [Verified a shortcut, a part or an old revision instead of what ships](catalog/false-green/verified-a-different-target.md) (10)
 
 ## stage-timeout
 
@@ -55,7 +55,7 @@ The loop breaks on its runtime environment rather than its logic: a rotated sock
 
 **Ask:** What environmental state did this process capture at launch that can change underneath it while it runs?
 
-**Incidents:** 22 filed here, 14 more from other classes tagged with it. **Catalog node:** [catalog/ipc-and-env/](catalog/ipc-and-env/README.md)
+**Incidents:** 22 filed here, 15 more from other classes tagged with it. **Catalog node:** [catalog/ipc-and-env/](catalog/ipc-and-env/README.md)
 
 ## concurrency
 
@@ -89,7 +89,7 @@ A monitor or safety check silently never fires: a wrong regex flavor, the wrong 
 
 **Ask:** Have you fed this detector a known-bad sample and watched it fire, AND a known-good sample and watched it stay silent?
 
-**Incidents:** 32 filed here, 20 more from other classes tagged with it. **Catalog node:** [catalog/detector-fail-open/](catalog/detector-fail-open/README.md)
+**Incidents:** 32 filed here, 21 more from other classes tagged with it. **Catalog node:** [catalog/detector-fail-open/](catalog/detector-fail-open/README.md)
 
 **Topics:** [The checker ran but its target coverage is unproven](catalog/detector-fail-open/coverage-and-controls-not-proven.md) (9), [A broken guard implementation still appears valid](catalog/detector-fail-open/guard-defaults-and-negative-controls.md) (6), [Syntax matching accepts decoys or rejects valid forms](catalog/detector-fail-open/syntax-shapes-and-benign-decoys.md) (7), [A parser or pattern reads the wrong evidence](catalog/detector-fail-open/wrong-parser-or-pattern.md) (10)
 
@@ -123,9 +123,9 @@ The shell or tool layer betrays you: command substitution runs inside a string y
 
 **Ask:** Will any character in this string be interpreted rather than stored, and from what directory does this tool actually resolve paths?
 
-**Incidents:** 71 filed here, 31 more from other classes tagged with it. **Catalog node:** [catalog/tooling-paths/](catalog/tooling-paths/README.md)
+**Incidents:** 72 filed here, 31 more from other classes tagged with it. **Catalog node:** [catalog/tooling-paths/](catalog/tooling-paths/README.md)
 
-**Topics:** [A helper or runner reads your argument as a different kind or name](catalog/tooling-paths/argument-read-as-other-kind.md) (10), [A shell chain ran on after a failed step, or a refusal sank safe steps](catalog/tooling-paths/chain-ran-on-after-failure.md) (6), [An edit anchor or text match hit different bytes than you meant](catalog/tooling-paths/edit-or-match-hit-wrong-bytes.md) (9), [A relative path or link resolves from a different root than assumed](catalog/tooling-paths/path-resolves-from-wrong-root.md) (6), [Sandbox cannot resolve or authorize the target you actually meant](catalog/tooling-paths/sandbox-refuses-allowed-target.md) (6), [The tool's own resolution or defaults, not the target, caused it](catalog/tooling-paths/tool-defaults-not-target.md) (12), [The checkout or dependency tree you ran in lacks what the job needs](catalog/tooling-paths/tree-lacks-what-job-needs.md) (6), [Code valid alone fails in the host runtime, module form or generator](catalog/tooling-paths/valid-alone-fails-in-host.md) (8), [zsh reads your variable differently: colon modifier, word split, array](catalog/tooling-paths/zsh-expansion-surprises.md) (8)
+**Topics:** [A helper or runner reads your argument as a different kind or name](catalog/tooling-paths/argument-read-as-other-kind.md) (10), [A shell chain ran on after a failed step, or a refusal sank safe steps](catalog/tooling-paths/chain-ran-on-after-failure.md) (6), [An edit anchor or text match hit different bytes than you meant](catalog/tooling-paths/edit-or-match-hit-wrong-bytes.md) (9), [A relative path or link resolves from a different root than assumed](catalog/tooling-paths/path-resolves-from-wrong-root.md) (6), [Sandbox cannot resolve or authorize the target you actually meant](catalog/tooling-paths/sandbox-refuses-allowed-target.md) (6), [The tool's own resolution or defaults, not the target, caused it](catalog/tooling-paths/tool-defaults-not-target.md) (13), [The checkout or dependency tree you ran in lacks what the job needs](catalog/tooling-paths/tree-lacks-what-job-needs.md) (6), [Code valid alone fails in the host runtime, module form or generator](catalog/tooling-paths/valid-alone-fails-in-host.md) (8), [zsh reads your variable differently: colon modifier, word split, array](catalog/tooling-paths/zsh-expansion-surprises.md) (8)
 
 ## test-isolation
 

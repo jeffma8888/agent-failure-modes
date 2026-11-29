@@ -8,7 +8,7 @@ A quality gate reports success while the work is not actually good: vacuous test
 
 **You are probably here if:** A gate, test or check is green (or red) while the work it vouches for is broken, never ran, or was judged by a signal that cannot tell the difference.
 
-131 incidents filed here (135 occurrences); 64 more filed elsewhere are also tagged false-green.
+132 incidents filed here (136 occurrences); 64 more filed elsewhere are also tagged false-green.
 
 ## Topics
 
@@ -19,8 +19,8 @@ n = occurrences: incidents filed in the topic plus their repeats.
 | A test oracle, locator or review claim came from memory, not source | A locator never matches, an absence check matches a hidden input the library renders, an assertion expects what the design never defined, an identifier is slightly wrong, or a behavior claim is false. | 15 | [oracle-or-claim-written-from-memory](oracle-or-claim-written-from-memory.md) |
 | The gate was green but the cases it vouches for never executed | A pass, hold or acceptance is cited, but the new tests, selected projects, real commands or eligible population were empty, skipped, stubbed, or first ran after the merge. | 14 | [green-but-cases-never-ran](green-but-cases-never-ran.md) |
 | A mutant or red-first witness does not prove what it is named for | A named mutation stays green, goes red at setup or on a missing symbol, is masked by a guard, or kills only the first item; survivors appear while named tests pass; a config change has no red witness. | 14 | [mutation-witness-proves-less](mutation-witness-proves-less.md) |
+| A gate verdict came from a wrapper, pipe, chain or last line | A gate passed or a script carried on although a step failed: a wrapper exited 0, a pipe hid the status, a chain kept going, or the verdict came from the last line or exit code alone. | 14 | [step-failed-but-gate-passed](step-failed-but-gate-passed.md) |
 | A red, blocked or failing result came from setup or environment | A failure, BLOCKED or audit hit appears, but the cause is a sandbox or network denial, an unset variable, host load, a fixture tripping an earlier guard, or probe machinery that never ran. | 13 | [red-for-the-wrong-reason](red-for-the-wrong-reason.md) |
-| A gate verdict came from a wrapper, pipe, chain or last line | A gate passed or a script carried on although a step failed: a wrapper exited 0, a pipe hid the status, a chain kept going, or the verdict came from the last line or exit code alone. | 13 | [step-failed-but-gate-passed](step-failed-but-gate-passed.md) |
 | A negative, absence or presence check passed for an unrelated reason | A refusal, zero-count, absence or 'error shown' assertion passed, but it would also pass on an unrelated error, a nonexistent target, an unread page, a decoy or a stale element. | 12 | [check-satisfied-by-unrelated-cause](check-satisfied-by-unrelated-cause.md) |
 | An artifact that looks like evidence was cited but proves no fact | A record cites a manifest, render, approval, ancestry, rename display or static PASS as proof, or names a commit id or value that was never copied from tool output. | 12 | [proxy-artifact-cited-as-evidence](proxy-artifact-cited-as-evidence.md) |
 | Tests pass but the real page, status or session is wrong | Every tier is green, yet the real site shows a blank page, a not-found with status 200, raw markup or a guest instead of staff, a probe used up one-time state, or a flow needing a hidden token fails. | 12 | [real-page-or-response-wrong-behind-green](real-page-or-response-wrong-behind-green.md) |

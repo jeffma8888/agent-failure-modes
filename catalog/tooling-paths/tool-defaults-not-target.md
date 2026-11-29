@@ -6,7 +6,7 @@
 
 **Rule:** Pin tools by absolute path and verify each wrapper, launch form and config exists and behaves as assumed in THIS shell before relying on it; close gates only through the canonical entry; read the tool's error stream and name the failure class before attributing a failure to the target.
 
-10 incidents, 12 occurrences. Ordered by occurrences, then severity, then id.
+11 incidents, 13 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -32,6 +32,11 @@
 - occurrences 1, severity medium, status fixed
 - **Signature:** A gate was run by starting the test runner directly, and a nested fixture's package manager then pruned the host dependency tree.
 - **Rule:** Close a gate only through the canonical entry; a shortcut launcher may lack protections the canonical path supplies implicitly
+
+### [INC-0673](../../incidents/INC-0673-a-bare-interpreter-name-resolved-to-a-package-manager-shim-t.md) - A bare interpreter name resolved to a package-manager shim that built an environment and installed packages during a read-only one-liner
+- occurrences 1, severity medium, status mitigated
+- **Signature:** A step meant only to read files leaves a new environment directory or installed packages in the working tree, and the bare interpreter name on the path turns out to be a package-manager shim.
+- **Rule:** In scratch copies or anyone else's tree, call an interpreter by explicit absolute path, never a bare name a shim may answer, and compare the tree before and after every step called read-only; deleting what it created proves nothing alone: only a comparison against a fresh export shows the tree is restored, and even that does not show the run touched nothing outside it.
 
 ### [INC-0060](../../incidents/INC-0060-a-probe-hung-on-a-background-child-that-held-the-pipe-and-th.md) - A probe hung on a background child that held the pipe, and the timeout wrapper it relied on did not exist
 - occurrences 1, severity low, status fixed

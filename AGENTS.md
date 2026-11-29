@@ -10,7 +10,7 @@ Every command below runs from the repository root. From any other directory, cal
 by path with `AFM_ROOT` set to your checkout: `python3 "$AFM_ROOT/tools/afm.py" route "..."`.
 
 <!-- BEGIN GENERATED: agents-stats -->
-- Incidents: 672 (630 canonical, 42 recurrence records, 25 dated repeat entries, 697 occurrences in total).
+- Incidents: 674 (632 canonical, 42 recurrence records, 25 dated repeat entries, 699 occurrences in total).
 - Failure classes: 18; topics: 54; practices: 5.
 - Highest occurrence count: 10 (INC-0274).
 <!-- END GENERATED: agents-stats -->

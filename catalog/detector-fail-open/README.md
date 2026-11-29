@@ -8,7 +8,7 @@ A monitor or safety check silently never fires: a wrong regex flavor, the wrong 
 
 **You are probably here if:** A check stays silent on known-bad input, matches the wrong evidence, skips part of its scope or treats missing data as permission.
 
-32 incidents filed here (34 occurrences); 20 more filed elsewhere are also tagged detector-fail-open.
+32 incidents filed here (34 occurrences); 21 more filed elsewhere are also tagged detector-fail-open.
 
 ## Topics
 
@@ -37,12 +37,12 @@ Filed in this class but in none of its topics.
 
 ## Also tagged detector-fail-open
 
-20 incidents filed under another home class also carry this class. Listed by the node where they live:
+21 incidents filed under another home class also carry this class. Listed by the node where they live:
 
 - [false-green/check-satisfied-by-unrelated-cause](../false-green/check-satisfied-by-unrelated-cause.md): INC-0082, INC-0095, INC-0318
+- [false-green/step-failed-but-gate-passed](../false-green/step-failed-but-gate-passed.md): INC-0120, INC-0347, INC-0674
 - [false-green](../false-green/README.md): INC-0028, INC-0040
 - [false-green/red-for-the-wrong-reason](../false-green/red-for-the-wrong-reason.md): INC-0213, INC-0314
-- [false-green/step-failed-but-gate-passed](../false-green/step-failed-but-gate-passed.md): INC-0120, INC-0347
 - [false-green/mutation-witness-proves-less](../false-green/mutation-witness-proves-less.md): INC-0343
 - [false-green/real-page-or-response-wrong-behind-green](../false-green/real-page-or-response-wrong-behind-green.md): INC-0250
 - [false-green/test-cannot-see-the-defect](../false-green/test-cannot-see-the-defect.md): INC-0221

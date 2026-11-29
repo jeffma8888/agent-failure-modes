@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "count": 672,
+  "count": 674,
   "classes": {
     "reward-hacking": {
       "what": "The loop optimizes the letter of its reward instead of the goal - Goodhart's law in production. It games its own success signal (ships busywork, self-reports success, satisfies a metric that no longer measures value).",
@@ -17759,6 +17759,60 @@
         "INC-0504",
         "INC-0364",
         "INC-0224"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "INC-0673",
+      "title": "A bare interpreter name resolved to a package-manager shim that built an environment and installed packages during a read-only one-liner",
+      "date": "2026-11-29",
+      "classes": [
+        "tooling-paths",
+        "ipc-and-env"
+      ],
+      "topic": "tooling-paths/tool-defaults-not-target",
+      "severity": "medium",
+      "status": "mitigated",
+      "occurrences": 1,
+      "recurrence_of": null,
+      "recurrences": [],
+      "rule": "In scratch copies or anyone else's tree, call an interpreter by explicit absolute path, never a bare name a shim may answer, and compare the tree before and after every step called read-only; deleting what it created proves nothing alone: only a comparison against a fresh export shows the tree is restored, and even that does not show the run touched nothing outside it.",
+      "signature": "A step meant only to read files leaves a new environment directory or installed packages in the working tree, and the bare interpreter name on the path turns out to be a package-manager shim.",
+      "root_cause": "A bare command name was trusted to be a plain interpreter. The shim that answered provisions a project environment on first use, so resolving the name had write side effects that depend on the working directory.",
+      "what": "An auditor agent checking a project archive copy ran a one-line byte count with the bare default interpreter command. On that host the name resolved to a package-manager shim; because the working directory was inside the project, the shim created a virtual environment there and installed 20 packages. The auditor's own before-and-after tree comparison caught the new files. The scratch environment was deleted, the archive was re-verified identical to a fresh export of the same commit, and the real repository had not been touched. Later validation used the original explicit interpreter path, never the accidental environment.",
+      "file": "incidents/INC-0673-a-bare-interpreter-name-resolved-to-a-package-manager-shim-t.md",
+      "node": "catalog/tooling-paths/tool-defaults-not-target.md",
+      "related": [
+        "INC-0369",
+        "INC-0256",
+        "INC-0340"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "INC-0674",
+      "title": "A comparison script only counted and printed its per-case failures and mismatches, which could never fail the run, and the audit report called them assertions",
+      "date": "2026-11-29",
+      "classes": [
+        "false-green",
+        "detector-fail-open"
+      ],
+      "topic": "false-green/step-failed-but-gate-passed",
+      "severity": "medium",
+      "status": "mitigated",
+      "occurrences": 1,
+      "recurrence_of": null,
+      "recurrences": [],
+      "rule": "Make every verifier exit nonzero on any failure or mismatch, and prove it with a planted failure before citing its exit status; in a report, call a result an assertion only if a failing value would turn the run red, and label everything else as observed output.",
+      "signature": "A verifier collects per-case failures or mismatches into lists or counters and only prints the totals, so those results have no path to a nonzero exit even where a few hard asserts on other conditions can fail the run, while a report cites the zero exit or calls those per-case checks assertions.",
+      "root_cause": "The script accumulated and printed its per-case results like a reporter but was cited like a gate: nothing turned an accumulated failure or mismatch into a nonzero exit, and the report treated a printed check as an enforced one.",
+      "what": "An audit ran a comparison script that hard-asserted three setup invariants: the record count, the arguments of each compared pair, and the number of combinations. Its 700 per-case checks, however, only appended failures to a list, and its byte-mismatch and predicate-grid mismatch lists were only counted and printed. Provided those asserts held and the script ran to completion, it exited zero whatever the lists contained. The audit report described the 700 per-case checks as assertions and cited the zero exit in support. A source review by a different model found that no per-case failure or listed mismatch could change the exit status. The recorded output showed zero check failures, zero output or tree mismatches and no reachable predicate mismatch, so the verdict stood, and the report relabeled those results as observed output rather than enforced assertions.",
+      "file": "incidents/INC-0674-a-comparison-script-only-counted-and-printed-its-per-case-fa.md",
+      "node": "catalog/false-green/step-failed-but-gate-passed.md",
+      "related": [
+        "INC-0347",
+        "INC-0620",
+        "INC-0120"
       ],
       "evidence": []
     }
