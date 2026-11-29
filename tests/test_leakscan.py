@@ -123,14 +123,28 @@ def test_empty_directory_scanned_nothing_exits_2(base):
 
 
 def test_only_walk_skipped_entries_is_still_nothing(base):
+    # --worktree pins the walk: how git words a dangling gitdir pointer varies by version
+    # (2.46 "not a git repository" -> walk; newer -> probe failure -> refuse), so a default
+    # scan of this fixture is version-dependent. The walk's skip accounting is what is tested.
     real = ceiling = base
     write(Path(real, "__pycache__", "m.txt"), LEAK)
     write(Path(real, ".git"), "gitdir: elsewhere\n")  # a worktree pointer file, never published
-    r = run(real, ceiling=ceiling)
+    r = run(real, "--worktree", ceiling=ceiling)
     assert r.returncode == 2, r.stdout + r.stderr
     assert "SCANNED NOTHING" in r.stdout and "skipped 2 entries" in r.stdout
     write(Path(real, "logo.png"), "binary-ish")  # no extension is skipped any more
-    assert run(real, ceiling=ceiling).returncode == 0
+    assert run(real, "--worktree", ceiling=ceiling).returncode == 0
+
+
+def test_dangling_gitdir_pointer_never_reports_a_leak_clean(base):
+    # Version-independent: default mode either walks (finds the leak, exit 1) or refuses
+    # the probe (exit 2); it must never exit 0 with a leak present.
+    real = ceiling = base
+    write(Path(real, ".git"), "gitdir: elsewhere\n")
+    write(Path(real, "notes.md"), LEAK)
+    r = run(real, ceiling=ceiling)
+    assert r.returncode in (1, 2), r.stdout + r.stderr
+    assert not said_clean(r.stdout)
 
 
 def test_summary_states_counts_on_clean_and_on_leak(base):
