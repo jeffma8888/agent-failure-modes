@@ -6,7 +6,7 @@
 
 **Rule:** Check all requirements together on explicit units and edge cases before signing, including dependency contracts, hard size limits, producer-consumer compatibility, and final-step rounding.
 
-14 incidents, 18 occurrences. Ordered by occurrences, then severity, then id.
+15 incidents, 19 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -60,6 +60,11 @@
 - occurrences 1, severity low, status fixed
 - **Signature:** A relation targeted a collection that does not accept its content.
 - **Rule:** Before adding a relation to a shared collection, check what the collection holds and which referrer lists it joins; defer and record a gap if it does not fit
+
+### [INC-0428](../../incidents/INC-0428-a-supersession-marker-was-deferred-to-each-row-s-activation.md) - A supersession marker was deferred to each row's activation because writing it now would trip the freeze test
+- occurrences 1, severity low, status fixed
+- **Signature:** A control write was due while a freeze condition forbade control changes.
+- **Rule:** Defer a marker or registry change that would trip an active freeze test to the activation step, and name the approval it will cite
 
 ### [INC-0430](../../incidents/INC-0430-a-route-validator-rejected-a-width-that-the-generator-was-re.md) - A route validator rejected a width that the generator was required to emit
 - occurrences 1, severity low, status fixed

@@ -6,7 +6,7 @@ classes: [stale-module]
 severity: low
 status: fixed
 topic: null
-occurrences: 2
+occurrences: 3
 ---
 
 # INC-0390 - A dispatch packet written for a future branch went stale when a later ruling started the work elsewhere
@@ -45,9 +45,10 @@ Checked by the lead. Not checked: whether the new rule prevents recurrence.
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
 
 - [INC-0401](./INC-0401-a-dispatch-packet-called-a-root-absent-an-hour-after-it-had.md) - 2026-11-02 - A dispatch packet called a root absent an hour after it had landed
+- [INC-0598](./INC-0598-a-go-decision-was-tied-to-a-stale-commit-that-later-rulings.md) - 2026-11-04 - A go decision was tied to a stale commit that later rulings had overtaken, and the ruling moved it to a named condition
 
 ## Related
 

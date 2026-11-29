@@ -2,13 +2,13 @@
 
 [Catalog](../README.md) / verdict-token
 
-A machine-parsed decision token is missing or malformed, so a downstream parser reads the absence as the pessimistic default and discards good work.
+A machine-parsed decision is missing, malformed or advisory, and the caller's default decides what happens. Good work may be discarded or incomplete work allowed to proceed because an absent or incomplete verdict is not distinguished from an actual decision.
 
-**Ask:** If the step is killed before it writes its decision, what does the parser assume - and is that assumption safe?
+**Ask:** What does the caller do when the verdict is absent, cut off or advisory, and is that default safe on the release path?
 
 **You are probably here if:** Good work was discarded, or unfinished work proceeded, with no error: the decision token was missing, cut off or advisory, and the parser applied its default.
 
-3 incidents filed here (3 occurrences); 2 more filed elsewhere are also tagged verdict-token.
+2 incidents filed here (2 occurrences); 2 more filed elsewhere are also tagged verdict-token.
 
 ## Incidents
 
@@ -23,11 +23,6 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - occurrences 1, severity medium, status fixed
 - **Signature:** A gate returns an advisory status that a caller treats as pass.
 - **Rule:** Override permissive defaults on the release path.
-
-### [INC-0428](../../incidents/INC-0428-a-supersession-marker-was-deferred-to-each-row-s-activation.md) - A supersession marker was deferred to each row's activation because writing it now would trip the freeze test
-- occurrences 1, severity low, status fixed
-- **Signature:** A control write was due while a freeze condition forbade control changes.
-- **Rule:** Defer a marker or registry change that would trip an active freeze test to the activation step, and name the approval it will cite
 
 ## Also tagged verdict-token
 

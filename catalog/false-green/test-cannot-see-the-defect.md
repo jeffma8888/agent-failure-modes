@@ -6,7 +6,7 @@
 
 **Rule:** Show each test can fail: make it establish its own precondition (the interleaving, the descendant, the dirty state), include the fixture where the two behaviors differ, and assert an observable effect that differs with and without the feature, through the real entry point, not how the code was invoked.
 
-10 incidents, 10 occurrences. Ordered by occurrences, then severity, then id.
+11 incidents, 11 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -59,3 +59,8 @@
 - occurrences 1, severity medium, status mitigated
 - **Signature:** A candidate name passes registry, handle and repository-description checks, but a same-category product using that name is described in a search-hit README.
 - **Rule:** Before declaring a proposed name free of same-category collisions, read the README of every repository-name hit with an empty description, non-English content or a release/landing-only layout; document what establishes its category.
+
+### [INC-0438](../../incidents/INC-0438-a-lint-rule-against-a-throw-inside-a-finally-block-caught-a.md) - A lint rule against a throw inside a finally block caught a real defect in production code
+- occurrences 1, severity low, status fixed
+- **Signature:** A final lint gate failed on code that looked finished.
+- **Rule:** Treat a lint error as a defect: restructure, pin each intended behavior with a unit case, and add no disable comment or rule change

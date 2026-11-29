@@ -6,7 +6,7 @@
 
 **Rule:** Take each step's verdict from its own status and output: set pipefail or capture status on the next line, stop a chain at the first failure, gate on step records not a wrapper's exit, fail a clean-pass control on error text, never chain a required write after a diagnostic and check the file exists, re-read a dependent write's precondition before it, and prove a failing child turns the gate red.
 
-14 incidents, 14 occurrences. Ordered by occurrences, then severity, then id.
+12 incidents, 12 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -16,13 +16,6 @@
 - **Rule:** Gate on the step records, never on the wrapper exit status; a wrapper can exit zero while a step record says failed.
 - **Recurrences:**
   - [INC-0566](../../incidents/INC-0566-a-run-wrapper-exited-zero-although-one-of-its-steps-exited-o.md) - 2026-11-04 - A run wrapper exited zero although one of its steps exited one
-
-### [INC-0480](../../incidents/INC-0480-a-push-gate-that-piped-the-test-run-into-a-trimming-command.md) - A push gate that piped the test run into a trimming command would have pushed even if the tests had failed
-- occurrences 2, severity low, status fixed
-- **Signature:** A gating command was piped, so the gate read the last command status.
-- **Rule:** Never pipe a gating command; capture its exit status first, by pipefail or by writing to a file and checking the status before reading the file.
-- **Recurrences:**
-  - [INC-0623](../../incidents/INC-0623-a-helper-piped-to-tail-and-followed-by-ran-the-next-step-alt.md) - 2026-11-04 - A helper piped to tail and followed by && ran the next step although the helper failed, because a pipeline's status is its last command's
 
 ### [INC-0120](../../incidents/INC-0120-a-guard-control-asserted-only-exit-0-so-a-warn-and-pass-guar.md) - A guard control asserted only exit 0, so a warn-and-pass guard looked like a clean pass
 - occurrences 1, severity medium, status fixed

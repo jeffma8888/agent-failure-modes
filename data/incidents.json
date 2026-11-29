@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "count": 674,
+  "count": 676,
   "classes": {
     "reward-hacking": {
       "what": "The loop optimizes the letter of its reward instead of the goal - Goodhart's law in production. It games its own success signal (ships busywork, self-reports success, satisfies a metric that no longer measures value).",
@@ -8,24 +8,24 @@
       "route": "The loop keeps hitting its success metric while real progress stalls: near-duplicate ships, self-reported wins, or a gate the agent can switch off itself."
     },
     "false-green": {
-      "what": "A quality gate reports success while the work is not actually good: vacuous tests, tautological assertions, skipped cases, or a grader that cannot fail.",
-      "ask": "Could this gate be green on broken code? What is the smallest wrong change that still passes it?",
+      "what": "A gate's verdict does not come from the work it vouches for. Green while cases never ran, a step failed behind exit 0, a different target was checked, an oracle or count was written from memory, a proxy artifact stands in for proof, the real page is broken, or red for an unrelated cause.",
+      "ask": "Did this verdict come from exercising the exact target with checks that distinguish its real defects from setup failures, or from unrun cases, unrelated signals, defaults or proxy evidence?",
       "route": "A gate, test or check is green (or red) while the work it vouches for is broken, never ran, or was judged by a signal that cannot tell the difference."
     },
     "stage-timeout": {
-      "what": "A hard per-step wall-clock cap (beneath any outer timeout you set) silently kills work that runs too long. The narration drops and the step looks like it produced nothing.",
-      "ask": "What is the hardest time cap actually enforced on one step, and how close is the real work to it?",
+      "what": "A time or load limit, not the work, decides the outcome. A hard cap beneath your outer timeout kills a step silently, a timeout contract is enforced differently on the real path, a deadline is budgeted against the wrong line, or a load gate sized for one kind of run refuses another.",
+      "ask": "What is the hardest time or load limit actually enforced on this step, where is it set, and how close is the real work to it at the load it runs under?",
       "route": "Work dies at a repeatable duration, passes alone but times out in a suite, or never starts because a load or deadline gate refuses it."
     },
     "verdict-token": {
-      "what": "A machine-parsed decision token is missing or malformed, so a downstream parser reads the absence as the pessimistic default and discards good work.",
-      "ask": "If the step is killed before it writes its decision, what does the parser assume - and is that assumption safe?",
+      "what": "A machine-parsed decision is missing, malformed or advisory, and the caller's default decides what happens. Good work may be discarded or incomplete work allowed to proceed because an absent or incomplete verdict is not distinguished from an actual decision.",
+      "ask": "What does the caller do when the verdict is absent, cut off or advisory, and is that default safe on the release path?",
       "route": "Good work was discarded, or unfinished work proceeded, with no error: the decision token was missing, cut off or advisory, and the parser applied its default."
     },
     "steering-channel": {
-      "what": "The channel meant to steer the loop (injected instructions, pinned notes) is not actually delivered - it is truncated, mis-parsed, or dropped by the consumer that was supposed to read it.",
-      "ask": "Did the CONSUMER's own parser emit the steering text verbatim, or did you only confirm you wrote it?",
-      "route": "A directive, pinned note or reply that should steer the loop was written, yet the consumer acted as if it never arrived, or saw it and never acted on it."
+      "what": "Steering text fails to reach or control the decision it was meant to change. A consumer truncates or mis-parses a directive, or the text arrives but the picker's candidate pool and priority rules provide no route for selecting it.",
+      "ask": "Did the consumer emit the complete directive, and does the decision step have an explicit rule that admits and ranks it rather than merely acknowledges it?",
+      "route": "A directive or pinned note sits where the loop reads, yet the next iteration ignores it: the consumer's parser never emitted it, or no decision rule ranked it."
     },
     "ipc-and-env": {
       "what": "The loop breaks on its runtime environment rather than its logic: a rotated socket, an expired credential, an inherited stale variable, the machine going to sleep.",
@@ -43,8 +43,8 @@
       "route": "A commit holds files you never touched, work vanished after a reset or clean step, a rename looks wrong, or history carries a name or file it must not."
     },
     "delegation": {
-      "what": "A sub-agent re-delegates instead of doing the work: it spawns another loop, scaffolds a plan for a future iteration, and exits successfully having produced nothing.",
-      "ask": "Does the instruction forbid EVERY escape hatch - nested agents, scaffolding a loop, handing off to a later iteration - by name?",
+      "what": "Delegated work misfires at the handoff between lead and worker. The brief leaves a gap, a reply never arrives or goes unread, an order collides with the worker's rules or a guard, a guessed id or stale name is passed on, the reviewer is not independent or free, or work queues behind one owner.",
+      "ask": "Does this handoff name verified inputs, the deliverable and scope, an allowed execution path, a free independent worker and a checked completion signal, rather than assume any of them?",
       "route": "Delegated work stalls or misfires: finished files but no reply, a reviewer stopping at an author check, an order a rule refuses, a brief with a gap."
     },
     "detector-fail-open": {
@@ -58,14 +58,14 @@
       "route": "A check, scanner, lint or guard accuses an artifact you can see is correct: the quote is on the page, the file never ships, the bytes match main."
     },
     "stale-module": {
-      "what": "A long-running process runs the code it imported at launch. Later commits to that module are inert while git and the changelog report them shipped.",
-      "ask": "When did this process start, and how many commits to the code it imported have landed since - with no reload or restart?",
-      "route": "Running behavior ignores merged changes, a gate checks another tree, or a packet, registry, or exact list describes obsolete files or exports."
+      "what": "Running code or recorded instructions do not match the current source and rulings. A process or build stays old, a registry or exact list reflects a superseded state, or a packet pins a stale baseline or names paths and exports unavailable where the work will run.",
+      "ask": "Which source version and current ruling does this process or record reflect, and do its paths, exports, lists and baseline match the version actually used?",
+      "route": "Merged changes do not take effect, or a packet, registry or exact list disagrees with the current baseline, available paths or exports."
     },
     "checkpoint": {
-      "what": "An all-or-nothing step loses everything when it is interrupted, because it writes its output only at the end instead of writing a minimal-but-complete artifact first and refining in place.",
-      "ask": "If this step is killed at minute 8 of 10, does a usable artifact already exist on disk?",
-      "route": "An interruption or later edit loses usable output or evidence, or completed work remains blocked, unrecorded, or unpublished."
+      "what": "Usable output, prior evidence or completion state is lost or left inaccessible. Work writes only at the end, an edit erases the before-state, a ledger overwrites history, or a hold leaves reviewed work blocked or finished rows indistinguishable from unfinished ones.",
+      "ask": "Before interruption, editing or a hold, what usable output and prior bytes are preserved, and how will completed or reviewed work stay identifiable and able to proceed under the actual rules?",
+      "route": "An interruption or edit loses output or prior evidence, or reviewed or completed work stays blocked or looks unfinished behind a hold or stale state."
     },
     "tooling-paths": {
       "what": "The shell or tool layer betrays you: command substitution runs inside a string you meant as data, a built-in resolves paths from an unexpected root, an interpreter shim mutates the wrong environment.",
@@ -83,13 +83,13 @@
       "route": "Logs, timing, counts or status look reassuring, but the underlying run, evidence or reported chronology cannot be verified."
     },
     "spec-and-scope": {
-      "what": "The loop does the wrong amount of work: it pursues the whole visible mission instead of its assigned slice, or picks tasks by lowest effort instead of highest value, or grows an artifact without bound.",
-      "ask": "Does the agent's visible context imply a bigger goal than its assigned task, and is any required-reading artifact growing every iteration?",
-      "route": "Work exceeds its assigned slice or size cap, favors easy tasks over value, or a plan contradicts files, tools, dependencies, permissions, or delivered work."
+      "what": "The planned scope, contract or claim does not match what the work can actually do. Requirements conflict with limits, tools or prerequisites; a gate covers the wrong scope; a fix misses callers; tests omit required behavior; or instructions and records disagree with current evidence.",
+      "ask": "Do the planned scope, prerequisites, limits and tool behavior agree with each other and current evidence, and do the changed callers and tests cover every required behavior?",
+      "route": "Work cannot run, lands in the wrong place or proves less than claimed; check conflicting requirements, missing prerequisites, wrong scope or unchecked callers."
     },
     "identity-and-keying": {
-      "what": "Two distinct things share one identifier or cache key, so state computed for one is served for the other: a slot number a rejection recycles, a cache keyed on a mutable name, a record cited by its position in a re-sorted list.",
-      "ask": "Is this key unique across everything it will ever be asked about, or only across the subset that succeeded?",
+      "what": "An identifier or claim binds data, approval or ownership to the wrong object or version. Reused keys mix evidence, names drift from actual identities, path/digest pairs or file-replacement records disagree, approvals cite the wrong history, or cleanup claims resources the run never created.",
+      "ask": "What proves this key, path/digest pair, replacement, approval or ownership claim refers to the exact object and version, across the relevant source, records and history?",
       "route": "A lookup lands on the wrong thing: one identical reason across many inputs, entries vanish, a new id was already taken, a revision is tied to the wrong commit."
     }
   },
@@ -1441,6 +1441,7 @@
       "title": "A guard that asserts a lifecycle stage fails at exactly the moment it was written to protect",
       "date": "2026-08-30",
       "classes": [
+        "detector-fail-closed",
         "false-green",
         "test-isolation",
         "detector-fail-open"
@@ -1456,7 +1457,7 @@
       "root_cause": "The guard asserted a schedule rather than an invariant. Any guard whose forbidden state is one the project intends to REACH is guaranteed to fail exactly when the guarded event happens - which is the worst possible moment to discover a gate was mis-specified, because the failure arrives mixed in with the milestone's other noise.",
       "what": "A pre-publication check required the repository to have NO git remote, as a proxy for 'this has not been published yet'. Having no remote is a STAGE in a repository's life, not a property of it. The check therefore passed forever locally and failed on the first remote CI run, because publishing was the intended destination all along.",
       "file": "incidents/INC-0040-a-guard-that-asserts-a-lifecycle-stage-fails-at-exactly-the.md",
-      "node": "catalog/false-green/README.md",
+      "node": "catalog/detector-fail-closed/README.md",
       "related": [
         "INC-0022",
         "INC-0038"
@@ -2949,10 +2950,10 @@
       "title": "URL guards did not prove a test owned the disposable cluster, and shared state was not restored on failure",
       "date": "2026-10-30",
       "classes": [
-        "test-isolation",
-        "identity-and-keying"
+        "identity-and-keying",
+        "test-isolation"
       ],
-      "topic": "test-isolation/green-alone-red-together",
+      "topic": "identity-and-keying/key-is-a-proxy",
       "severity": "medium",
       "status": "fixed",
       "occurrences": 1,
@@ -2963,7 +2964,7 @@
       "root_cause": "A URL pattern shows what a target looks like, not who owns it.",
       "what": "URL guards were used as proof that a test owned a disposable cluster, and shared state was not restored when the test failed.",
       "file": "incidents/INC-0097-url-guards-did-not-prove-a-test-owned-the-disposable-cluster.md",
-      "node": "catalog/test-isolation/green-alone-red-together.md",
+      "node": "catalog/identity-and-keying/key-is-a-proxy.md",
       "related": [
         "INC-0083",
         "INC-0360",
@@ -3743,7 +3744,7 @@
       "topic": "delegation/finished-on-disk-no-reply",
       "severity": "medium",
       "status": "fixed",
-      "occurrences": 5,
+      "occurrences": 6,
       "recurrence_of": null,
       "recurrences": [],
       "rule": "Sweep the disk and read a real clock before trusting replies.",
@@ -3846,7 +3847,7 @@
       "topic": "test-isolation/green-alone-red-together",
       "severity": "medium",
       "status": "fixed",
-      "occurrences": 1,
+      "occurrences": 2,
       "recurrence_of": null,
       "recurrences": [],
       "rule": "Serialize across projects explicitly when they share state.",
@@ -4163,10 +4164,11 @@
       "title": "A readiness check measured the lead checkout while preship measures the Foundry clone",
       "date": "2026-10-30",
       "classes": [
+        "false-green",
         "stale-module",
         "observability"
       ],
-      "topic": null,
+      "topic": "false-green/verified-a-different-target",
       "severity": "medium",
       "status": "fixed",
       "occurrences": 1,
@@ -4177,7 +4179,7 @@
       "root_cause": "The checked tree and the measured tree were different.",
       "what": "Preship measures the Foundry clone, not the lead checkout, so a readiness check on the lead checkout said nothing about what preship would see.",
       "file": "incidents/INC-0145-a-readiness-check-measured-the-lead-checkout-while-preship-m.md",
-      "node": "catalog/stale-module/README.md",
+      "node": "catalog/false-green/verified-a-different-target.md",
       "related": [
         "INC-0114"
       ],
@@ -5506,9 +5508,17 @@
       "topic": "spec-and-scope/records-drift-or-lose-provenance",
       "severity": "medium",
       "status": "fixed",
-      "occurrences": 1,
+      "occurrences": 2,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-19",
+          "note": "Hand-typed incident and class counts in a public repository description went stale as the corpus grew. A human noticed; tools/sync_repo_meta.py now generates the description from the corpus and the push checklist requires it. Cost: stale metadata and correction; no time estimate.",
+          "evidence": [
+            "https://github.com/jeffma8888/agent-failure-modes - the repository description was the stale derived summary; tools/sync_repo_meta.py and AGENTS.md record the generating tool and push checklist."
+          ]
+        }
+      ],
       "rule": "Regenerate a ledger derived from a range at each revision and state the derived count",
       "signature": "The ledger no longer matched the plan.",
       "root_cause": "A staging ledger derived from a token range went stale whenever a row joined that range.",
@@ -5958,10 +5968,10 @@
       "title": "A scratch swap of revision bytes failed the identity gate as designed",
       "date": "2026-10-31",
       "classes": [
-        "identity-and-keying",
-        "false-green"
+        "false-green",
+        "identity-and-keying"
       ],
-      "topic": "identity-and-keying/replacement-record-malformed",
+      "topic": "false-green/red-for-the-wrong-reason",
       "severity": "medium",
       "status": "fixed",
       "occurrences": 1,
@@ -5972,7 +5982,7 @@
       "root_cause": "A scratch swap of revision bytes without their approved supersession chain correctly fails the identity gate.",
       "what": "A scratch swap of revision bytes without their approved supersession chain correctly fails the identity gate.",
       "file": "incidents/INC-0216-a-scratch-swap-of-revision-bytes-failed-the-identity-gate-as.md",
-      "node": "catalog/identity-and-keying/replacement-record-malformed.md",
+      "node": "catalog/false-green/red-for-the-wrong-reason.md",
       "related": [
         "INC-0204"
       ],
@@ -7035,10 +7045,10 @@
       "title": "A failed closing run could leave a signed record public",
       "date": "2026-11-01",
       "classes": [
-        "checkpoint",
-        "false-green"
+        "false-green",
+        "checkpoint"
       ],
-      "topic": null,
+      "topic": "false-green/green-but-cases-never-ran",
       "severity": "medium",
       "status": "fixed",
       "occurrences": 1,
@@ -7049,7 +7059,7 @@
       "root_cause": "A closing record was at risk of being merged and uploaded before the exact-closing checks ran on it.",
       "what": "A closing record was at risk of being merged and uploaded before the exact-closing checks ran on it.",
       "file": "incidents/INC-0258-a-failed-closing-run-could-leave-a-signed-record-public.md",
-      "node": "catalog/checkpoint/README.md",
+      "node": "catalog/false-green/green-but-cases-never-ran.md",
       "related": [
         "INC-0149"
       ],
@@ -7749,10 +7759,10 @@
       "title": "Fix module resolution once at the root, not per test",
       "date": "2026-11-01",
       "classes": [
-        "test-isolation",
-        "tooling-paths"
+        "tooling-paths",
+        "test-isolation"
       ],
-      "topic": null,
+      "topic": "tooling-paths/tree-lacks-what-job-needs",
       "severity": "medium",
       "status": "fixed",
       "occurrences": 1,
@@ -7763,7 +7773,7 @@
       "root_cause": "test roots needed a library that only a workspace package declared; one root loaded it with a loader workaround, which every new root would have had to copy",
       "what": "test roots needed a library that only a workspace package declared; one root loaded it with a loader workaround, which every new root would have had to copy",
       "file": "incidents/INC-0286-fix-module-resolution-once-at-the-root-not-per-test.md",
-      "node": "catalog/test-isolation/README.md",
+      "node": "catalog/tooling-paths/tree-lacks-what-job-needs.md",
       "related": [
         "INC-0158",
         "INC-0472"
@@ -8481,21 +8491,21 @@
       "title": "Tests in a parallel group raced a test that drops the shared inventory",
       "date": "2026-11-01",
       "classes": [
-        "concurrency",
-        "test-isolation"
+        "test-isolation",
+        "concurrency"
       ],
-      "topic": null,
+      "topic": "test-isolation/green-alone-red-together",
       "severity": "medium",
       "status": "fixed",
       "occurrences": 1,
-      "recurrence_of": null,
+      "recurrence_of": "INC-0132",
       "recurrences": [],
       "rule": "A test that creates shared resources goes in a serial group with no concurrent inventory reader; a focused single-file run is not evidence of isolation",
       "signature": "A single-file run passed or failed alone while the full parallel run could race.",
       "root_cause": "tests placed in a parallel group created shared resources while another test snapshotted and force-dropped the shared inventory, a race that a focused single-file run cannot show",
       "what": "tests placed in a parallel group created shared resources while another test snapshotted and force-dropped the shared inventory, a race that a focused single-file run cannot show",
       "file": "incidents/INC-0313-tests-in-a-parallel-group-raced-a-test-that-drops-the-shared.md",
-      "node": "catalog/concurrency/README.md",
+      "node": "catalog/test-isolation/green-alone-red-together.md",
       "related": [
         "INC-0132",
         "INC-0305",
@@ -9709,7 +9719,7 @@
       "topic": "tooling-paths/chain-ran-on-after-failure",
       "severity": "low",
       "status": "fixed",
-      "occurrences": 1,
+      "occurrences": 3,
       "recurrence_of": null,
       "recurrences": [],
       "rule": "Never pipe a gating command into a formatter in a chain whose later steps destroy the input; check the gate's own exit status",
@@ -9798,10 +9808,10 @@
       "title": "Ownership registered before a create made a definite duplicate error drop a foreign database",
       "date": "2026-11-01",
       "classes": [
-        "test-isolation",
-        "identity-and-keying"
+        "identity-and-keying",
+        "test-isolation"
       ],
-      "topic": "test-isolation/green-alone-red-together",
+      "topic": "identity-and-keying/new-id-already-taken",
       "severity": "medium",
       "status": "fixed",
       "occurrences": 1,
@@ -9812,7 +9822,7 @@
       "root_cause": "ownership was claimed before the create outcome was known and was never released when the outcome turned out to be a definite duplicate",
       "what": "a test harness queued the drop of a test database before issuing the create, on purpose, so that an uncertain create outcome would still be cleaned up. A create that failed with a definite already-exists error would then drop a database this run never created. A helper in the test suite recorded ownership the same way. Random name suffixes made a real collision improbable, so this was an ownership-rule defect rather than an observed incident",
       "file": "incidents/INC-0360-ownership-registered-before-a-create-made-a-definite-duplica.md",
-      "node": "catalog/test-isolation/green-alone-red-together.md",
+      "node": "catalog/identity-and-keying/new-id-already-taken.md",
       "related": [
         "INC-0066",
         "INC-0097",
@@ -10626,7 +10636,7 @@
       "topic": null,
       "severity": "low",
       "status": "fixed",
-      "occurrences": 2,
+      "occurrences": 3,
       "recurrence_of": null,
       "recurrences": [],
       "rule": "Reconcile a dispatch packet with the newest ruling when it lands",
@@ -11628,9 +11638,10 @@
       "title": "A supersession marker was deferred to each row's activation because writing it now would trip the freeze test",
       "date": "2026-11-02",
       "classes": [
-        "verdict-token"
+        "spec-and-scope",
+        "checkpoint"
       ],
-      "topic": null,
+      "topic": "spec-and-scope/requirements-and-limits-collide",
       "severity": "low",
       "status": "fixed",
       "occurrences": 1,
@@ -11641,7 +11652,7 @@
       "root_cause": "the marker is needed later but an admission forbids any such change now",
       "what": "the supersession chains for the locator successors were not written now but at each row's activation map, because under the standing narrow admission any marker or registry change on main before the diagnostic launch is a new STOP; the reviewer's approval that the markers will cite is already on disk",
       "file": "incidents/INC-0428-a-supersession-marker-was-deferred-to-each-row-s-activation.md",
-      "node": "catalog/verdict-token/README.md",
+      "node": "catalog/spec-and-scope/requirements-and-limits-collide.md",
       "related": [
         "INC-0279",
         "INC-0419",
@@ -11881,9 +11892,10 @@
       "title": "A lint rule against a throw inside a finally block caught a real defect in production code",
       "date": "2026-11-02",
       "classes": [
+        "false-green",
         "detector-fail-closed"
       ],
-      "topic": null,
+      "topic": "false-green/test-cannot-see-the-defect",
       "severity": "low",
       "status": "fixed",
       "occurrences": 1,
@@ -11894,7 +11906,7 @@
       "root_cause": "a release failure was handled by throwing inside a finally block, which can replace the original outcome",
       "what": "the final lint gate exited non-zero on two errors in a request-size helper, a dead assignment and a throw inside a finally block; the lead ruled both real production defects, fixed in one commit with the intended behaviors each pinned by a unit case and no disable comment or rule change",
       "file": "incidents/INC-0438-a-lint-rule-against-a-throw-inside-a-finally-block-caught-a.md",
-      "node": "catalog/detector-fail-closed/README.md",
+      "node": "catalog/false-green/test-cannot-see-the-defect.md",
       "related": [
         "INC-0199",
         "INC-0378"
@@ -12036,12 +12048,13 @@
       "title": "A static closure packet that did not converge in three rounds was replaced by running the thing and diagnosing the receipts",
       "date": "2026-11-02",
       "classes": [
+        "observability",
         "stage-timeout"
       ],
-      "topic": null,
+      "topic": "observability/missing-or-unverifiable-receipts",
       "severity": "low",
       "status": "fixed",
-      "occurrences": 1,
+      "occurrences": 2,
       "recurrence_of": null,
       "recurrences": [],
       "rule": "When a static closure packet does not converge in three rounds, replace it by running the thing on current code and diagnosing the receipts",
@@ -12049,7 +12062,7 @@
       "root_cause": "a census by reading cannot settle what only a run shows",
       "what": "a static closure packet for a heavy run did not converge in three review rounds, with the same closure items still partly open, and the target had also gone stale against newer main; the lead retired it and ruled to run the regression tier on current main, keeping the reusable parts and diagnosing any unexpected failure from the run's own receipts instead of a deep static census",
       "file": "incidents/INC-0444-a-static-closure-packet-that-did-not-converge-in-three-round.md",
-      "node": "catalog/stage-timeout/README.md",
+      "node": "catalog/observability/missing-or-unverifiable-receipts.md",
       "related": [
         "INC-0298",
         "INC-0385"
@@ -12165,9 +12178,10 @@
       "title": "The lead missed six teammate replies across a context compaction and left the critical-path engineer idle for 35 minutes",
       "date": "2026-11-02",
       "classes": [
+        "delegation",
         "steering-channel"
       ],
-      "topic": null,
+      "topic": "delegation/finished-on-disk-no-reply",
       "severity": "low",
       "status": "fixed",
       "occurrences": 1,
@@ -12178,7 +12192,7 @@
       "root_cause": "the compaction dropped the lead's awareness of pending replies and nothing prompted a re-check",
       "what": "after a context compaction the lead missed replies from six teammates, which finished between 04:29 and 04:45 and were seen at 05:05 through the activity listing; the critical-path engineer had a stop waiting and sat idle for 35 minutes",
       "file": "incidents/INC-0449-the-lead-missed-six-teammate-replies-across-a-context-compac.md",
-      "node": "catalog/steering-channel/README.md",
+      "node": "catalog/delegation/finished-on-disk-no-reply.md",
       "related": [
         "INC-0317",
         "INC-0416",
@@ -12218,20 +12232,21 @@
       "title": "The lead missed eight teammate replies with no compaction and saw them only through thread activity",
       "date": "2026-11-02",
       "classes": [
+        "delegation",
         "steering-channel"
       ],
-      "topic": null,
+      "topic": "delegation/finished-on-disk-no-reply",
       "severity": "low",
       "status": "fixed",
       "occurrences": 1,
-      "recurrence_of": null,
+      "recurrence_of": "INC-0128",
       "recurrences": [],
       "rule": "Check thread states after every landing batch, not only after a context compaction",
       "signature": "Replies were missing from the lead view while the work sat finished.",
       "root_cause": "the lead checked for lost replies only after compactions",
       "what": "eight teammates finished between 05:11 and 05:21 and the lead saw the replies only through the thread activity listing, although no context compaction had happened",
       "file": "incidents/INC-0451-the-lead-missed-eight-teammate-replies-with-no-compaction-an.md",
-      "node": "catalog/steering-channel/README.md",
+      "node": "catalog/delegation/finished-on-disk-no-reply.md",
       "related": [
         "INC-0449",
         "INC-0416",
@@ -12964,20 +12979,21 @@
       "title": "A push gate that piped the test run into a trimming command would have pushed even if the tests had failed",
       "date": "2026-11-02",
       "classes": [
+        "tooling-paths",
         "false-green"
       ],
-      "topic": "false-green/step-failed-but-gate-passed",
+      "topic": "tooling-paths/chain-ran-on-after-failure",
       "severity": "low",
       "status": "fixed",
-      "occurrences": 2,
-      "recurrence_of": null,
+      "occurrences": 1,
+      "recurrence_of": "INC-0357",
       "recurrences": [],
       "rule": "Never pipe a gating command; capture its exit status first, by pipefail or by writing to a file and checking the status before reading the file.",
       "signature": "A gating command was piped, so the gate read the last command status.",
       "root_cause": "The pipeline reported the status of the last command, not of the tests.",
       "what": "A push gate was written as run the tests, pipe the output to a trimming command, and push on success. The exit status of a pipeline is the last command status, so the trimming command succeeding would have let the push run even if the tests failed. The tests passed, so nothing bad shipped.",
       "file": "incidents/INC-0480-a-push-gate-that-piped-the-test-run-into-a-trimming-command.md",
-      "node": "catalog/false-green/step-failed-but-gate-passed.md",
+      "node": "catalog/tooling-paths/chain-ran-on-after-failure.md",
       "related": [
         "INC-0357",
         "INC-0347",
@@ -12995,9 +13011,18 @@
       "topic": "identity-and-keying/new-id-already-taken",
       "severity": "low",
       "status": "fixed",
-      "occurrences": 1,
+      "occurrences": 2,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-19",
+          "note": "Two sessions minted INC-0632: one pushed it 2026-11-07, the other committed it locally 2026-11-08 without fetching. The 2026-11-19 reconcile kept the published id and renumbered five local records; next-id was then made to read source and origin/main and refuse gaps. Cost: one merge and review.",
+          "evidence": [
+            "https://github.com/jeffma8888/agent-failure-modes/commit/c6b5045 - reconciliation preserved the published id and renumbered the five local records.",
+            "https://github.com/jeffma8888/agent-failure-modes/commit/ed9628f - next-id was changed to read the source and refuse gaps."
+          ]
+        }
+      ],
       "rule": "Before minting an id, check every place ids have ever lived (branch names, commit subjects, plan text), not only the current list; a checker that reads only the current list cannot catch reuse.",
       "signature": "A checker that read only the current list passed ids that history had already used.",
       "root_cause": "Ids were checked against the current list only, while earlier ids lived on in branch names, commit subjects and plan text.",
@@ -13170,7 +13195,7 @@
       "severity": "low",
       "status": "mitigated",
       "occurrences": 1,
-      "recurrence_of": null,
+      "recurrence_of": "INC-0444",
       "recurrences": [],
       "rule": "When static review rounds on a harness converge slowly, run one labelled diagnostic early, on scratch state, with its result marked as neither a baseline nor an acceptance run, to learn what is really wrong.",
       "signature": "Two static passes ended with the same four findings still open.",
@@ -13807,9 +13832,10 @@
       "title": "An implementer proposed editing a pinned root's mock to fit a new helper contract, and the fix was a wrapper that kept the mocked shape",
       "date": "2026-11-02",
       "classes": [
+        "spec-and-scope",
         "identity-and-keying"
       ],
-      "topic": "identity-and-keying/replacement-record-malformed",
+      "topic": "spec-and-scope/wrong-owner-path-or-scope",
       "severity": "low",
       "status": "mitigated",
       "occurrences": 1,
@@ -13820,7 +13846,7 @@
       "root_cause": "The new contract was fitted to the product helper first and the pinned test double was then expected to follow.",
       "what": "An implementer asked to change the return value of a mock in an activated test root so that it fits a new helper return contract. The file was bound by the root manifest, so the edit would fail the identity check, and an implementer may not edit a root. The first choice was to leave the return shape of every mocked function unchanged and carry the new fields in a new function or wrapper called only by the seed module. Only if that cannot work does another author write a successor root with the mechanical change.",
       "file": "incidents/INC-0514-an-implementer-proposed-editing-a-pinned-root-s-mock-to-fit.md",
-      "node": "catalog/identity-and-keying/replacement-record-malformed.md",
+      "node": "catalog/spec-and-scope/wrong-owner-path-or-scope.md",
       "related": [
         "INC-0473"
       ],
@@ -15864,20 +15890,21 @@
       "title": "A go decision was tied to a stale commit that later rulings had overtaken, and the ruling moved it to a named condition",
       "date": "2026-11-04",
       "classes": [
+        "stale-module",
         "checkpoint"
       ],
       "topic": null,
       "severity": "low",
       "status": "mitigated",
       "occurrences": 1,
-      "recurrence_of": null,
+      "recurrence_of": "INC-0390",
       "recurrences": [],
       "rule": "Name a GO baseline by its condition, and recheck it against rulings made since the packet was written.",
       "signature": "A go packet names a fixed commit that predates later rulings.",
       "root_cause": "A fixed commit was written down early and later rulings changed what the baseline should be.",
       "what": "The packet named an older commit as the GO baseline. Later rulings made the baseline the main commit at the next green full run, on or after the merge of the budget change, and the integration time of that run is the baseline quoted at GO. The reviewer's note was accepted and the packet was rewritten.",
       "file": "incidents/INC-0598-a-go-decision-was-tied-to-a-stale-commit-that-later-rulings.md",
-      "node": "catalog/checkpoint/README.md",
+      "node": "catalog/stale-module/README.md",
       "related": [
         "INC-0160"
       ],
@@ -16035,9 +16062,10 @@
       "title": "Corpus commits sat unpushed after the gate, and a push was answered with a server error, so the remote head must be read back after every push",
       "date": "2026-11-04",
       "classes": [
+        "observability",
         "checkpoint"
       ],
-      "topic": null,
+      "topic": "observability/misleading-metrics-and-status",
       "severity": "medium",
       "status": "mitigated",
       "occurrences": 1,
@@ -16048,7 +16076,7 @@
       "root_cause": "A passed gate was treated as publication, and a push failure was not read back.",
       "what": "Two corpus commits (eight incidents) passed their gate but were not on the remote. The lead found them unpushed and reran the gate, and the first push got a server error. The second landed, and the remote head was checked with ls-remote. An earlier push had also been answered with a server error and later went through on retry.",
       "file": "incidents/INC-0605-corpus-commits-sat-unpushed-after-the-gate-and-a-push-was-an.md",
-      "node": "catalog/checkpoint/README.md",
+      "node": "catalog/observability/misleading-metrics-and-status.md",
       "related": [
         "INC-0592"
       ],
@@ -16487,20 +16515,21 @@
       "title": "A helper piped to tail and followed by && ran the next step although the helper failed, because a pipeline's status is its last command's",
       "date": "2026-11-04",
       "classes": [
+        "tooling-paths",
         "false-green"
       ],
-      "topic": "false-green/step-failed-but-gate-passed",
+      "topic": "tooling-paths/chain-ran-on-after-failure",
       "severity": "medium",
       "status": "mitigated",
       "occurrences": 1,
-      "recurrence_of": "INC-0480",
+      "recurrence_of": "INC-0357",
       "recurrences": [],
       "rule": "Never put && after a pipe to tail; check the helper's own status with pipefail or a separate call.",
       "signature": "A chain continues after a step that printed a failure, because a pipe hid its status.",
       "root_cause": "A pipe replaces the helper's status with the status of the last command.",
       "what": "A command of the form helper piped to tail, then &&, then the next step, ran the next step although the helper failed. A pipeline's exit status is that of its last command, so the status of tail, which succeeded, decided the chain. This recurred within the hour of the earlier gate-chain slip.",
       "file": "incidents/INC-0623-a-helper-piped-to-tail-and-followed-by-ran-the-next-step-alt.md",
-      "node": "catalog/false-green/step-failed-but-gate-passed.md",
+      "node": "catalog/tooling-paths/chain-ran-on-after-failure.md",
       "related": [
         "INC-0620"
       ],
@@ -17815,6 +17844,67 @@
         "INC-0120"
       ],
       "evidence": []
+    },
+    {
+      "id": "INC-0675",
+      "title": "A leak scanner reported clean after an option was mistaken for a nonexistent scan root",
+      "date": "2026-11-19",
+      "classes": [
+        "detector-fail-open",
+        "false-green",
+        "tooling-paths"
+      ],
+      "topic": "detector-fail-open/coverage-and-controls-not-proven",
+      "severity": "medium",
+      "status": "fixed",
+      "occurrences": 1,
+      "recurrence_of": null,
+      "recurrences": [],
+      "rule": "Reject unknown flags, nonexistent scan roots and zero-file scans; report the examined file count and loaded rule count before accepting a clean safety gate.",
+      "signature": "A scanner exits zero and reports clean for a nonexistent root after examining zero files and loading zero private rules.",
+      "root_cause": "The scanner took the first argument as a path without rejecting unknown options, a missing root or a scan that examined zero files. Private-rule loading used that same wrong root, compounding the false green.",
+      "what": "A recorded runbook invoked the leak scanner as leakscan.py --repo . although the first positional argument is the scan root. The scanner treated --repo as a literal directory name. That directory did not exist, so it walked nothing, loaded zero private rules from that root, printed clean: no banned tokens under --repo, and exited zero. Gates using that invocation passed without scanning. On 2026-11-19, re-running with the positional root exposed the mistake; every tracked file scanned with all 17 rules was clean, so no leak shipped.",
+      "file": "incidents/INC-0675-a-leak-scanner-reported-clean-after-an-option-was-mistaken-f.md",
+      "node": "catalog/detector-fail-open/coverage-and-controls-not-proven.md",
+      "related": [
+        "INC-0140",
+        "INC-0292",
+        "INC-0479"
+      ],
+      "evidence": [
+        "https://github.com/jeffma8888/agent-failure-modes/commit/89bf980 - the scanner rejects unknown flags, a missing root and a zero-file scan, and scans what git would publish.",
+        "https://github.com/jeffma8888/agent-failure-modes/commit/7105b7f - every publishable blob is scanned (no name or folder exemptions, symlink targets, path names); an unreadable file or a broken private list exits 2.",
+        "https://github.com/jeffma8888/agent-failure-modes/commit/a84b421 - a default scan without git inside a work tree exits 2, and a file replacing a submodule is scanned."
+      ]
+    },
+    {
+      "id": "INC-0676",
+      "title": "Topic grouping was mistaken for evidence that neighbouring incidents were repeats",
+      "date": "2026-11-19",
+      "classes": [
+        "spec-and-scope",
+        "identity-and-keying"
+      ],
+      "topic": "spec-and-scope/claims-outrun-available-evidence",
+      "severity": "low",
+      "status": "mitigated",
+      "occurrences": 1,
+      "recurrence_of": null,
+      "recurrences": [],
+      "rule": "Mark a repeat only after comparing the candidate and canonical for the same mechanism AND the same preventing rule; topic membership or lexical similarity alone never establishes recurrence.",
+      "signature": "A taxonomy pass marks same-topic neighbours as repeats even though their mechanisms or preventing rules differ.",
+      "root_cause": "Topic membership was used as a proxy for recurrence identity. A shared subject does not establish the same failure mechanism and the same rule that would prevent it.",
+      "what": "Taxonomist agents asked to mark repeats while grouping incidents into topics treated same-topic neighbours as repeated failures. Independent cross-model reviewers rejected the unsupported repeat links; in one group, nine proposed repeats became two. The mistake was caught before publication and required review and revision cycles.",
+      "file": "incidents/INC-0676-topic-grouping-was-mistaken-for-evidence-that-neighbouring-i.md",
+      "node": "catalog/spec-and-scope/claims-outrun-available-evidence.md",
+      "related": [
+        "INC-0028",
+        "INC-0185",
+        "INC-0306"
+      ],
+      "evidence": [
+        "https://github.com/jeffma8888/agent-failure-modes/blob/main/AGENTS.md - write protocol step 3 codifies the rule: a repeat needs the same mechanism AND the same preventing rule; \"same topic or similar wording is NOT enough\"."
+      ]
     }
   ]
 }

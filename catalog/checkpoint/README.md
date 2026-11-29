@@ -2,13 +2,13 @@
 
 [Catalog](../README.md) / checkpoint
 
-An all-or-nothing step loses everything when it is interrupted, because it writes its output only at the end instead of writing a minimal-but-complete artifact first and refining in place.
+Usable output, prior evidence or completion state is lost or left inaccessible. Work writes only at the end, an edit erases the before-state, a ledger overwrites history, or a hold leaves reviewed work blocked or finished rows indistinguishable from unfinished ones.
 
-**Ask:** If this step is killed at minute 8 of 10, does a usable artifact already exist on disk?
+**Ask:** Before interruption, editing or a hold, what usable output and prior bytes are preserved, and how will completed or reviewed work stay identifiable and able to proceed under the actual rules?
 
-**You are probably here if:** An interruption or later edit loses usable output or evidence, or completed work remains blocked, unrecorded, or unpublished.
+**You are probably here if:** An interruption or edit loses output or prior evidence, or reviewed or completed work stays blocked or looks unfinished behind a hold or stale state.
 
-18 incidents filed here (19 occurrences); 15 more filed elsewhere are also tagged checkpoint.
+15 incidents filed here (16 occurrences); 19 more filed elsewhere are also tagged checkpoint.
 
 ## Incidents
 
@@ -31,11 +31,6 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - **Signature:** A shipped revision waited on a later revision that had not been reviewed.
 - **Rule:** Do not tie the activation of a reviewed revision to an unreviewed successor.
 
-### [INC-0258](../../incidents/INC-0258-a-failed-closing-run-could-leave-a-signed-record-public.md) - A failed closing run could leave a signed record public
-- occurrences 1, severity medium, status fixed
-- **Signature:** Publishing came before the closing check.
-- **Rule:** Run the exact-closing checks on a local closing record before merging and uploading it
-
 ### [INC-0268](../../incidents/INC-0268-keep-a-canary-and-a-mid-stage-stop-rehearsal-in-separate-win.md) - Keep a canary and a mid-stage STOP rehearsal in separate windows
 - occurrences 1, severity medium, status fixed
 - **Signature:** A rehearsal planned inside a canary could have destroyed the canary evidence.
@@ -50,11 +45,6 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - occurrences 1, severity medium, status fixed
 - **Signature:** A rechecker could not run the new tests against the prior revision because only its size and digest survived.
 - **Rule:** A digest proves which bytes you meant, not that you can still run them; keep every reviewed revision's bytes until the fix lands
-
-### [INC-0605](../../incidents/INC-0605-corpus-commits-sat-unpushed-after-the-gate-and-a-push-was-an.md) - Corpus commits sat unpushed after the gate, and a push was answered with a server error, so the remote head must be read back after every push
-- occurrences 1, severity medium, status mitigated
-- **Signature:** Local commits exist after a passed gate and the remote head is older.
-- **Rule:** After every push, read the remote head back with ls-remote and compare it with the local head; do not call a gate-passed commit published until they match.
 
 ### [INC-0375](../../incidents/INC-0375-an-engineer-overwrote-its-own-unit-ledger-with-a-later-run.md) - An engineer overwrote its own unit ledger with a later run
 - occurrences 1, severity low, status fixed
@@ -96,11 +86,6 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - **Signature:** Plan rows read as open although merged work already delivered them.
 - **Rule:** When a freeze keeps a finished row open, record the delivering merge commit in its status text.
 
-### [INC-0598](../../incidents/INC-0598-a-go-decision-was-tied-to-a-stale-commit-that-later-rulings.md) - A go decision was tied to a stale commit that later rulings had overtaken, and the ruling moved it to a named condition
-- occurrences 1, severity low, status mitigated
-- **Signature:** A go packet names a fixed commit that predates later rulings.
-- **Rule:** Name a GO baseline by its condition, and recheck it against rulings made since the packet was written.
-
 ### [INC-0661](../../incidents/INC-0661-an-early-review-checkpoint-held-headings-but-no-findings.md) - An early review checkpoint held headings but no findings
 - occurrences 1, severity low, status mitigated
 - **Signature:** A review file exists early, but it still contains only headings after several checks have been completed.
@@ -108,16 +93,20 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 
 ## Also tagged checkpoint
 
-15 incidents filed under another home class also carry this class. Listed by the node where they live:
+19 incidents filed under another home class also carry this class. Listed by the node where they live:
 
 - [identity-and-keying/approval-names-wrong-commit](../identity-and-keying/approval-names-wrong-commit.md): INC-0164, INC-0175, INC-0261
 - [stage-timeout/work-outgrows-enforced-timeouts](../stage-timeout/work-outgrows-enforced-timeouts.md): INC-0002, INC-0025
 - [tooling-paths/chain-ran-on-after-failure](../tooling-paths/chain-ran-on-after-failure.md): INC-0050, INC-0294
 - [delegation/stalled-behind-one-owner-or-decision](../delegation/stalled-behind-one-owner-or-decision.md): INC-0277
 - [detector-fail-closed](../detector-fail-closed/README.md): INC-0034
+- [false-green/green-but-cases-never-ran](../false-green/green-but-cases-never-ran.md): INC-0258
 - [false-green/verified-a-different-target](../false-green/verified-a-different-target.md): INC-0284
 - [identity-and-keying](../identity-and-keying/README.md): INC-0341
 - [identity-and-keying/replacement-record-malformed](../identity-and-keying/replacement-record-malformed.md): INC-0279
+- [observability/misleading-metrics-and-status](../observability/misleading-metrics-and-status.md): INC-0605
 - [observability/missing-or-unverifiable-receipts](../observability/missing-or-unverifiable-receipts.md): INC-0254
 - [spec-and-scope/records-drift-or-lose-provenance](../spec-and-scope/records-drift-or-lose-provenance.md): INC-0338
+- [spec-and-scope/requirements-and-limits-collide](../spec-and-scope/requirements-and-limits-collide.md): INC-0428
+- [stale-module](../stale-module/README.md): INC-0598
 - [vcs-destruction](../vcs-destruction/README.md): INC-0281

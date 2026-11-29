@@ -6,7 +6,7 @@
 
 **Rule:** Before counting a red as a finding, name the step and guard that failed and prove the code under test ran. An environment, permission, setup or earlier-guard failure is missing evidence for the claimed product defect, never proof of it and never a pass; record a broken fixture, probe or guard as its own test defect. Pair each new probe with a positive control that is green on current code.
 
-13 incidents, 13 occurrences. Ordered by occurrences, then severity, then id.
+14 incidents, 14 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -29,6 +29,11 @@
 - occurrences 1, severity medium, status fixed
 - **Signature:** The audit could not run and exited like a result.
 - **Rule:** Classify a network-denied audit by its exact signature, and keep other errors with the same code failing
+
+### [INC-0216](../../incidents/INC-0216-a-scratch-swap-of-revision-bytes-failed-the-identity-gate-as.md) - A scratch swap of revision bytes failed the identity gate as designed
+- occurrences 1, severity medium, status fixed
+- **Signature:** The gate failed for the right reason, which the proof had not intended.
+- **Rule:** Use the real approved chain in a causal proof, not just the bytes
 
 ### [INC-0236](../../incidents/INC-0236-a-blocked-result-came-from-a-deadline-before-the-plant-ran.md) - A BLOCKED result came from a deadline before the plant ran
 - occurrences 1, severity medium, status fixed

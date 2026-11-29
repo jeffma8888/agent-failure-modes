@@ -6,7 +6,7 @@
 
 **Rule:** Derive each assignment and write boundary from the governing layout and ownership registry, check every affected file and dependency before dispatch, and apply a ruling to the individual files it governs rather than the whole commit.
 
-13 incidents, 14 occurrences. Ordered by occurrences, then severity, then id.
+14 incidents, 15 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -66,6 +66,11 @@
 - occurrences 1, severity low, status mitigated
 - **Signature:** An author-conflict check was run on one file of a root, and a different file of the same root named the assignee as author.
 - **Rule:** An author-conflict check covers every file of the root, including coverage statements and approval markers, by log and a name search, before the assignment is sent; the implementer own check stays as the second line.
+
+### [INC-0514](../../incidents/INC-0514-an-implementer-proposed-editing-a-pinned-root-s-mock-to-fit.md) - An implementer proposed editing a pinned root's mock to fit a new helper contract, and the fix was a wrapper that kept the mocked shape
+- occurrences 1, severity low, status mitigated
+- **Signature:** A new return contract is incompatible with a pinned test's mock, and the proposed fix edits the pinned file.
+- **Rule:** When a new contract collides with a pinned test mock, keep the mocked function return shape and add a new function or wrapper for the new contract; change the test only through a successor root authored by someone else.
 
 ### [INC-0540](../../incidents/INC-0540-a-successor-root-needed-to-change-a-file-owned-by-another-ro.md) - A successor root needed to change a file owned by another row family, and the identity checker allows replacement only within one family
 - occurrences 1, severity low, status mitigated

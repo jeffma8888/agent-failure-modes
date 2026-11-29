@@ -2,16 +2,16 @@
 id: INC-0428
 title: A supersession marker was deferred to each row's activation because writing it now would trip the freeze test
 date: 2026-11-02
-classes: [verdict-token]
+classes: [spec-and-scope, checkpoint]
 severity: low
 status: fixed
-topic: null
+topic: spec-and-scope/requirements-and-limits-collide
 occurrences: 1
 ---
 
 # INC-0428 - A supersession marker was deferred to each row's activation because writing it now would trip the freeze test
 
-**Catalog:** [root](../catalog/README.md) / [verdict-token](../catalog/verdict-token/README.md)
+**Catalog:** [root](../catalog/README.md) / [spec-and-scope](../catalog/spec-and-scope/README.md) / [Requirements, units, or hard limits cannot hold together](../catalog/spec-and-scope/requirements-and-limits-collide.md)
 
 **Cost:** No STOP was raised; the marker waits for its activation step.
 

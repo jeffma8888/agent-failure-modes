@@ -6,9 +6,14 @@
 
 **Rule:** Identify a thing by its canonical identity and derive everything else from it: compare resolved real paths not strings, verify path-to-digest pairs not membership, derive display names from ids, record the tool versions with any stored proof and compare them at use, read identities from the log rather than memory, and keep one fact per field.
 
-6 incidents, 6 occurrences. Ordered by occurrences, then severity, then id.
+7 incidents, 7 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
+
+### [INC-0097](../../incidents/INC-0097-url-guards-did-not-prove-a-test-owned-the-disposable-cluster.md) - URL guards did not prove a test owned the disposable cluster, and shared state was not restored on failure
+- occurrences 1, severity medium, status fixed
+- **Signature:** A test destroys or mutates state after checking only that the URL looks safe.
+- **Rule:** Ownership comes from what the test created; restoration belongs in teardown that runs on failure.
 
 ### [INC-0122](../../incidents/INC-0122-a-digest-present-anywhere-in-a-manifest-was-taken-as-proof-i.md) - A digest present anywhere in a manifest was taken as proof it belonged to its file
 - occurrences 1, severity medium, status fixed

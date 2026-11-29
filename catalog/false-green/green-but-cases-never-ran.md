@@ -6,7 +6,7 @@
 
 **Rule:** Before citing a green, count what actually executed: cases per project, each new test file by its own marker, real commands rather than stubs, a non-empty population. A skipped, refused, setup-only or empty run is missing evidence, never a pass; a no-op outcome needs before/after proof.
 
-14 incidents, 14 occurrences. Ordered by occurrences, then severity, then id.
+15 incidents, 15 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -36,6 +36,11 @@
 - occurrences 1, severity medium, status fixed
 - **Signature:** The selection looked like coverage.
 - **Rule:** Record executed cases per project; a selected project is not coverage
+
+### [INC-0258](../../incidents/INC-0258-a-failed-closing-run-could-leave-a-signed-record-public.md) - A failed closing run could leave a signed record public
+- occurrences 1, severity medium, status fixed
+- **Signature:** Publishing came before the closing check.
+- **Rule:** Run the exact-closing checks on a local closing record before merging and uploading it
 
 ### [INC-0266](../../incidents/INC-0266-a-planned-round-with-stop-in-place-proves-nothing.md) - A planned round with STOP in place proves nothing
 - occurrences 1, severity medium, status fixed

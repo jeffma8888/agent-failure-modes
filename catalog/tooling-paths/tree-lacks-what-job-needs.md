@@ -6,7 +6,7 @@
 
 **Rule:** Before running or assigning work in a tree, confirm it holds the checkers, scripts and tracked files the job needs (sparse lists included) and that its dependencies install offline with a frozen install; fast-forward or use a full disposable checkout rather than patch around the gap.
 
-6 incidents, 6 occurrences. Ordered by occurrences, then severity, then id.
+7 incidents, 7 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -31,6 +31,11 @@
 - occurrences 1, severity medium, status fixed
 - **Signature:** A checker failed because the tree it ran in lacked its modules.
 - **Rule:** Run a repo checker from a tree that contains it, or fast-forward the tree first
+
+### [INC-0286](../../incidents/INC-0286-fix-module-resolution-once-at-the-root-not-per-test.md) - Fix module resolution once at the root, not per test
+- occurrences 1, severity medium, status fixed
+- **Signature:** Each test root worked around the same missing dependency in its own way.
+- **Rule:** Resolve a shared dependency once at the root and keep test roots on plain imports
 
 ### [INC-0301](../../incidents/INC-0301-an-offline-lockfile-regeneration-carried-an-unrelated-stale.md) - An offline lockfile regeneration carried an unrelated stale resolution
 - occurrences 1, severity medium, status fixed

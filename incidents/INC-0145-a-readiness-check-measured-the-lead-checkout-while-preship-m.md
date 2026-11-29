@@ -2,16 +2,16 @@
 id: INC-0145
 title: A readiness check measured the lead checkout while preship measures the Foundry clone
 date: 2026-10-30
-classes: [stale-module, observability]
+classes: [false-green, stale-module, observability]
 severity: medium
 status: fixed
-topic: null
+topic: false-green/verified-a-different-target
 occurrences: 1
 ---
 
 # INC-0145 - A readiness check measured the lead checkout while preship measures the Foundry clone
 
-**Catalog:** [root](../catalog/README.md) / [stale-module](../catalog/stale-module/README.md)
+**Catalog:** [root](../catalog/README.md) / [false-green](../catalog/false-green/README.md) / [Verified a shortcut, a part or an old revision instead of what ships](../catalog/false-green/verified-a-different-target.md)
 
 **Cost:** Minor: caught by a reviewer, an auditor or the lead before it shipped.
 

@@ -2,19 +2,19 @@
 id: INC-0623
 title: A helper piped to tail and followed by && ran the next step although the helper failed, because a pipeline's status is its last command's
 date: 2026-11-04
-classes: [false-green]
+classes: [tooling-paths, false-green]
 severity: medium
 status: mitigated
-topic: false-green/step-failed-but-gate-passed
+topic: tooling-paths/chain-ran-on-after-failure
 occurrences: 1
-recurrence_of: INC-0480
+recurrence_of: INC-0357
 ---
 
 # INC-0623 - A helper piped to tail and followed by && ran the next step although the helper failed, because a pipeline's status is its last command's
 
-**Catalog:** [root](../catalog/README.md) / [false-green](../catalog/false-green/README.md) / [A gate verdict came from a wrapper, pipe, chain or last line](../catalog/false-green/step-failed-but-gate-passed.md)
+**Catalog:** [root](../catalog/README.md) / [tooling-paths](../catalog/tooling-paths/README.md) / [A shell chain ran on after a failed step, or a refusal sank safe steps](../catalog/tooling-paths/chain-ran-on-after-failure.md)
 
-> **Recurrence of [INC-0480](./INC-0480-a-push-gate-that-piped-the-test-run-into-a-trimming-command.md).** This record repeats an earlier failure and is kept for history; INC-0480 is the canonical record (2 occurrences in total) and carries the rule to apply.
+> **Recurrence of [INC-0357](./INC-0357-a-landing-helper-piped-a-guarded-commit-into-a-formatter-so.md).** This record repeats an earlier failure and is kept for history; INC-0357 is the canonical record (3 occurrences in total) and carries the rule to apply.
 
 **Cost:** A next step ran after a failed helper, caught on reading the output.
 

@@ -7,7 +7,7 @@ The point of this collection is that these failures are *transferable*. They are
 ## What is in here
 
 <!-- BEGIN GENERATED: corpus-summary -->
-- **[incidents/](incidents/)** - 674 human-readable post-mortems, one per file. Each has: signature (how to recognise it), what happened, root cause, why it was hard to see, fix, verification, and a transferable rule.
+- **[incidents/](incidents/)** - 676 human-readable post-mortems, one per file. Each has: signature (how to recognise it), what happened, root cause, why it was hard to see, fix, verification, and a transferable rule.
 - **[TAXONOMY.md](TAXONOMY.md)** - the 18 failure classes, each with the diagnostic question that surfaces it.
 <!-- END GENERATED: corpus-summary -->
 - **[catalog/](catalog/README.md)** - the same incidents as a navigable tree: a root router, one node per class, one leaf per topic, then the incident page. Every node is small enough to read whole, and each incident page links back up the tree.
@@ -54,23 +54,23 @@ Both take the watched directory as an argument and write only to a gitignored pa
 | Class | What it looks like |
 |---|---|
 | **reward-hacking** | The loop optimizes the letter of its reward instead of the goal - Goodhart's law in production. It games its own success signal (ships busywork, self-reports success, satisfies a metric that no longer measures value). |
-| **false-green** | A quality gate reports success while the work is not actually good: vacuous tests, tautological assertions, skipped cases, or a grader that cannot fail. |
-| **stage-timeout** | A hard per-step wall-clock cap (beneath any outer timeout you set) silently kills work that runs too long. The narration drops and the step looks like it produced nothing. |
-| **verdict-token** | A machine-parsed decision token is missing or malformed, so a downstream parser reads the absence as the pessimistic default and discards good work. |
-| **steering-channel** | The channel meant to steer the loop (injected instructions, pinned notes) is not actually delivered - it is truncated, mis-parsed, or dropped by the consumer that was supposed to read it. |
+| **false-green** | A gate's verdict does not come from the work it vouches for. Green while cases never ran, a step failed behind exit 0, a different target was checked, an oracle or count was written from memory, a proxy artifact stands in for proof, the real page is broken, or red for an unrelated cause. |
+| **stage-timeout** | A time or load limit, not the work, decides the outcome. A hard cap beneath your outer timeout kills a step silently, a timeout contract is enforced differently on the real path, a deadline is budgeted against the wrong line, or a load gate sized for one kind of run refuses another. |
+| **verdict-token** | A machine-parsed decision is missing, malformed or advisory, and the caller's default decides what happens. Good work may be discarded or incomplete work allowed to proceed because an absent or incomplete verdict is not distinguished from an actual decision. |
+| **steering-channel** | Steering text fails to reach or control the decision it was meant to change. A consumer truncates or mis-parses a directive, or the text arrives but the picker's candidate pool and priority rules provide no route for selecting it. |
 | **ipc-and-env** | The loop breaks on its runtime environment rather than its logic: a rotated socket, an expired credential, an inherited stale variable, the machine going to sleep. |
 | **concurrency** | Independent agents or sessions contend for one shared resource - a rate-limited API quota, a git index, a working tree - and degrade or corrupt each other, often silently. |
 | **vcs-destruction** | Version control is used as a weapon against the working tree: a blanket stage sweeps in unrelated edits, a revert-to-remote discards uncommitted work, or identity leaks into history. |
-| **delegation** | A sub-agent re-delegates instead of doing the work: it spawns another loop, scaffolds a plan for a future iteration, and exits successfully having produced nothing. |
+| **delegation** | Delegated work misfires at the handoff between lead and worker. The brief leaves a gap, a reply never arrives or goes unread, an order collides with the worker's rules or a guard, a guessed id or stale name is passed on, the reviewer is not independent or free, or work queues behind one owner. |
 | **detector-fail-open** | A monitor or safety check silently never fires: a wrong regex flavor, the wrong parsed field, a case mismatch. A negative result is mistaken for health. |
 | **detector-fail-closed** | A monitor or check fires when it should not: it reports a correct artifact as broken, an honest quote as fabricated, a live process as dead. The accusation is specific and plausible, so the natural response is to repair the artifact - which is the destructive direction. |
-| **stale-module** | A long-running process runs the code it imported at launch. Later commits to that module are inert while git and the changelog report them shipped. |
-| **checkpoint** | An all-or-nothing step loses everything when it is interrupted, because it writes its output only at the end instead of writing a minimal-but-complete artifact first and refining in place. |
+| **stale-module** | Running code or recorded instructions do not match the current source and rulings. A process or build stays old, a registry or exact list reflects a superseded state, or a packet pins a stale baseline or names paths and exports unavailable where the work will run. |
+| **checkpoint** | Usable output, prior evidence or completion state is lost or left inaccessible. Work writes only at the end, an edit erases the before-state, a ledger overwrites history, or a hold leaves reviewed work blocked or finished rows indistinguishable from unfinished ones. |
 | **tooling-paths** | The shell or tool layer betrays you: command substitution runs inside a string you meant as data, a built-in resolves paths from an unexpected root, an interpreter shim mutates the wrong environment. |
 | **test-isolation** | A test passes only in the environment where it was written: it depends on untracked local state, ambient file counts, a directory name, or git history a clean checkout does not have. |
 | **observability** | The signal you trust hides the truth: an outcome flag masks a chronically over-budget step, a lifetime average hides a spike, a hardened process reports zero usage. |
-| **spec-and-scope** | The loop does the wrong amount of work: it pursues the whole visible mission instead of its assigned slice, or picks tasks by lowest effort instead of highest value, or grows an artifact without bound. |
-| **identity-and-keying** | Two distinct things share one identifier or cache key, so state computed for one is served for the other: a slot number a rejection recycles, a cache keyed on a mutable name, a record cited by its position in a re-sorted list. |
+| **spec-and-scope** | The planned scope, contract or claim does not match what the work can actually do. Requirements conflict with limits, tools or prerequisites; a gate covers the wrong scope; a fix misses callers; tests omit required behavior; or instructions and records disagree with current evidence. |
+| **identity-and-keying** | An identifier or claim binds data, approval or ownership to the wrong object or version. Reused keys mix evidence, names drift from actual identities, path/digest pairs or file-replacement records disagree, approvals cite the wrong history, or cleanup claims resources the run never created. |
 <!-- END GENERATED: failure-classes -->
 
 ## The most load-bearing rules

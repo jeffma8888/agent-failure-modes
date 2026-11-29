@@ -6,9 +6,16 @@
 
 **Rule:** Pin derived records to current source revisions, preserve reviewed bytes, and reconcile citations, counts, rulings, and signatures against the exact source; diff unchanged ranges before reviewing the actual delta.
 
-16 incidents, 16 occurrences. Ordered by occurrences, then severity, then id.
+16 incidents, 17 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
+
+### [INC-0198](../../incidents/INC-0198-a-ledger-derived-from-a-token-range-went-stale-when-a-row-jo.md) - A ledger derived from a token range went stale when a row joined the range
+- occurrences 2, severity medium, status fixed
+- **Signature:** The ledger no longer matched the plan.
+- **Rule:** Regenerate a ledger derived from a range at each revision and state the derived count
+- **Recurrences:**
+  - 2026-11-19 - Hand-typed incident and class counts in a public repository description went stale as the corpus grew. A human noticed; tools/sync_repo_meta.py now generates the description from the corpus and the push checklist requires it. Cost: stale metadata and correction; no time estimate.
 
 ### [INC-0055](../../incidents/INC-0055-a-scope-cut-was-mapped-against-the-previous-version-of-its-b.md) - A scope cut was mapped against the previous version of its baseline document
 - occurrences 1, severity medium, status fixed
@@ -24,11 +31,6 @@
 - occurrences 1, severity medium, status fixed
 - **Signature:** A moved range was matched by text while its behavior changed.
 - **Rule:** Compare cited ranges by diff when a version bump moves pinned-source citations
-
-### [INC-0198](../../incidents/INC-0198-a-ledger-derived-from-a-token-range-went-stale-when-a-row-jo.md) - A ledger derived from a token range went stale when a row joined the range
-- occurrences 1, severity medium, status fixed
-- **Signature:** The ledger no longer matched the plan.
-- **Rule:** Regenerate a ledger derived from a range at each revision and state the derived count
 
 ### [INC-0217](../../incidents/INC-0217-a-fixed-test-count-in-an-exit-criterion-went-stale.md) - A fixed test count in an exit criterion went stale
 - occurrences 1, severity medium, status fixed

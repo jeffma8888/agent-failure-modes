@@ -2,16 +2,16 @@
 id: INC-0605
 title: Corpus commits sat unpushed after the gate, and a push was answered with a server error, so the remote head must be read back after every push
 date: 2026-11-04
-classes: [checkpoint]
+classes: [observability, checkpoint]
 severity: medium
 status: mitigated
-topic: null
+topic: observability/misleading-metrics-and-status
 occurrences: 1
 ---
 
 # INC-0605 - Corpus commits sat unpushed after the gate, and a push was answered with a server error, so the remote head must be read back after every push
 
-**Catalog:** [root](../catalog/README.md) / [checkpoint](../catalog/checkpoint/README.md)
+**Catalog:** [root](../catalog/README.md) / [observability](../catalog/observability/README.md) / [A reassuring signal contradicts the underlying evidence](../catalog/observability/misleading-metrics-and-status.md)
 
 **Cost:** Eight incidents were missing from the remote until the lead found them.
 

@@ -2,16 +2,16 @@
 id: INC-0286
 title: Fix module resolution once at the root, not per test
 date: 2026-11-01
-classes: [test-isolation, tooling-paths]
+classes: [tooling-paths, test-isolation]
 severity: medium
 status: fixed
-topic: null
+topic: tooling-paths/tree-lacks-what-job-needs
 occurrences: 1
 ---
 
 # INC-0286 - Fix module resolution once at the root, not per test
 
-**Catalog:** [root](../catalog/README.md) / [test-isolation](../catalog/test-isolation/README.md)
+**Catalog:** [root](../catalog/README.md) / [tooling-paths](../catalog/tooling-paths/README.md) / [The checkout or dependency tree you ran in lacks what the job needs](../catalog/tooling-paths/tree-lacks-what-job-needs.md)
 
 **Cost:** Minor: caught before it shipped.
 

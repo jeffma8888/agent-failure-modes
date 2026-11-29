@@ -2,24 +2,25 @@
 
 [Catalog](../README.md) / stale-module
 
-A long-running process runs the code it imported at launch. Later commits to that module are inert while git and the changelog report them shipped.
+Running code or recorded instructions do not match the current source and rulings. A process or build stays old, a registry or exact list reflects a superseded state, or a packet pins a stale baseline or names paths and exports unavailable where the work will run.
 
-**Ask:** When did this process start, and how many commits to the code it imported have landed since - with no reload or restart?
+**Ask:** Which source version and current ruling does this process or record reflect, and do its paths, exports, lists and baseline match the version actually used?
 
-**You are probably here if:** Running behavior ignores merged changes, a gate checks another tree, or a packet, registry, or exact list describes obsolete files or exports.
+**You are probably here if:** Merged changes do not take effect, or a packet, registry or exact list disagrees with the current baseline, available paths or exports.
 
-8 incidents filed here (8 occurrences); 4 more filed elsewhere are also tagged stale-module.
+8 incidents filed here (8 occurrences); 5 more filed elsewhere are also tagged stale-module.
 
 ## Incidents
 
 This class has no topics, so this node is the leaf. Ordered by occurrences, then severity, then id.
 
 ### [INC-0390](../../incidents/INC-0390-a-dispatch-packet-written-for-a-future-branch-went-stale-whe.md) - A dispatch packet written for a future branch went stale when a later ruling started the work elsewhere
-- occurrences 2, severity low, status fixed
+- occurrences 3, severity low, status fixed
 - **Signature:** A packet named a branch and checkout that a later ruling had superseded.
 - **Rule:** Reconcile a dispatch packet with the newest ruling when it lands
 - **Recurrences:**
   - [INC-0401](../../incidents/INC-0401-a-dispatch-packet-called-a-root-absent-an-hour-after-it-had.md) - 2026-11-02 - A dispatch packet called a root absent an hour after it had landed
+  - [INC-0598](../../incidents/INC-0598-a-go-decision-was-tied-to-a-stale-commit-that-later-rulings.md) - 2026-11-04 - A go decision was tied to a stale commit that later rulings had overtaken, and the ruling moved it to a named condition
 
 ### [INC-0021](../../incidents/INC-0021-stale-module-import-shipped-is-not-live.md) - Stale module import: 'shipped' is not 'live'
 - occurrences 1, severity high, status mitigated
@@ -30,11 +31,6 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - occurrences 1, severity medium, status fixed
 - **Signature:** A verifier reports a missing path that was legitimately moved at activation.
 - **Rule:** A verifier must follow moves through history, not require the old path to exist.
-
-### [INC-0145](../../incidents/INC-0145-a-readiness-check-measured-the-lead-checkout-while-preship-m.md) - A readiness check measured the lead checkout while preship measures the Foundry clone
-- occurrences 1, severity medium, status fixed
-- **Signature:** A readiness verdict is taken from one checkout and the gate reads another.
-- **Rule:** Check the tree the gate actually reads.
 
 ### [INC-0405](../../incidents/INC-0405-the-demo-server-served-a-build-made-before-the-merge-so-a-wa.md) - The demo server served a build made before the merge, so a walk after a source merge would have observed nothing new
 - occurrences 1, severity low, status fixed
@@ -53,9 +49,10 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 
 ## Also tagged stale-module
 
-4 incidents filed under another home class also carry this class. Listed by the node where they live:
+5 incidents filed under another home class also carry this class. Listed by the node where they live:
 
 - [tooling-paths/tree-lacks-what-job-needs](../tooling-paths/tree-lacks-what-job-needs.md): INC-0264, INC-0301
+- [false-green/verified-a-different-target](../false-green/verified-a-different-target.md): INC-0145
 - [ipc-and-env](../ipc-and-env/README.md): INC-0064
 - [spec-and-scope/records-drift-or-lose-provenance](../spec-and-scope/records-drift-or-lose-provenance.md): INC-0296
 

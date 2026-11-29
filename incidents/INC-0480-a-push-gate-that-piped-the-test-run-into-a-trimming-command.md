@@ -2,16 +2,19 @@
 id: INC-0480
 title: A push gate that piped the test run into a trimming command would have pushed even if the tests had failed
 date: 2026-11-02
-classes: [false-green]
+classes: [tooling-paths, false-green]
 severity: low
 status: fixed
-topic: false-green/step-failed-but-gate-passed
-occurrences: 2
+topic: tooling-paths/chain-ran-on-after-failure
+occurrences: 1
+recurrence_of: INC-0357
 ---
 
 # INC-0480 - A push gate that piped the test run into a trimming command would have pushed even if the tests had failed
 
-**Catalog:** [root](../catalog/README.md) / [false-green](../catalog/false-green/README.md) / [A gate verdict came from a wrapper, pipe, chain or last line](../catalog/false-green/step-failed-but-gate-passed.md)
+**Catalog:** [root](../catalog/README.md) / [tooling-paths](../catalog/tooling-paths/README.md) / [A shell chain ran on after a failed step, or a refusal sank safe steps](../catalog/tooling-paths/chain-ran-on-after-failure.md)
+
+> **Recurrence of [INC-0357](./INC-0357-a-landing-helper-piped-a-guarded-commit-into-a-formatter-so.md).** This record repeats an earlier failure and is kept for history; INC-0357 is the canonical record (3 occurrences in total) and carries the rule to apply.
 
 **Cost:** None: the tests happened to pass, so nothing bad shipped; the gate was simply not a gate.
 
@@ -42,12 +45,6 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 ## Transferable rule
 
 > Never pipe a gating command; capture its exit status first, by pipefail or by writing to a file and checking the status before reading the file.
-
-## Recurrences
-
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
-
-- [INC-0623](./INC-0623-a-helper-piped-to-tail-and-followed-by-ran-the-next-step-alt.md) - 2026-11-04 - A helper piped to tail and followed by && ran the next step although the helper failed, because a pipeline's status is its last command's
 
 ## Related
 

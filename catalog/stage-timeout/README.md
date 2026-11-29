@@ -2,13 +2,13 @@
 
 [Catalog](../README.md) / stage-timeout
 
-A hard per-step wall-clock cap (beneath any outer timeout you set) silently kills work that runs too long. The narration drops and the step looks like it produced nothing.
+A time or load limit, not the work, decides the outcome. A hard cap beneath your outer timeout kills a step silently, a timeout contract is enforced differently on the real path, a deadline is budgeted against the wrong line, or a load gate sized for one kind of run refuses another.
 
-**Ask:** What is the hardest time cap actually enforced on one step, and how close is the real work to it?
+**Ask:** What is the hardest time or load limit actually enforced on this step, where is it set, and how close is the real work to it at the load it runs under?
 
 **You are probably here if:** Work dies at a repeatable duration, passes alone but times out in a suite, or never starts because a load or deadline gate refuses it.
 
-40 incidents filed here (40 occurrences); 9 more filed elsewhere are also tagged stage-timeout.
+39 incidents filed here (39 occurrences); 10 more filed elsewhere are also tagged stage-timeout.
 
 ## Topics
 
@@ -30,11 +30,6 @@ Filed in this class but in none of its topics.
 - **Signature:** The cheap fix hid the shared cause.
 - **Rule:** When reds share a cause class that a pending row removes, carry the acceptance to that row, not a timeout or a retry
 
-### [INC-0444](../../incidents/INC-0444-a-static-closure-packet-that-did-not-converge-in-three-round.md) - A static closure packet that did not converge in three rounds was replaced by running the thing and diagnosing the receipts
-- occurrences 1, severity low, status fixed
-- **Signature:** Static review rounds kept finding the same open items.
-- **Rule:** When a static closure packet does not converge in three rounds, replace it by running the thing on current code and diagnosing the receipts
-
 ### [INC-0501](../../incidents/INC-0501-an-error-named-only-the-leaf-of-an-import-chain-and-a-rule-t.md) - An error named only the leaf of an import chain, and a rule to add a link only when the next run named it spent a run per link
 - occurrences 1, severity low, status mitigated
 - **Signature:** A load error names one package, but that package is reached through others that fail the same way.
@@ -42,7 +37,7 @@ Filed in this class but in none of its topics.
 
 ## Also tagged stage-timeout
 
-9 incidents filed under another home class also carry this class. Listed by the node where they live:
+10 incidents filed under another home class also carry this class. Listed by the node where they live:
 
 - [false-green/red-for-the-wrong-reason](../false-green/red-for-the-wrong-reason.md): INC-0236, INC-0291
 - [checkpoint](../checkpoint/README.md): INC-0006
@@ -50,6 +45,7 @@ Filed in this class but in none of its topics.
 - [false-green/green-but-cases-never-ran](../false-green/green-but-cases-never-ran.md): INC-0290
 - [false-green/verified-a-different-target](../false-green/verified-a-different-target.md): INC-0168
 - [observability/misleading-metrics-and-status](../observability/misleading-metrics-and-status.md): INC-0007
+- [observability/missing-or-unverifiable-receipts](../observability/missing-or-unverifiable-receipts.md): INC-0444
 - [spec-and-scope/requirements-and-limits-collide](../spec-and-scope/requirements-and-limits-collide.md): INC-0071
 - [verdict-token](../verdict-token/README.md): INC-0005
 

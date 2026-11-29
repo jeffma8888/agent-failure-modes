@@ -6,7 +6,7 @@
 
 **Rule:** Verify the exact thing that ships with the canonical gate's own commands: the merged stack, every caller of a changed helper, the full branch range, a revision that holds the fix. A focused run, one branch or one option alone proves only itself; ask what two safe changes combined let a consumer confuse. A test that launches a runner runs it on a probe file, never the whole suite.
 
-10 incidents, 10 occurrences. Ordered by occurrences, then severity, then id.
+11 incidents, 11 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -14,6 +14,11 @@
 - occurrences 1, severity high, status fixed
 - **Signature:** Two changes, each reviewed and each safe. Nothing in either diff is wrong. The defect exists only in the state the pair produces, and it shows up as a consumer reading a collection whose members no longer all mean the same thing.
 - **Rule:** Ask of any two individually safe options whether their COMBINATION leaves a consumer unable to distinguish two states. A per-run bound plus an in-place 'done' marker is the canonical pair: the bound makes 'all of these were checked' false, and the in-place marker deletes the evidence of which ones were. Make the checked set a separate LOCATION, and make any bound visible in the artifact.
+
+### [INC-0145](../../incidents/INC-0145-a-readiness-check-measured-the-lead-checkout-while-preship-m.md) - A readiness check measured the lead checkout while preship measures the Foundry clone
+- occurrences 1, severity medium, status fixed
+- **Signature:** A readiness verdict is taken from one checkout and the gate reads another.
+- **Rule:** Check the tree the gate actually reads.
 
 ### [INC-0163](../../incidents/INC-0163-acceptance-ran-bare-vitest-while-the-real-gate-ran-setup-the.md) - Acceptance ran bare vitest while the real gate ran setup then the FAST runner
 - occurrences 1, severity medium, status fixed

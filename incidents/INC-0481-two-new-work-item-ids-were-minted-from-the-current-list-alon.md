@@ -6,7 +6,7 @@ classes: [identity-and-keying]
 severity: low
 status: fixed
 topic: identity-and-keying/new-id-already-taken
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0481 - Two new work item ids were minted from the current list alone, and both had already been used by merged work
@@ -42,6 +42,14 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 ## Transferable rule
 
 > Before minting an id, check every place ids have ever lived (branch names, commit subjects, plan text), not only the current list; a checker that reads only the current list cannot catch reuse.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-19 - Two sessions minted INC-0632: one pushed it 2026-11-07, the other committed it locally 2026-11-08 without fetching. The 2026-11-19 reconcile kept the published id and renumbered five local records; next-id was then made to read source and origin/main and refuse gaps. Cost: one merge and review.
+  - https://github.com/jeffma8888/agent-failure-modes/commit/c6b5045 - reconciliation preserved the published id and renumbered the five local records.
+  - https://github.com/jeffma8888/agent-failure-modes/commit/ed9628f - next-id was changed to read the source and refuse gaps.
 
 ## Related
 

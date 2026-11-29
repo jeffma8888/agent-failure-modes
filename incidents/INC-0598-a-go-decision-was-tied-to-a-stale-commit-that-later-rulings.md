@@ -2,16 +2,19 @@
 id: INC-0598
 title: A go decision was tied to a stale commit that later rulings had overtaken, and the ruling moved it to a named condition
 date: 2026-11-04
-classes: [checkpoint]
+classes: [stale-module, checkpoint]
 severity: low
 status: mitigated
 topic: null
 occurrences: 1
+recurrence_of: INC-0390
 ---
 
 # INC-0598 - A go decision was tied to a stale commit that later rulings had overtaken, and the ruling moved it to a named condition
 
-**Catalog:** [root](../catalog/README.md) / [checkpoint](../catalog/checkpoint/README.md)
+**Catalog:** [root](../catalog/README.md) / [stale-module](../catalog/stale-module/README.md)
+
+> **Recurrence of [INC-0390](./INC-0390-a-dispatch-packet-written-for-a-future-branch-went-stale-whe.md).** This record repeats an earlier failure and is kept for history; INC-0390 is the canonical record (3 occurrences in total) and carries the rule to apply.
 
 **Cost:** None. The packet was corrected before GO.
 

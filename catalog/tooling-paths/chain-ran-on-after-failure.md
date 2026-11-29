@@ -6,9 +6,17 @@
 
 **Rule:** Validate every precondition before the first write, join dependent steps with && (never ; or a pipe into a formatter), print each step's exit status, put external and destructive writes last, split the chain at every approval boundary, and dry-run the WHOLE script on scratch copies.
 
-6 incidents, 6 occurrences. Ordered by occurrences, then severity, then id.
+8 incidents, 8 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
+
+### [INC-0357](../../incidents/INC-0357-a-landing-helper-piped-a-guarded-commit-into-a-formatter-so.md) - A landing helper piped a guarded commit into a formatter, so the guard's failure did not stop the cleanup
+- occurrences 3, severity low, status fixed
+- **Signature:** A scrub guard failed, yet the helper went on to delete the source file because the pipeline reported the formatter's zero status.
+- **Rule:** Never pipe a gating command into a formatter in a chain whose later steps destroy the input; check the gate's own exit status
+- **Recurrences:**
+  - [INC-0480](../../incidents/INC-0480-a-push-gate-that-piped-the-test-run-into-a-trimming-command.md) - 2026-11-02 - A push gate that piped the test run into a trimming command would have pushed even if the tests had failed
+  - [INC-0623](../../incidents/INC-0623-a-helper-piped-to-tail-and-followed-by-ran-the-next-step-alt.md) - 2026-11-04 - A helper piped to tail and followed by && ran the next step although the helper failed, because a pipeline's status is its last command's
 
 ### [INC-0294](../../incidents/INC-0294-activating-a-replacement-over-the-only-file-in-a-directory-r.md) - Activating a replacement over the only file in a directory removed the directory
 - occurrences 1, severity medium, status fixed
@@ -34,8 +42,3 @@
 - occurrences 1, severity low, status fixed
 - **Signature:** A script that writes several files is followed by a commit joined with a semicolon, and the script's output contains a traceback.
 - **Rule:** Validate all preconditions before the first write, and never let a later step run after an earlier one failed: join dependent steps with a short-circuit and, not a semicolon.
-
-### [INC-0357](../../incidents/INC-0357-a-landing-helper-piped-a-guarded-commit-into-a-formatter-so.md) - A landing helper piped a guarded commit into a formatter, so the guard's failure did not stop the cleanup
-- occurrences 1, severity low, status fixed
-- **Signature:** A scrub guard failed, yet the helper went on to delete the source file because the pipeline reported the formatter's zero status.
-- **Rule:** Never pipe a gating command into a formatter in a chain whose later steps destroy the input; check the gate's own exit status

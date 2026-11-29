@@ -6,9 +6,16 @@
 
 **Rule:** Obtain inspectable evidence from a bounded diagnostic on the actual product instead of repeating inconclusive static reviews; preserve complete item-level logs and failure channels outside scratch state, verify launch artifacts and bound required reads so summaries never substitute for evidence.
 
-13 incidents, 13 occurrences. Ordered by occurrences, then severity, then id.
+14 incidents, 14 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
+
+### [INC-0444](../../incidents/INC-0444-a-static-closure-packet-that-did-not-converge-in-three-round.md) - A static closure packet that did not converge in three rounds was replaced by running the thing and diagnosing the receipts
+- occurrences 2, severity low, status fixed
+- **Signature:** Static review rounds kept finding the same open items.
+- **Rule:** When a static closure packet does not converge in three rounds, replace it by running the thing on current code and diagnosing the receipts
+- **Recurrences:**
+  - [INC-0488](../../incidents/INC-0488-static-review-rounds-on-a-test-harness-left-the-same-finding.md) - 2026-11-02 - Static review rounds on a test harness left the same findings open
 
 ### [INC-0041](../../incidents/INC-0041-a-verifier-that-lived-and-answered-can-still-deliver-an-unus.md) - A verifier that lived and answered can still deliver an unusable verdict
 - occurrences 1, severity high, status mitigated
@@ -49,11 +56,6 @@
 - occurrences 1, severity low, status fixed
 - **Signature:** A blocking guard recorded what was called but not where.
 - **Rule:** A blocking guard logs the API name, the full arguments and a stack trace on the first run, so one run is enough to classify the target.
-
-### [INC-0488](../../incidents/INC-0488-static-review-rounds-on-a-test-harness-left-the-same-finding.md) - Static review rounds on a test harness left the same findings open
-- occurrences 1, severity low, status mitigated
-- **Signature:** Two static passes ended with the same four findings still open.
-- **Rule:** When static review rounds on a harness converge slowly, run one labelled diagnostic early, on scratch state, with its result marked as neither a baseline nor an acceptance run, to learn what is really wrong.
 
 ### [INC-0491](../../incidents/INC-0491-a-browser-walker-gathered-guards-over-many-static-rounds-unt.md) - A browser walker gathered guards over many static rounds until no allowed target could pass them
 - occurrences 1, severity low, status mitigated

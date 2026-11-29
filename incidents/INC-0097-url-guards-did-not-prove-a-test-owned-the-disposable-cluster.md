@@ -2,16 +2,16 @@
 id: INC-0097
 title: URL guards did not prove a test owned the disposable cluster, and shared state was not restored on failure
 date: 2026-10-30
-classes: [test-isolation, identity-and-keying]
+classes: [identity-and-keying, test-isolation]
 severity: medium
 status: fixed
-topic: test-isolation/green-alone-red-together
+topic: identity-and-keying/key-is-a-proxy
 occurrences: 1
 ---
 
 # INC-0097 - URL guards did not prove a test owned the disposable cluster, and shared state was not restored on failure
 
-**Catalog:** [root](../catalog/README.md) / [test-isolation](../catalog/test-isolation/README.md) / [Green alone, red in the full suite, with another run, or after a merge](../catalog/test-isolation/green-alone-red-together.md)
+**Catalog:** [root](../catalog/README.md) / [identity-and-keying](../catalog/identity-and-keying/README.md) / [A name, path string or digest stands in for the real identity, drifts](../catalog/identity-and-keying/key-is-a-proxy.md)
 
 **Cost:** Minor: caught in review, a re-check or acceptance before it shipped.
 

@@ -6,7 +6,7 @@
 
 **Rule:** Write each claim from the primary artifact or confirmed observation, mark unavailable facts and owner-bound gaps explicitly, and never replace missing evidence with an expected outcome or requested scope.
 
-17 incidents, 19 occurrences. Ordered by occurrences, then severity, then id.
+18 incidents, 20 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -95,3 +95,8 @@
 - occurrences 1, severity low, status mitigated
 - **Signature:** A packet states ruling-dependent facts that its author could not check against the source.
 - **Rule:** When you cannot read a source, mark every claim that rests on it so the next checker knows what to verify.
+
+### [INC-0676](../../incidents/INC-0676-topic-grouping-was-mistaken-for-evidence-that-neighbouring-i.md) - Topic grouping was mistaken for evidence that neighbouring incidents were repeats
+- occurrences 1, severity low, status mitigated
+- **Signature:** A taxonomy pass marks same-topic neighbours as repeats even though their mechanisms or preventing rules differ.
+- **Rule:** Mark a repeat only after comparing the candidate and canonical for the same mechanism AND the same preventing rule; topic membership or lexical similarity alone never establishes recurrence.

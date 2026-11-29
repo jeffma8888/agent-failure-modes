@@ -2,16 +2,19 @@
 id: INC-0313
 title: Tests in a parallel group raced a test that drops the shared inventory
 date: 2026-11-01
-classes: [concurrency, test-isolation]
+classes: [test-isolation, concurrency]
 severity: medium
 status: fixed
-topic: null
+topic: test-isolation/green-alone-red-together
 occurrences: 1
+recurrence_of: INC-0132
 ---
 
 # INC-0313 - Tests in a parallel group raced a test that drops the shared inventory
 
-**Catalog:** [root](../catalog/README.md) / [concurrency](../catalog/concurrency/README.md)
+**Catalog:** [root](../catalog/README.md) / [test-isolation](../catalog/test-isolation/README.md) / [Green alone, red in the full suite, with another run, or after a merge](../catalog/test-isolation/green-alone-red-together.md)
+
+> **Recurrence of [INC-0132](./INC-0132-vitest-4-ran-projects-in-parallel-and-file-serialization-ins.md).** This record repeats an earlier failure and is kept for history; INC-0132 is the canonical record (2 occurrences in total) and carries the rule to apply.
 
 **Cost:** Minor: caught before it shipped.
 

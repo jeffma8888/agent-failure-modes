@@ -431,6 +431,7 @@ One rule per incident, ordered by severity then id.
 - **[INC-0669 / medium]** Before submitting a design document, search every state name and every durability, deletion or restore claim across all sections and reconcile them to one terminal state per cause; re-read each sentence copied from research against the decisions already made.
 - **[INC-0673 / medium]** In scratch copies or anyone else's tree, call an interpreter by explicit absolute path, never a bare name a shim may answer, and compare the tree before and after every step called read-only; deleting what it created proves nothing alone: only a comparison against a fresh export shows the tree is restored, and even that does not show the run touched nothing outside it.
 - **[INC-0674 / medium]** Make every verifier exit nonzero on any failure or mismatch, and prove it with a planted failure before citing its exit status; in a report, call a result an assertion only if a failing value would turn the run red, and label everything else as observed output.
+- **[INC-0675 / medium]** Reject unknown flags, nonexistent scan roots and zero-file scans; report the examined file count and loaded rule count before accepting a clean safety gate.
 - **[INC-0046 / low]** In any script that writes externally, order every fallible local step first and every external write last, and dry-run the WHOLE script end to end against scratch copies before the real run, not just its hardest step.
 - **[INC-0047 / low]** In ordered rewrite lists (sed scripts, replacement files, routing tables) put specific rules before general ones, and verify on the OUTPUT, not on the rules.
 - **[INC-0048 / low]** Never cite an identifier produced by a step that has not returned yet. If call B needs a value from call A, B goes in a later block and quotes what A actually returned.
@@ -681,6 +682,7 @@ One rule per incident, ordered by severity then id.
 - **[INC-0670 / low]** Attach a blocking or advisory tag only to an option in the document's own option list; describe a bad sub-variant inside its option and say it is not this option, and before promoting a variant to an option check whether an equivalent one is already listed.
 - **[INC-0671 / low]** Resolve every cross-reference into a corpus with that corpus's own lookup (check, search or show) and read the record before using the id; never carry an id from one repository's numbering into another unresolved.
 - **[INC-0672 / low]** Make every pre-commit scrub load the leak guard's own pattern source, run it before staging and fail closed when it cannot load; fix a leak found in an unpushed head by amending that head alone, never by a later commit.
+- **[INC-0676 / low]** Mark a repeat only after comparing the candidate and canonical for the same mechanism AND the same preventing rule; topic membership or lexical similarity alone never establishes recurrence.
 
 ## Practices
 

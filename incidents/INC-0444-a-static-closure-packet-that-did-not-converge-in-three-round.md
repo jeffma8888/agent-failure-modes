@@ -2,16 +2,16 @@
 id: INC-0444
 title: A static closure packet that did not converge in three rounds was replaced by running the thing and diagnosing the receipts
 date: 2026-11-02
-classes: [stage-timeout]
+classes: [observability, stage-timeout]
 severity: low
 status: fixed
-topic: null
-occurrences: 1
+topic: observability/missing-or-unverifiable-receipts
+occurrences: 2
 ---
 
 # INC-0444 - A static closure packet that did not converge in three rounds was replaced by running the thing and diagnosing the receipts
 
-**Catalog:** [root](../catalog/README.md) / [stage-timeout](../catalog/stage-timeout/README.md)
+**Catalog:** [root](../catalog/README.md) / [observability](../catalog/observability/README.md) / [Missing evidence keeps findings unverified](../catalog/observability/missing-or-unverifiable-receipts.md)
 
 **Cost:** Three review rounds were spent before the approach changed.
 
@@ -42,6 +42,12 @@ Checked by the lead. Not checked: whether the new rule prevents recurrence.
 ## Transferable rule
 
 > When a static closure packet does not converge in three rounds, replace it by running the thing on current code and diagnosing the receipts
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- [INC-0488](./INC-0488-static-review-rounds-on-a-test-harness-left-the-same-finding.md) - 2026-11-02 - Static review rounds on a test harness left the same findings open
 
 ## Related
 

@@ -2,16 +2,16 @@
 id: INC-0438
 title: A lint rule against a throw inside a finally block caught a real defect in production code
 date: 2026-11-02
-classes: [detector-fail-closed]
+classes: [false-green, detector-fail-closed]
 severity: low
 status: fixed
-topic: null
+topic: false-green/test-cannot-see-the-defect
 occurrences: 1
 ---
 
 # INC-0438 - A lint rule against a throw inside a finally block caught a real defect in production code
 
-**Catalog:** [root](../catalog/README.md) / [detector-fail-closed](../catalog/detector-fail-closed/README.md)
+**Catalog:** [root](../catalog/README.md) / [false-green](../catalog/false-green/README.md) / [A test stays green with the behavior removed or broken](../catalog/false-green/test-cannot-see-the-defect.md)
 
 **Cost:** The defects were fixed before the merge.
 

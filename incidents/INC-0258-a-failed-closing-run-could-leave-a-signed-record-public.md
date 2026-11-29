@@ -2,16 +2,16 @@
 id: INC-0258
 title: A failed closing run could leave a signed record public
 date: 2026-11-01
-classes: [checkpoint, false-green]
+classes: [false-green, checkpoint]
 severity: medium
 status: fixed
-topic: null
+topic: false-green/green-but-cases-never-ran
 occurrences: 1
 ---
 
 # INC-0258 - A failed closing run could leave a signed record public
 
-**Catalog:** [root](../catalog/README.md) / [checkpoint](../catalog/checkpoint/README.md)
+**Catalog:** [root](../catalog/README.md) / [false-green](../catalog/false-green/README.md) / [The gate was green but the cases it vouches for never executed](../catalog/false-green/green-but-cases-never-ran.md)
 
 **Cost:** Minor: caught before it shipped.
 

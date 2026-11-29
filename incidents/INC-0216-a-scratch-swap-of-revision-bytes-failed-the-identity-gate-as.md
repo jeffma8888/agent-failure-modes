@@ -2,16 +2,16 @@
 id: INC-0216
 title: A scratch swap of revision bytes failed the identity gate as designed
 date: 2026-10-31
-classes: [identity-and-keying, false-green]
+classes: [false-green, identity-and-keying]
 severity: medium
 status: fixed
-topic: identity-and-keying/replacement-record-malformed
+topic: false-green/red-for-the-wrong-reason
 occurrences: 1
 ---
 
 # INC-0216 - A scratch swap of revision bytes failed the identity gate as designed
 
-**Catalog:** [root](../catalog/README.md) / [identity-and-keying](../catalog/identity-and-keying/README.md) / [A file-replacement (supersession) record is refused or claims too much](../catalog/identity-and-keying/replacement-record-malformed.md)
+**Catalog:** [root](../catalog/README.md) / [false-green](../catalog/false-green/README.md) / [A red, blocked or failing result came from setup or environment](../catalog/false-green/red-for-the-wrong-reason.md)
 
 **Cost:** Minor: caught before it shipped.
 

@@ -6,7 +6,7 @@ classes: [spec-and-scope, false-green]
 severity: medium
 status: fixed
 topic: spec-and-scope/records-drift-or-lose-provenance
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0198 - A ledger derived from a token range went stale when a row joined the range
@@ -42,6 +42,13 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 ## Transferable rule
 
 > Regenerate a ledger derived from a range at each revision and state the derived count
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-19 - Hand-typed incident and class counts in a public repository description went stale as the corpus grew. A human noticed; tools/sync_repo_meta.py now generates the description from the corpus and the push checklist requires it. Cost: stale metadata and correction; no time estimate.
+  - https://github.com/jeffma8888/agent-failure-modes - the repository description was the stale derived summary; tools/sync_repo_meta.py and AGENTS.md record the generating tool and push checklist.
 
 ## Related
 

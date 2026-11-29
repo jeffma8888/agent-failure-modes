@@ -6,7 +6,7 @@ classes: [test-isolation, concurrency]
 severity: medium
 status: fixed
 topic: test-isolation/green-alone-red-together
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0132 - Vitest 4 ran projects in parallel and file serialization inside a project did not order whole-cluster checks
@@ -42,6 +42,12 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 ## Transferable rule
 
 > Serialize across projects explicitly when they share state.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- [INC-0313](./INC-0313-tests-in-a-parallel-group-raced-a-test-that-drops-the-shared.md) - 2026-11-01 - Tests in a parallel group raced a test that drops the shared inventory
 
 ## Related
 

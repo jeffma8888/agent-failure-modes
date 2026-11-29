@@ -2,16 +2,16 @@
 id: INC-0449
 title: The lead missed six teammate replies across a context compaction and left the critical-path engineer idle for 35 minutes
 date: 2026-11-02
-classes: [steering-channel]
+classes: [delegation, steering-channel]
 severity: low
 status: fixed
-topic: null
+topic: delegation/finished-on-disk-no-reply
 occurrences: 1
 ---
 
 # INC-0449 - The lead missed six teammate replies across a context compaction and left the critical-path engineer idle for 35 minutes
 
-**Catalog:** [root](../catalog/README.md) / [steering-channel](../catalog/steering-channel/README.md)
+**Catalog:** [root](../catalog/README.md) / [delegation](../catalog/delegation/README.md) / [Teammates finished on disk; the reply never came or went unnoticed](../catalog/delegation/finished-on-disk-no-reply.md)
 
 **Cost:** The critical-path engineer idled about 35 minutes.
 

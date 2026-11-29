@@ -2,13 +2,13 @@
 
 [Catalog](../README.md) / steering-channel
 
-The channel meant to steer the loop (injected instructions, pinned notes) is not actually delivered - it is truncated, mis-parsed, or dropped by the consumer that was supposed to read it.
+Steering text fails to reach or control the decision it was meant to change. A consumer truncates or mis-parses a directive, or the text arrives but the picker's candidate pool and priority rules provide no route for selecting it.
 
-**Ask:** Did the CONSUMER's own parser emit the steering text verbatim, or did you only confirm you wrote it?
+**Ask:** Did the consumer emit the complete directive, and does the decision step have an explicit rule that admits and ranks it rather than merely acknowledges it?
 
-**You are probably here if:** A directive, pinned note or reply that should steer the loop was written, yet the consumer acted as if it never arrived, or saw it and never acted on it.
+**You are probably here if:** A directive or pinned note sits where the loop reads, yet the next iteration ignores it: the consumer's parser never emitted it, or no decision rule ranked it.
 
-4 incidents filed here (4 occurrences); 1 more filed elsewhere are also tagged steering-channel.
+2 incidents filed here (2 occurrences); 3 more filed elsewhere are also tagged steering-channel.
 
 ## Incidents
 
@@ -24,20 +24,11 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - **Signature:** A directive is placed in the file every role reads first, and the planning role's output acknowledges it and then does something else.
 - **Rule:** A directive to an agent system needs a route into the decision, not only visibility. Before queuing one, read the picker's prompt and confirm which rule will select it; if none does, write that rule first.
 
-### [INC-0449](../../incidents/INC-0449-the-lead-missed-six-teammate-replies-across-a-context-compac.md) - The lead missed six teammate replies across a context compaction and left the critical-path engineer idle for 35 minutes
-- occurrences 1, severity low, status fixed
-- **Signature:** Replies sat unread after a compaction.
-- **Rule:** Check thread activity right after every context compaction, before any other step
-
-### [INC-0451](../../incidents/INC-0451-the-lead-missed-eight-teammate-replies-with-no-compaction-an.md) - The lead missed eight teammate replies with no compaction and saw them only through thread activity
-- occurrences 1, severity low, status fixed
-- **Signature:** Replies were missing from the lead view while the work sat finished.
-- **Rule:** Check thread states after every landing batch, not only after a context compaction
-
 ## Also tagged steering-channel
 
-1 incidents filed under another home class also carry this class. Listed by the node where they live:
+3 incidents filed under another home class also carry this class. Listed by the node where they live:
 
+- [delegation/finished-on-disk-no-reply](../delegation/finished-on-disk-no-reply.md): INC-0449, INC-0451
 - [stage-timeout/work-outgrows-enforced-timeouts](../stage-timeout/work-outgrows-enforced-timeouts.md): INC-0004
 
 ## Practices touching this class

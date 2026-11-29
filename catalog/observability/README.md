@@ -8,7 +8,7 @@ The signal you trust hides the truth: an outcome flag masks a chronically over-b
 
 **You are probably here if:** Logs, timing, counts or status look reassuring, but the underlying run, evidence or reported chronology cannot be verified.
 
-44 incidents filed here (48 occurrences); 58 more filed elsewhere are also tagged observability.
+46 incidents filed here (50 occurrences); 58 more filed elsewhere are also tagged observability.
 
 ## Topics
 
@@ -17,8 +17,8 @@ n = occurrences: incidents filed in the topic plus their repeats.
 | Topic | Go here if | n | Link |
 |---|---|---|---|
 | Timestamp labels disagree with the actual clock | A ruling, brief or receipt has a time ahead of the clock, a guessed label or a quoted clock value no call returned. | 16 | [clock-labels-without-clock-evidence](clock-labels-without-clock-evidence.md) |
-| A reassuring signal contradicts the underlying evidence | The reported result looks settled, but inspecting the actual target does not support what the signal or summary claims. | 14 | [misleading-metrics-and-status](misleading-metrics-and-status.md) |
-| Missing evidence keeps findings unverified | You cannot verify a finding from inspectable evidence of the actual run, and repeated inspection still leaves the same questions open. | 13 | [missing-or-unverifiable-receipts](missing-or-unverifiable-receipts.md) |
+| A reassuring signal contradicts the underlying evidence | The reported result looks settled, but inspecting the actual target does not support what the signal or summary claims. | 15 | [misleading-metrics-and-status](misleading-metrics-and-status.md) |
+| Missing evidence keeps findings unverified | You cannot verify a finding from inspectable evidence of the actual run, and repeated inspection still leaves the same questions open. | 14 | [missing-or-unverifiable-receipts](missing-or-unverifiable-receipts.md) |
 
 ## Class-level incidents
 
@@ -62,16 +62,17 @@ Filed in this class but in none of its topics.
 - [spec-and-scope](../spec-and-scope/README.md): INC-0026, INC-0262
 - [spec-and-scope/records-drift-or-lose-provenance](../spec-and-scope/records-drift-or-lose-provenance.md): INC-0235, INC-0346
 - [stage-timeout/timing-models-and-critical-path](../stage-timeout/timing-models-and-critical-path.md): INC-0195, INC-0210
-- [stale-module](../stale-module/README.md): INC-0021, INC-0145
 - [delegation/order-collides-with-rule-or-guard](../delegation/order-collides-with-rule-or-guard.md): INC-0654
 - [false-green](../false-green/README.md): INC-0028
 - [false-green/red-for-the-wrong-reason](../false-green/red-for-the-wrong-reason.md): INC-0202
 - [false-green/test-cannot-see-the-defect](../false-green/test-cannot-see-the-defect.md): INC-0031
+- [false-green/verified-a-different-target](../false-green/verified-a-different-target.md): INC-0145
 - [identity-and-keying/key-is-a-proxy](../identity-and-keying/key-is-a-proxy.md): INC-0054
 - [identity-and-keying/new-id-already-taken](../identity-and-keying/new-id-already-taken.md): INC-0027
 - [spec-and-scope/claims-outrun-available-evidence](../spec-and-scope/claims-outrun-available-evidence.md): INC-0306
 - [spec-and-scope/framework-contract-assumptions](../spec-and-scope/framework-contract-assumptions.md): INC-0245
 - [stage-timeout/work-outgrows-enforced-timeouts](../stage-timeout/work-outgrows-enforced-timeouts.md): INC-0002
+- [stale-module](../stale-module/README.md): INC-0021
 - [test-isolation/green-alone-red-together](../test-isolation/green-alone-red-together.md): INC-0361
 - [test-isolation/the-test-itself-is-the-defect](../test-isolation/the-test-itself-is-the-defect.md): INC-0638
 - [tooling-paths](../tooling-paths/README.md): INC-0081

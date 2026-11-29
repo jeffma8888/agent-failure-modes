@@ -8,7 +8,7 @@ A monitor or check fires when it should not: it reports a correct artifact as br
 
 **You are probably here if:** A check, scanner, lint or guard accuses an artifact you can see is correct: the quote is on the page, the file never ships, the bytes match main.
 
-15 incidents filed here (16 occurrences); 4 more filed elsewhere are also tagged detector-fail-closed.
+15 incidents filed here (16 occurrences); 5 more filed elsewhere are also tagged detector-fail-closed.
 
 ## Incidents
 
@@ -35,6 +35,11 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - occurrences 1, severity medium, status fixed
 - **Signature:** The pass that was supposed to judge items one at a time dies with a type error naming one item, and nothing is promoted. The log reads as an unrelated bug rather than as a policy decision, so the outcome is never recognised as the failure you just eliminated.
 - **Rule:** Per-item isolation lives in the error path, not the loop. A for-loop makes the WORK per item; only a per-item catch makes the FAILURES per item, and an uncaught exception is a batch-wide verdict however granular the loop. Validate each item's shape, quarantine a bad one with a reason, and test that good items in the SAME batch still get through.
+
+### [INC-0040](../../incidents/INC-0040-a-guard-that-asserts-a-lifecycle-stage-fails-at-exactly-the.md) - A guard that asserts a lifecycle stage fails at exactly the moment it was written to protect
+- occurrences 1, severity medium, status fixed
+- **Signature:** A safety test has never once failed, and the state it forbids is a state on the project's own roadmap. It fails for the first time immediately after a milestone.
+- **Rule:** Write down the state your guard FORBIDS, then ask whether the project intends to REACH that state. If it does, the guard is asserting a schedule, not a safety property, and it will fail precisely when the guarded event happens. The invariant worth protecting sits one level down: not 'no remote' but 'no credential in a remote'.
 
 ### [INC-0238](../../incidents/INC-0238-a-leak-scanner-matched-part-of-a-generated-name-and-blocked.md) - A leak scanner matched part of a generated name and blocked uploads
 - occurrences 1, severity medium, status fixed
@@ -66,11 +71,6 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - **Signature:** A prefix check on an append-only file exited non-zero although the old bytes were unchanged.
 - **Rule:** Verify append-only files with an explicit byte-prefix compare, not a limited-length compare at the exact length
 
-### [INC-0438](../../incidents/INC-0438-a-lint-rule-against-a-throw-inside-a-finally-block-caught-a.md) - A lint rule against a throw inside a finally block caught a real defect in production code
-- occurrences 1, severity low, status fixed
-- **Signature:** A final lint gate failed on code that looked finished.
-- **Rule:** Treat a lint error as a defect: restructure, pin each intended behavior with a unit case, and add no disable comment or rule change
-
 ### [INC-0462](../../incidents/INC-0462-an-identity-guard-compared-to-a-plain-address-while-the-data.md) - An identity guard compared to a plain address while the database cast rendered the address with a mask, so it could never pass, and a silent catch hid which check failed
 - occurrences 1, severity low, status fixed
 - **Signature:** A walk stopped at its helper with one generic error.
@@ -93,9 +93,10 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 
 ## Also tagged detector-fail-closed
 
-4 incidents filed under another home class also carry this class. Listed by the node where they live:
+5 incidents filed under another home class also carry this class. Listed by the node where they live:
 
 - [detector-fail-open/wrong-parser-or-pattern](../detector-fail-open/wrong-parser-or-pattern.md): INC-0029
+- [false-green/test-cannot-see-the-defect](../false-green/test-cannot-see-the-defect.md): INC-0438
 - [observability/missing-or-unverifiable-receipts](../observability/missing-or-unverifiable-receipts.md): INC-0144
 - [spec-and-scope/records-drift-or-lose-provenance](../spec-and-scope/records-drift-or-lose-provenance.md): INC-0659
 - [tooling-paths/tool-defaults-not-target](../tooling-paths/tool-defaults-not-target.md): INC-0072

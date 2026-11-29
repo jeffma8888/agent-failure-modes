@@ -6,7 +6,7 @@
 
 **Rule:** A replacement record maps exactly the paths the ruling approved; its old path takes the predecessor's current form (active once activated, else the newest pending copy), its old digest the bytes on main, never an unapproved chain; the new name sits inside the family; land it with its registry line and moved file in one commit, manifest sorted; run the checker's own rule on a scratch clone first.
 
-14 incidents, 14 occurrences. Ordered by occurrences, then severity, then id.
+12 incidents, 12 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -47,11 +47,6 @@
 - **Signature:** A marker claimed more than the ruling approved.
 - **Rule:** A marker covers only what the ruling approved.
 
-### [INC-0216](../../incidents/INC-0216-a-scratch-swap-of-revision-bytes-failed-the-identity-gate-as.md) - A scratch swap of revision bytes failed the identity gate as designed
-- occurrences 1, severity medium, status fixed
-- **Signature:** The gate failed for the right reason, which the proof had not intended.
-- **Rule:** Use the real approved chain in a causal proof, not just the bytes
-
 ### [INC-0594](../../incidents/INC-0594-a-successor-draft-named-as-its-old-bytes-a-revision-that-was.md) - A successor draft named as its old bytes a revision that was never approved, so it cannot land against the bytes on main
 - occurrences 1, severity medium, status mitigated
 - **Signature:** A successor line names old bytes that differ from the helper actually on main.
@@ -66,11 +61,6 @@
 - occurrences 1, severity low, status mitigated
 - **Signature:** The successor carried a name from a different family than the root it replaced.
 - **Rule:** Name a successor after the family it supersedes, and read the checker's acceptance rule before writing the mapping; never loosen the gate to fit the artifact.
-
-### [INC-0514](../../incidents/INC-0514-an-implementer-proposed-editing-a-pinned-root-s-mock-to-fit.md) - An implementer proposed editing a pinned root's mock to fit a new helper contract, and the fix was a wrapper that kept the mocked shape
-- occurrences 1, severity low, status mitigated
-- **Signature:** A new return contract is incompatible with a pinned test's mock, and the proposed fix edits the pinned file.
-- **Rule:** When a new contract collides with a pinned test mock, keep the mocked function return shape and add a new function or wrapper for the new contract; change the test only through a successor root authored by someone else.
 
 ### [INC-0520](../../incidents/INC-0520-a-manifest-listed-its-lines-unsorted-and-the-landing-gate-re.md) - A manifest listed its lines unsorted and the landing gate refused it
 - occurrences 1, severity low, status mitigated

@@ -2,13 +2,13 @@
 
 [Catalog](../README.md) / spec-and-scope
 
-The loop does the wrong amount of work: it pursues the whole visible mission instead of its assigned slice, or picks tasks by lowest effort instead of highest value, or grows an artifact without bound.
+The planned scope, contract or claim does not match what the work can actually do. Requirements conflict with limits, tools or prerequisites; a gate covers the wrong scope; a fix misses callers; tests omit required behavior; or instructions and records disagree with current evidence.
 
-**Ask:** Does the agent's visible context imply a bigger goal than its assigned task, and is any required-reading artifact growing every iteration?
+**Ask:** Do the planned scope, prerequisites, limits and tool behavior agree with each other and current evidence, and do the changed callers and tests cover every required behavior?
 
-**You are probably here if:** Work exceeds its assigned slice or size cap, favors easy tasks over value, or a plan contradicts files, tools, dependencies, permissions, or delivered work.
+**You are probably here if:** Work cannot run, lands in the wrong place or proves less than claimed; check conflicting requirements, missing prerequisites, wrong scope or unchecked callers.
 
-121 incidents filed here (128 occurrences); 61 more filed elsewhere are also tagged spec-and-scope.
+124 incidents filed here (132 occurrences); 61 more filed elsewhere are also tagged spec-and-scope.
 
 ## Topics
 
@@ -16,11 +16,11 @@ n = occurrences: incidents filed in the topic plus their repeats.
 
 | Topic | Go here if | n | Link |
 |---|---|---|---|
-| Claims or instructions say more than the evidence supports | A question is already answered, a diagnosis is only conditional, a value has no source, or a landing summary claims more work than the author delivered. | 19 | [claims-outrun-available-evidence](claims-outrun-available-evidence.md) |
-| Requirements, units, or hard limits cannot hold together | A duration exceeds its cap, a count has no unit, a complete identity cannot fit the transport, or a validator rejects a value its producer must emit. | 18 | [requirements-and-limits-collide](requirements-and-limits-collide.md) |
-| A cited baseline, count, line, or digest no longer matches its source | A baseline, count, citation, finding, or ruling no longer matches its source; moved or signed bytes differ, or review re-reads unchanged ranges and misses the actual delta. | 16 | [records-drift-or-lose-provenance](records-drift-or-lose-provenance.md) |
+| Claims or instructions say more than the evidence supports | A question is already answered, a diagnosis is only conditional, a value has no source, or a landing summary claims more work than the author delivered. | 20 | [claims-outrun-available-evidence](claims-outrun-available-evidence.md) |
+| Requirements, units, or hard limits cannot hold together | A duration exceeds its cap, a count has no unit, a complete identity cannot fit the transport, or a validator rejects a value its producer must emit. | 19 | [requirements-and-limits-collide](requirements-and-limits-collide.md) |
+| A cited baseline, count, line, or digest no longer matches its source | A baseline, count, citation, finding, or ruling no longer matches its source; moved or signed bytes differ, or review re-reads unchanged ranges and misses the actual delta. | 17 | [records-drift-or-lose-provenance](records-drift-or-lose-provenance.md) |
+| Work lands under the wrong owner, path, or write boundary | A task needs unowned files, a brief forbids a required output, a file is never collected, tools disagree on ownership, or a rule covers a whole commit instead of its affected files. | 15 | [wrong-owner-path-or-scope](wrong-owner-path-or-scope.md) |
 | Framework behavior contradicts the design or test | The framework transforms input before a check, swallows a refusal, adds unexpected defaults, makes an undeclared request, or loses behavior when a component is replaced. | 14 | [framework-contract-assumptions](framework-contract-assumptions.md) |
-| Work lands under the wrong owner, path, or write boundary | A task needs unowned files, a brief forbids a required output, a file is never collected, tools disagree on ownership, or a rule covers a whole commit instead of its affected files. | 14 | [wrong-owner-path-or-scope](wrong-owner-path-or-scope.md) |
 | Instructions fail a gate or omit the required operation | A gate cannot pass after its preceding step, a required command or parameter is unavailable, a tool exceeds promised effects, a runner cannot reach a check, or cleanup only seeds and leaves old rows. | 13 | [instructions-tools-cannot-follow](instructions-tools-cannot-follow.md) |
 | Green tests omit or misstate required behavior | A named parameter is untested, moved files vanish from a run, coverage summarizes a tier, an oracle pins the wrong detail, or static gates miss a unit regression. | 13 | [tests-do-not-prove-the-contract](tests-do-not-prove-the-contract.md) |
 | A planned step cannot run because its prerequisite is missing | A row needs data, types, a callable seam, a component, or approval that arrives later; pressure grows to invent a stub or weaken the contract. | 11 | [missing-or-late-prerequisites](missing-or-late-prerequisites.md) |

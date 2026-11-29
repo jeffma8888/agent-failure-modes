@@ -6,7 +6,7 @@
 
 **Rule:** Verify operational claims against fresh, complete evidence for the exact target and tree; bind probes to the actual rendered elements and inspect distributions, effective metadata and causal attribution rather than trusting a convenient signal or summary.
 
-13 incidents, 14 occurrences. Ordered by occurrences, then severity, then id.
+14 incidents, 15 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -41,6 +41,11 @@
 - occurrences 1, severity medium, status fixed
 - **Signature:** The figures had no tree behind them.
 - **Rule:** Measure on the exact tree that carries the file and label every figure with its SHA
+
+### [INC-0605](../../incidents/INC-0605-corpus-commits-sat-unpushed-after-the-gate-and-a-push-was-an.md) - Corpus commits sat unpushed after the gate, and a push was answered with a server error, so the remote head must be read back after every push
+- occurrences 1, severity medium, status mitigated
+- **Signature:** Local commits exist after a passed gate and the remote head is older.
+- **Rule:** After every push, read the remote head back with ls-remote and compare it with the local head; do not call a gate-passed commit published until they match.
 
 ### [INC-0406](../../incidents/INC-0406-two-load-readings-around-a-sub-second-run-were-equal-because.md) - Two load readings around a sub-second run were equal because the host load average updates on a fixed interval
 - occurrences 1, severity low, status fixed

@@ -2,16 +2,16 @@
 id: INC-0360
 title: Ownership registered before a create made a definite duplicate error drop a foreign database
 date: 2026-11-01
-classes: [test-isolation, identity-and-keying]
+classes: [identity-and-keying, test-isolation]
 severity: medium
 status: fixed
-topic: test-isolation/green-alone-red-together
+topic: identity-and-keying/new-id-already-taken
 occurrences: 1
 ---
 
 # INC-0360 - Ownership registered before a create made a definite duplicate error drop a foreign database
 
-**Catalog:** [root](../catalog/README.md) / [test-isolation](../catalog/test-isolation/README.md) / [Green alone, red in the full suite, with another run, or after a merge](../catalog/test-isolation/green-alone-red-together.md)
+**Catalog:** [root](../catalog/README.md) / [identity-and-keying](../catalog/identity-and-keying/README.md) / [A newly minted id or name collides with one already in use](../catalog/identity-and-keying/new-id-already-taken.md)
 
 **Cost:** Minor: found by static reading before any run was affected.
 

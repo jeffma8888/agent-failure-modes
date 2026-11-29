@@ -6,7 +6,7 @@ classes: [tooling-paths, vcs-destruction]
 severity: low
 status: fixed
 topic: tooling-paths/chain-ran-on-after-failure
-occurrences: 1
+occurrences: 3
 ---
 
 # INC-0357 - A landing helper piped a guarded commit into a formatter, so the guard's failure did not stop the cleanup
@@ -42,6 +42,13 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 ## Transferable rule
 
 > Never pipe a gating command into a formatter in a chain whose later steps destroy the input; check the gate's own exit status
+
+## Recurrences
+
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
+
+- [INC-0480](./INC-0480-a-push-gate-that-piped-the-test-run-into-a-trimming-command.md) - 2026-11-02 - A push gate that piped the test run into a trimming command would have pushed even if the tests had failed
+- [INC-0623](./INC-0623-a-helper-piped-to-tail-and-followed-by-ran-the-next-step-alt.md) - 2026-11-04 - A helper piped to tail and followed by && ran the next step although the helper failed, because a pipeline's status is its last command's
 
 ## Related
 

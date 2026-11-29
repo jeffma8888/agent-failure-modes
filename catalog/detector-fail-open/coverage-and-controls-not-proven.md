@@ -6,7 +6,7 @@
 
 **Rule:** Prove intended checker scope with explicit baseline, collected-target and per-observation evidence plus known-bad and known-good controls; require known events to be observed, distinguish empty results from failed collection and scan the full publishable range before accepting silence.
 
-9 incidents, 9 occurrences. Ordered by occurrences, then severity, then id.
+10 incidents, 10 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -49,6 +49,11 @@
 - occurrences 1, severity medium, status fixed
 - **Signature:** Cases that were meant to be excluded from a run executed anyway.
 - **Rule:** List the collected files before a filtered run and stop if any excluded file is still collected
+
+### [INC-0675](../../incidents/INC-0675-a-leak-scanner-reported-clean-after-an-option-was-mistaken-f.md) - A leak scanner reported clean after an option was mistaken for a nonexistent scan root
+- occurrences 1, severity medium, status fixed
+- **Signature:** A scanner exits zero and reports clean for a nonexistent root after examining zero files and loading zero private rules.
+- **Rule:** Reject unknown flags, nonexistent scan roots and zero-file scans; report the examined file count and loaded rule count before accepting a clean safety gate.
 
 ### [INC-0504](../../incidents/INC-0504-a-branch-scrubbed-a-local-path-in-a-later-commit-and-a-range.md) - A branch scrubbed a local path in a later commit, and a range scan found it still in history
 - occurrences 1, severity low, status mitigated
