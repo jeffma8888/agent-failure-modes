@@ -6,9 +6,19 @@
 
 **Rule:** Prove extraction and classification against actual-format records, malformed input and adversarial decoys inside the full failure boundary; require plausible parsed values and the exact intended output evidence before trusting silence or a match.
 
-10 incidents, 16 occurrences. Ordered by occurrences, then severity, then id.
+10 incidents, 19 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
+
+### [INC-0029](../../incidents/INC-0029-when-a-check-reports-missing-content-the-extractor-is-the-fi.md) - When a check reports missing content, the extractor is the first suspect
+- occurrences 5, severity high, status fixed
+- **Signature:** The reported-missing content forms a clean PREFIX plus SUFFIX of the whole, instead of being scattered through the middle. Two different ways of counting the same units disagree.
+- **Rule:** When a check reports missing content, suspect the extractor before the artifact: a false negative about content points at a destructive remedy. Count the units two ways (strict pattern versus loose structural) and let disagreement indict the measurement. Read the real format off disk before writing any repair, and never grade delegated work by a runner's success ledger.
+- **Recurrences:**
+  - 2026-11-29 - A plan reviewer's quotation checker missed citations separated from their quotation by prose; a mismatch between the count of quotations found and the count checked stopped the append. Rule restated: assert that a checker covered every item before trusting its pass.
+  - 2026-11-29 - A reviewer traced two of the lead's failed probes of the previous round to the extraction or the surface used: a raw file and a separate repository hold the text.
+  - 2026-11-29 - An author's parser skips the head element, so a quotation of a page title showed as a miss until it was compared with the raw title element. The author reported it itself.
+  - 2026-11-29 - An extractor skipped ids followed by a comma, so the lead counted 41 where the author had 50 and first read the difference as the author's error. Listing both sets showed the author was right, and the lead fetched the other nine.
 
 ### [INC-0018](../../incidents/INC-0018-fail-open-detector-pipe-alternation-matches-nothing-under-on.md) - Fail-open detector: pipe alternation matches nothing under one regex flavor
 - occurrences 3, severity high, status fixed
@@ -25,13 +35,6 @@
 - **Recurrences:**
   - 2026-11-25 - In a document review, a scan for names returned no matches because the field selector supplied empty input. Testing the complete scan on an input it should match exposed the blind spot before the silence was credited as a pass.
   - 2026-11-27 - While curating records, an extraction pattern stopped at the hyphens in file names and printed nothing. The curator read the empty output as a failed extraction, not as zero matches. Rule restated: check an extraction's empty output against a line that must match.
-
-### [INC-0029](../../incidents/INC-0029-when-a-check-reports-missing-content-the-extractor-is-the-fi.md) - When a check reports missing content, the extractor is the first suspect
-- occurrences 2, severity high, status fixed
-- **Signature:** The reported-missing content forms a clean PREFIX plus SUFFIX of the whole, instead of being scattered through the middle. Two different ways of counting the same units disagree.
-- **Rule:** When a check reports missing content, suspect the extractor before the artifact: a false negative about content points at a destructive remedy. Count the units two ways (strict pattern versus loose structural) and let disagreement indict the measurement. Read the real format off disk before writing any repair, and never grade delegated work by a runner's success ledger.
-- **Recurrences:**
-  - 2026-11-29 - A plan reviewer's quotation checker missed citations separated from their quotation by prose; a mismatch between the count of quotations found and the count checked stopped the append. Rule restated: assert that a checker covered every item before trusting its pass.
 
 ### [INC-0672](../../incidents/INC-0672-a-pre-commit-scrub-kept-its-own-short-pattern-list-so-a-file.md) - A pre-commit scrub kept its own short pattern list, so a file naming a model by its raw identifier was committed and only the post-commit leak guard caught it
 - occurrences 2, severity low, status fixed

@@ -6,7 +6,7 @@ classes: [spec-and-scope, false-green]
 severity: medium
 status: mitigated
 topic: spec-and-scope/fix-misses-related-consumers
-occurrences: 2
+occurrences: 3
 ---
 
 # INC-0677 - A plan review used fixes to listed rows to close a finding about every row
@@ -45,9 +45,10 @@ Checked: the reviews surfaced more instances, and the keyword probe still return
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-29 - A lead simulated a reviewer's repairs (bytes, structure, gates) before sending them: that proved the text applies cleanly, not that the list was complete, and the property stated of every row was not run over the whole table. One more row was missing; a ten-line script over the table finds it.
+- 2026-11-29 - A redirect audit first took the reviewer's list as exhaustive. A sweep of every source address found five more moved sources with no note on their source line. The listed examples did not delimit the audit.
 
 ## Related
 

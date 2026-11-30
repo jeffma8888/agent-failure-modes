@@ -8,7 +8,7 @@ Usable output, prior evidence or completion state is lost or left inaccessible. 
 
 **You are probably here if:** An interruption or edit loses output or prior evidence, or reviewed or completed work stays blocked or looks unfinished behind a hold or stale state.
 
-15 incidents filed here (19 occurrences); 20 more filed elsewhere are also tagged checkpoint.
+15 incidents filed here (20 occurrences); 21 more filed elsewhere are also tagged checkpoint.
 
 ## Incidents
 
@@ -29,6 +29,13 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - **Recurrences:**
   - 2026-11-29 - A curator left an empty checkpoint until writing the module in one pass. The input lists the curator's own re-reads as a check for the run, but does not say how this slip was noticed or report any lost work.
   - 2026-11-29 - A curator's turn ended on the output limit before any edit was written. Write decisions to notes before a long edit, then make the edit in one scripted step.
+
+### [INC-0375](../../incidents/INC-0375-an-engineer-overwrote-its-own-unit-ledger-with-a-later-run.md) - An engineer overwrote its own unit ledger with a later run
+- occurrences 2, severity low, status fixed
+- **Signature:** A ledger file held only the latest run after an engineer wrote a new run over it.
+- **Rule:** Keep a ledger append-only with a dated section per run; never overwrite it with a later run
+- **Recurrences:**
+  - 2026-11-29 - A derivation script run again rewrote its derived text file in place. Rule recorded: write derived files under a new name.
 
 ### [INC-0006](../../incidents/INC-0006-checkpoint-first-a-killed-step-that-already-wrote-its-output.md) - Checkpoint-first: a killed step that already wrote its output still counts
 - occurrences 1, severity medium, status fixed
@@ -54,11 +61,6 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - occurrences 1, severity medium, status fixed
 - **Signature:** A rechecker could not run the new tests against the prior revision because only its size and digest survived.
 - **Rule:** A digest proves which bytes you meant, not that you can still run them; keep every reviewed revision's bytes until the fix lands
-
-### [INC-0375](../../incidents/INC-0375-an-engineer-overwrote-its-own-unit-ledger-with-a-later-run.md) - An engineer overwrote its own unit ledger with a later run
-- occurrences 1, severity low, status fixed
-- **Signature:** A ledger file held only the latest run after an engineer wrote a new run over it.
-- **Rule:** Keep a ledger append-only with a dated section per run; never overwrite it with a later run
 
 ### [INC-0377](../../incidents/INC-0377-a-draft-test-root-was-revised-in-place-after-review-marker-o.md) - A draft test root was revised in place after review, marker or activation
 - occurrences 1, severity low, status fixed
@@ -97,12 +99,13 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 
 ## Also tagged checkpoint
 
-20 incidents filed under another home class also carry this class. Listed by the node where they live:
+21 incidents filed under another home class also carry this class. Listed by the node where they live:
 
 - [identity-and-keying/approval-names-wrong-commit](../identity-and-keying/approval-names-wrong-commit.md): INC-0164, INC-0175, INC-0261
 - [false-green/verified-a-different-target](../false-green/verified-a-different-target.md): INC-0284, INC-0686
 - [stage-timeout/work-outgrows-enforced-timeouts](../stage-timeout/work-outgrows-enforced-timeouts.md): INC-0002, INC-0025
 - [tooling-paths/chain-ran-on-after-failure](../tooling-paths/chain-ran-on-after-failure.md): INC-0050, INC-0294
+- [delegation/order-collides-with-rule-or-guard](../delegation/order-collides-with-rule-or-guard.md): INC-0726
 - [delegation/stalled-behind-one-owner-or-decision](../delegation/stalled-behind-one-owner-or-decision.md): INC-0277
 - [detector-fail-closed](../detector-fail-closed/README.md): INC-0034
 - [false-green/green-but-cases-never-ran](../false-green/green-but-cases-never-ran.md): INC-0258

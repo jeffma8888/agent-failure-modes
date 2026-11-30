@@ -6,7 +6,7 @@ classes: [spec-and-scope, false-green]
 severity: medium
 status: mitigated
 topic: spec-and-scope/claims-outrun-available-evidence
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0662 - Two derived summaries repeated a pricing unit error and nearly corroborated each other
@@ -42,6 +42,12 @@ A second-model reviewer compared the pricing unit with the canonical fact sectio
 ## Transferable rule
 
 > Check each price and its charging unit against the canonical fact section before writing or grading it; agreement between derived summaries is not independent corroboration.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A price range mixed a flat monthly team price with per-user prices and read list prices as payments, in text that earlier review rounds and the lead's checks had passed; a cross-model reviewer found it, and the input lists fetching every cited page among its checks.
 
 ## Related
 

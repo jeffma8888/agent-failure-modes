@@ -6,7 +6,7 @@ classes: [spec-and-scope, false-green]
 severity: medium
 status: fixed
 topic: spec-and-scope/records-drift-or-lose-provenance
-occurrences: 2
+occurrences: 4
 ---
 
 # INC-0302 - A plan revision left stale operative text that only an independent review caught
@@ -45,8 +45,10 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 4. Repeats of this failure are recorded here instead of as new incidents.
 
+- 2026-11-29 - A correction was made in a document body but not in the document's own review log, where a row still quotes the old words; a cross-model reviewer found it in text that earlier review rounds and the lead's checks had passed.
+- 2026-11-29 - A new part was appended to a log row whose earlier part ended with a sentence the new part contradicts; the author reported it, and a third job replaced the sentence.
 - 2026-11-29 - A wrong count in a draft brief was first patched by adding a correction inside the sentence, which left the old count operative beside the new one; the writer rewrote the sentence whole before sending.
 
 ## Related

@@ -6,7 +6,7 @@ classes: [false-green, delegation, spec-and-scope]
 severity: medium
 status: mitigated
 topic: false-green/oracle-or-claim-written-from-memory
-occurrences: 6
+occurrences: 13
 ---
 
 # INC-0694 - A pre-relay simulation found an unlisted capability in one review amendment and gate changes for thirteen stories from dependency edits
@@ -45,13 +45,20 @@ Checked: the replacements were applied to a copy, the inherited gates were diffe
 
 ## Recurrences
 
-Occurrences: 6. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 13. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-29 - A cross-reviewer nearly asked to rewrite two fields. Re-reading the source showed that it supports their mapping of three checks to three faults, and that the rewrite would drop a stated fact. Rule: check a finding against its source in both directions before writing it.
 - 2026-11-29 - A curator checked each of a reviewer's replacement texts against its source row: applied as written, they would have dropped six facts the rows state, so six became third texts. A replacement that removes an unsupported sentence can also remove a supported one.
 - 2026-11-29 - A curator tested a reviewer's replacement texts by asking whether each clause could be pointed to in its source, and found six that dropped a stated fact or added an unstated one, and one more addition in a field no finding covered. Apply the support test to a reviewer's replacement text as well.
 - 2026-11-29 - A field set that a curator in a cross-review proposed for a merged record called a plan author's revision run a review. The input names the lead, reading the proposed text against the source's who cell. Rule: text proposed for a record names each run as its source does.
+- 2026-11-29 - A reviewer reported that three phrases in its own earlier suggested fixes were stronger or less precise than their pages. Rule recorded: verify a suggested fix against its page as strictly as the text it replaces.
 - 2026-11-29 - A reviewer's suggested fix, three dated bullets on ownership, would have repeated facts the document already states; the author pointed to the existing bullets and put the choice to the reviewer. Self-reported. Rule: before applying a suggested addition, search the document for its facts.
+- 2026-11-29 - Four of a reviewer's replacement texts carried words their pages lack; the author checked each against a fresh fetch and used the page's words.
+- 2026-11-29 - In a cross-review, a curator's first replacement for one field dropped a fact the original took from its source, that the checker ran again. It was caught on re-reading and rewritten before it went into the file.
+- 2026-11-29 - In a revision, a reviewer's replacement text attributed a phrase to an earlier log entry where the source attributes it to the record drafted from that entry. Checked against the source before it was applied, it became a third text. Rule: check a replacement against its source before applying it.
+- 2026-11-29 - In a revision, a reviewer's replacement title for one record credited a comparison table with what a vendor's pages document. The input lists checking each replacement against its source among the curator's own checks. Rule here: check a replacement against its source in both directions.
+- 2026-11-29 - In a revision, two of three proposed texts for a note used words the source does not: a run label, and report for message. The input lists checking each replacement against its source. Rule here: check replacements against the source in both directions, word by word, even when short.
+- 2026-11-29 - Two of a reviewer's replacement sentences dropped small supported facts and were not applied as written; the input lists checking each replacement against its page in both directions among the author's checks.
 
 ## Related
 

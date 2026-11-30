@@ -6,7 +6,7 @@
 
 **Rule:** Pin tools by absolute path and verify each wrapper, launch form and config exists and behaves as assumed in THIS shell before relying on it; close gates only through the canonical entry; read the tool's error stream and name the failure class before attributing a failure to the target.
 
-15 incidents, 18 occurrences. Ordered by occurrences, then severity, then id.
+16 incidents, 19 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -89,3 +89,8 @@
 - occurrences 1, severity low, status open
 - **Signature:** A ranked check is run at the tool's default number of results, and the brief asks for more candidates than that default returns.
 - **Rule:** Read a tool's help for its result limit before running a ranked check.
+
+### [INC-0731](../../incidents/INC-0731-a-syntax-check-wrote-bytecode-even-with-the-no-bytecode-flag.md) - A syntax check wrote bytecode even with the no-bytecode flag set
+- occurrences 1, severity low, status open
+- **Signature:** A syntax-only check invokes the interpreter's compile module and creates a bytecode directory despite the no-bytecode flag.
+- **Rule:** Check syntax by parsing the source, not by running a bytecode-writing compile module; the no-bytecode flag does not prevent explicit compilation.

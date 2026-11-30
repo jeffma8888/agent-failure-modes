@@ -6,7 +6,7 @@ classes: [spec-and-scope]
 severity: medium
 status: mitigated
 topic: spec-and-scope/claims-outrun-available-evidence
-occurrences: 3
+occurrences: 4
 ---
 
 # INC-0648 - A current project thesis relied on a shutdown report that had already been reversed
@@ -45,10 +45,11 @@ The author checked the primary changelog and found the later reversal. Not check
 
 ## Recurrences
 
-Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 4. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-25 - A research author assumed a precedent product still took new customers and offered it as a deployable alternative; its live docs said new-customer signup was closed and pointed elsewhere. Caught when the author fetched the live docs: a present-state premise again went unchecked at write time.
 - 2026-11-29 - A vendor profile missed a published ownership change and a later access dispute that predated the write-up. A later reviewer flagged the omissions; the lead re-fetched the pages and found the text. Check the vendor's latest announcements, not just its product pages.
+- 2026-11-29 - A vendor was listed as selling while its documentation says new customer signup is closed, in text that earlier review rounds and the lead's checks had passed; a cross-model reviewer found it, and the input lists fetching every cited page among its checks.
 
 ## Related
 

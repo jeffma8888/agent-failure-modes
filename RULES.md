@@ -730,6 +730,24 @@ One rule per incident, ordered by severity then id.
 - **[INC-0721 / low]** Before publishing a record that carries a promise from its source, such as a correction due later, check whether the promise has been kept and state the outcome with its date.
 - **[INC-0722 / low]** Copy a teammate's learnings section into a file when its message arrives; do not write it from memory later.
 - **[INC-0723 / low]** Read a tool's help for its result limit before running a ranked check.
+- **[INC-0724 / low]** After a context compaction, reopen the brief and its done criteria from disk before continuing the job; a remembered criterion is not the criterion.
+- **[INC-0725 / low]** Search every page an absence sentence names, not only the documentation section, and write into the sentence the hits its qualifier leaves out; a qualifier that keeps the sentence true does not excuse leaving the hits unsaid.
+- **[INC-0726 / low]** When a brief asks a teammate to append to a file, say in so many words that it may write that file; a teammate that cannot write it says so in its first lines and leaves its complete, checked output in a scratch file.
+- **[INC-0727 / low]** When a page is credited with a feature, read what that page says about the feature's status and carry that status into every sentence that cites the page.
+- **[INC-0728 / low]** After every edit to a table, count the cells of each row against its header, and write a quoted title without the table's column separator.
+- **[INC-0729 / low]** Never keep a sentence because another document cites it: test the sentence, and any replacement offered for it, against their sources, and when the sentence changes, carry the change to the citing document as a handoff.
+- **[INC-0730 / low]** Mark an assignment complete only after its teammate reports completion, and pass that status explicitly to the brief generator; do not infer completion from file content.
+- **[INC-0731 / low]** Check syntax by parsing the source, not by running a bytecode-writing compile module; the no-bytecode flag does not prevent explicit compilation.
+- **[INC-0732 / low]** Open the underlying page and settle a readily checkable discrepancy before recording it as unverified or repeating it in a brief.
+- **[INC-0733 / low]** Confirm delivery of a queued brief from the recipient's reply, not from a search issued immediately after sending.
+- **[INC-0734 / low]** When shortening a quotation for a brief, end the excerpt at a clause boundary rather than slicing at a fixed character count.
+- **[INC-0735 / low]** When a brief asks a teammate to verify a claim, state only what is known and ask the question without asserting its answer as a premise.
+- **[INC-0736 / low]** Pair quotation marks by strict opening and closing alternation; do not let a minimum span length change which marks are paired.
+- **[INC-0737 / low]** In a log entry, state what was checked; write a cause that was not tested as not established, never as the cause.
+- **[INC-0738 / low]** Before deciding that an item is new, compare each prior record you have read with every item it could cover.
+- **[INC-0739 / low]** If a proposed merge would keep your own work, disclose that in the review and give a recommendation, not a ruling.
+- **[INC-0740 / low]** Check each table after writing it: leave no blank line after its header.
+- **[INC-0741 / low]** Before using a count, test its pattern against the empty value and require no match.
 
 ## Practices
 

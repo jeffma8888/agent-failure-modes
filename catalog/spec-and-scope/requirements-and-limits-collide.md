@@ -6,12 +6,12 @@
 
 **Rule:** Check all requirements together on explicit units and edge cases before signing, including dependency contracts, hard size limits, producer-consumer compatibility, and final-step rounding.
 
-16 incidents, 28 occurrences. Ordered by occurrences, then severity, then id.
+16 incidents, 32 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
 ### [INC-0127](../../incidents/INC-0127-a-document-already-at-its-hard-size-cap-had-no-room-for-the.md) - A document already at its hard size cap had no room for the next transcription, so the cap was met only after editing
-- occurrences 10, severity medium, status fixed
+- occurrences 13, severity medium, status fixed
 - **Signature:** An edit is made first and the size cap is discovered afterward.
 - **Rule:** Plan against a hard cap before the edit, not after.
 - **Recurrences:**
@@ -19,11 +19,14 @@
   - 2026-11-27 - A set of thirteen revisions consumed about 5,500 of the 5,548 bytes remaining under a document cap. Repeated byte counts showed that prose had to be trimmed five times during the work instead of budgeting trims first.
   - 2026-11-27 - Three sections exceeded byte allowances set in a capped document outline. A fill helper exposed the overruns; the follow-up rule required measuring each completed section against its allowance.
   - 2026-11-29 - A candidate status line for a byte-capped notes file was 25 bytes over the cap; the assertion before the write stopped it. The input marks it as a repeat of two earlier cases.
+  - 2026-11-29 - A curator's recurrence note written unmeasured came out at 304 characters, over its limit, and three replacement drafts were also over (302, 316, 303). After the first, the edit script was changed to measure in a first pass and write only if everything fits.
   - 2026-11-29 - A new status line for a byte-capped document was written without measuring it against the cap first. A budget assertion placed before the first write stopped the script, 11 bytes over; one retry. Rule: measure any text bound for a capped document before writing it.
   - 2026-11-29 - A status line for a byte-capped notes file was again written without measuring it first. The budget assertion stopped the script 13 bytes over the cap before any write; one retry. The assert-before-first-write rule held; measure capped text before writing it.
   - 2026-11-29 - For the third time, a status line for a byte-capped notes file was drafted without measuring it. It looked shorter but was two bytes over; the assertion before the first write stopped it, and the retry measured first. Rule: print the size against the cap in a first pass and write only in a second.
   - 2026-11-29 - In a cross-review, two drafted notes measured over a 300-character limit, at 316 and 321. The input lists the curator's own measuring among its checks. Rule: measure a note when writing it.
+  - 2026-11-29 - In a cross-review, two drafted texts were over their limits, 304 of 300 characters and 127 of 126, and were shortened before writing. The input lists measuring among the curator's own checks.
   - 2026-11-29 - One of a curator's recurrence notes was 304 characters against a limit of 300. The input lists the validator among the curator's checks, without saying which slip it exposed. Rule: measure a note's length when writing it.
+  - 2026-11-29 - Seven of a curator's recurrence notes were over the 300-character limit in the first draft and were trimmed in three passes; in the last pass a one-word addition pushed a note to 301, and re-measuring after that edit caught it. Rule here: measure after every edit, including a one-word one.
 
 ### [INC-0650](../../incidents/INC-0650-an-options-comparison-applied-the-same-hard-constraint-at-di.md) - An options comparison applied the same hard constraint at different severities
 - occurrences 4, severity medium, status fixed
@@ -33,6 +36,13 @@
   - 2026-11-26 - A requirements document's option set listed a con shared by every option under only one of them; a second-model reviewer flagged it.
   - 2026-11-26 - Retagging an elimination to cite a requirement left two options citing one requirement with different tags; the author flagged the pair to the reviewer. Same-condition-same-tag applies to requirements as well as invariants, with the differing condition stated in both cons.
   - 2026-11-26 - While downgrading over-aggressive eliminations in a design document, one option that an approved top-priority requirement rules out was left viable: the requirement was not re-applied to every viable option after the retag. A reviewer's re-verification caught it.
+
+### [INC-0655](../../incidents/INC-0655-a-delegation-brief-contained-examples-forbidden-by-its-own-r.md) - A delegation brief contained examples forbidden by its own rule
+- occurrences 2, severity low, status mitigated
+- **Signature:** A teammate brief bans personal names while its own background section includes personal names.
+- **Rule:** Before issuing a delegation brief, apply every prohibition and formatting check in it to the entire brief itself, including context and examples; remove contradictions before a teammate receives them.
+- **Recurrences:**
+  - 2026-11-29 - A brief generator included the two-word phrase its own final check forbids. The final assertion caught it before the generated brief was sent.
 
 ### [INC-0071](../../incidents/INC-0071-a-plan-claimed-minutes-denominated-stage-times-fit-inside-a.md) - A plan claimed minutes-denominated stage times fit inside a cap stated in seconds
 - occurrences 1, severity medium, status mitigated
@@ -89,17 +99,7 @@
 - **Signature:** A count in a brief does not say what it counts.
 - **Rule:** When a brief and a file header disagree on a count, ask for the unit before editing.
 
-### [INC-0655](../../incidents/INC-0655-a-delegation-brief-contained-examples-forbidden-by-its-own-r.md) - A delegation brief contained examples forbidden by its own rule
-- occurrences 1, severity low, status mitigated
-- **Signature:** A teammate brief bans personal names while its own background section includes personal names.
-- **Rule:** Before issuing a delegation brief, apply every prohibition and formatting check in it to the entire brief itself, including context and examples; remove contradictions before a teammate receives them.
+The 2 entries below are listed by title only so this node stays under 12 KB. Open the page, or run `python3 tools/afm.py show INC-XXXX`, for its signature and rule.
 
-### [INC-0670](../../incidents/INC-0670-a-blocking-tag-was-attached-to-a-sub-variant-that-was-not-a.md) - A blocking tag was attached to a sub-variant that was not a listed option, so a viable option read as blocked and an unlisted variant read as eliminated
-- occurrences 1, severity low, status fixed
-- **Signature:** A comparison table or con list carries a blocking tag whose subject is one way of building an option, not one of the options the document lists.
-- **Rule:** Attach a blocking or advisory tag only to an option in the document's own option list; describe a bad sub-variant inside its option and say it is not this option, and before promoting a variant to an option check whether an equivalent one is already listed.
-
-### [INC-0682](../../incidents/INC-0682-a-plan-s-milestone-estimates-contradicted-the-delivery-rate.md) - A plan's milestone estimates contradicted the delivery rate the same plan states
-- occurrences 1, severity low, status fixed
-- **Signature:** A milestone's estimate in days differs from its story count divided by the stories-per-day rate stated in the same document.
-- **Rule:** Derive capacity-based milestone durations by dividing each milestone's item count by the plan's stated delivery rate, never by feel, and recalculate whenever either input changes.
+- [INC-0670](../../incidents/INC-0670-a-blocking-tag-was-attached-to-a-sub-variant-that-was-not-a.md) - A blocking tag was attached to a sub-variant that was not a listed option, so a viable option read as blocked and an unlisted variant read as eliminated (n=1, low)
+- [INC-0682](../../incidents/INC-0682-a-plan-s-milestone-estimates-contradicted-the-delivery-rate.md) - A plan's milestone estimates contradicted the delivery rate the same plan states (n=1, low)

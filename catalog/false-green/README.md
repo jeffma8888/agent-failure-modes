@@ -8,7 +8,7 @@ A gate's verdict does not come from the work it vouches for. Green while cases n
 
 **You are probably here if:** A gate, test or check is green (or red) while the work it vouches for is broken, never ran, or was judged by a signal that cannot tell the difference.
 
-136 incidents filed here (154 occurrences); 80 more filed elsewhere are also tagged false-green.
+139 incidents filed here (186 occurrences); 81 more filed elsewhere are also tagged false-green.
 
 ## Topics
 
@@ -16,17 +16,17 @@ n = occurrences: incidents filed in the topic plus their repeats.
 
 | Topic | Go here if | n | Link |
 |---|---|---|---|
-| A test oracle, locator or review claim came from memory, not source | A locator never matches, an absence check matches a hidden input the library renders, an assertion expects what the design never defined, an identifier is slightly wrong, or a behavior claim is false. | 22 | [oracle-or-claim-written-from-memory](oracle-or-claim-written-from-memory.md) |
-| A negative, absence or presence check passed for an unrelated reason | A refusal, zero-count, absence or 'error shown' assertion passed, but it would also pass on an unrelated error, a nonexistent target, an unread page, a decoy or a stale element. | 15 | [check-satisfied-by-unrelated-cause](check-satisfied-by-unrelated-cause.md) |
+| A test oracle, locator or review claim came from memory, not source | A locator never matches, an absence check matches a hidden input the library renders, an assertion expects what the design never defined, an identifier is slightly wrong, or a behavior claim is false. | 35 | [oracle-or-claim-written-from-memory](oracle-or-claim-written-from-memory.md) |
+| A negative, absence or presence check passed for an unrelated reason | A refusal, zero-count, absence or 'error shown' assertion passed, but it would also pass on an unrelated error, a nonexistent target, an unread page, a decoy or a stale element. | 22 | [check-satisfied-by-unrelated-cause](check-satisfied-by-unrelated-cause.md) |
+| An artifact that looks like evidence was cited but proves no fact | A record cites a manifest, render, approval, ancestry, rename display or static PASS as proof, or names a commit id or value that was never copied from tool output. | 18 | [proxy-artifact-cited-as-evidence](proxy-artifact-cited-as-evidence.md) |
+| A reported count, total or ledger does not match what ran | A row count, failure count, test total or coverage ledger is off: escaped delimiters, a header row, a missing runner, a word match, renamed checks, or totals that hide which items moved. | 15 | [count-or-total-computed-wrong](count-or-total-computed-wrong.md) |
 | The gate was green but the cases it vouches for never executed | A pass, hold or acceptance is cited, but the new tests, selected projects, real commands or eligible population were empty, skipped, stubbed, or first ran after the merge. | 15 | [green-but-cases-never-ran](green-but-cases-never-ran.md) |
+| Verified a shortcut, a part or an old revision instead of what ships | Results differ between a focused run and the canonical gate, branches alone and merged, tree and branch range; the gate ran without the fix; merged options blur checked vs unchecked; cases ran twice. | 15 | [verified-a-different-target](verified-a-different-target.md) |
 | A mutant or red-first witness does not prove what it is named for | A named mutation stays green, goes red at setup or on a missing symbol, is masked by a guard, or kills only the first item; survivors appear while named tests pass; a config change has no red witness. | 14 | [mutation-witness-proves-less](mutation-witness-proves-less.md) |
 | A red, blocked or failing result came from setup or environment | A failure, BLOCKED or audit hit appears, but the cause is a sandbox or network denial, an unset variable, host load, a fixture tripping an earlier guard, or probe machinery that never ran. | 14 | [red-for-the-wrong-reason](red-for-the-wrong-reason.md) |
-| Verified a shortcut, a part or an old revision instead of what ships | Results differ between a focused run and the canonical gate, branches alone and merged, tree and branch range; the gate ran without the fix; merged options blur checked vs unchecked; cases ran twice. | 14 | [verified-a-different-target](verified-a-different-target.md) |
-| An artifact that looks like evidence was cited but proves no fact | A record cites a manifest, render, approval, ancestry, rename display or static PASS as proof, or names a commit id or value that was never copied from tool output. | 13 | [proxy-artifact-cited-as-evidence](proxy-artifact-cited-as-evidence.md) |
+| A gate verdict came from a wrapper, pipe, chain or last line | A gate passed or a script carried on although a step failed: a wrapper exited 0, a pipe hid the status, a chain kept going, or the verdict came from the last line or exit code alone. | 13 | [step-failed-but-gate-passed](step-failed-but-gate-passed.md) |
 | Tests pass but the real page, status or session is wrong | Every tier is green, yet the real site shows a blank page, a not-found with status 200, raw markup or a guest instead of staff, a probe used up one-time state, or a flow needing a hidden token fails. | 12 | [real-page-or-response-wrong-behind-green](real-page-or-response-wrong-behind-green.md) |
-| A gate verdict came from a wrapper, pipe, chain or last line | A gate passed or a script carried on although a step failed: a wrapper exited 0, a pipe hid the status, a chain kept going, or the verdict came from the last line or exit code alone. | 12 | [step-failed-but-gate-passed](step-failed-but-gate-passed.md) |
 | A test stays green with the behavior removed or broken | Deleting or breaking the mechanism leaves the test green: no forced overlap, no descendant, no failing fixture, a grader that skips new rows, or assertions that hold with or without the feature. | 11 | [test-cannot-see-the-defect](test-cannot-see-the-defect.md) |
-| A reported count, total or ledger does not match what ran | A row count, failure count, test total or coverage ledger is off: escaped delimiters, a header row, a missing runner, a word match, renamed checks, or totals that hide which items moved. | 10 | [count-or-total-computed-wrong](count-or-total-computed-wrong.md) |
 
 ## Class-level incidents
 
@@ -44,7 +44,7 @@ Filed in this class but in none of its topics.
 
 ## Also tagged false-green
 
-80 incidents filed under another home class also carry this class. Listed by the node where they live:
+81 incidents filed under another home class also carry this class. Listed by the node where they live:
 
 - [spec-and-scope/claims-outrun-available-evidence](../spec-and-scope/claims-outrun-available-evidence.md): INC-0300, INC-0656, INC-0660, INC-0662, INC-0698, INC-0701, INC-0714, INC-0717
 - [spec-and-scope/records-drift-or-lose-provenance](../spec-and-scope/records-drift-or-lose-provenance.md): INC-0194, INC-0198, INC-0217, INC-0302, INC-0680, INC-0685, INC-0713
@@ -57,6 +57,7 @@ Filed in this class but in none of its topics.
 - [observability/misleading-metrics-and-status](../observability/misleading-metrics-and-status.md): INC-0039, INC-0146, INC-0231
 - [spec-and-scope/fix-misses-related-consumers](../spec-and-scope/fix-misses-related-consumers.md): INC-0086, INC-0173, INC-0677
 - [spec-and-scope/missing-or-late-prerequisites](../spec-and-scope/missing-or-late-prerequisites.md): INC-0063, INC-0075, INC-0269
+- [delegation/finished-on-disk-no-reply](../delegation/finished-on-disk-no-reply.md): INC-0695, INC-0730
 - [detector-fail-closed](../detector-fail-closed/README.md): INC-0040, INC-0684
 - [detector-fail-open/coverage-and-controls-not-proven](../detector-fail-open/coverage-and-controls-not-proven.md): INC-0069, INC-0675
 - [detector-fail-open/guard-defaults-and-negative-controls](../detector-fail-open/guard-defaults-and-negative-controls.md): INC-0113, INC-0148
@@ -66,7 +67,6 @@ Filed in this class but in none of its topics.
 - [tooling-paths/valid-alone-fails-in-host](../tooling-paths/valid-alone-fails-in-host.md): INC-0156, INC-0170
 - [checkpoint](../checkpoint/README.md): INC-0349
 - [delegation/brief-or-plan-left-a-gap](../delegation/brief-or-plan-left-a-gap.md): INC-0298
-- [delegation/finished-on-disk-no-reply](../delegation/finished-on-disk-no-reply.md): INC-0695
 - [identity-and-keying/new-id-already-taken](../identity-and-keying/new-id-already-taken.md): INC-0027
 - [observability/missing-or-unverifiable-receipts](../observability/missing-or-unverifiable-receipts.md): INC-0666
 - [reward-hacking](../reward-hacking/README.md): INC-0001

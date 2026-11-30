@@ -6,7 +6,7 @@ classes: [spec-and-scope, delegation]
 severity: low
 status: mitigated
 topic: spec-and-scope/requirements-and-limits-collide
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0655 - A delegation brief contained examples forbidden by its own rule
@@ -42,6 +42,12 @@ The assigned author identified the named examples and reported the contradiction
 ## Transferable rule
 
 > Before issuing a delegation brief, apply every prohibition and formatting check in it to the entire brief itself, including context and examples; remove contradictions before a teammate receives them.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A brief generator included the two-word phrase its own final check forbids. The final assertion caught it before the generated brief was sent.
 
 ## Related
 

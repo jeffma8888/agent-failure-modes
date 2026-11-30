@@ -6,7 +6,7 @@ classes: [spec-and-scope, false-green]
 severity: low
 status: mitigated
 topic: spec-and-scope/records-drift-or-lose-provenance
-occurrences: 4
+occurrences: 9
 ---
 
 # INC-0713 - Document figures were written without computing them from the underlying source at the time of writing
@@ -45,10 +45,15 @@ Checked: the lead recomputed from the file before sending one brief and while wr
 
 ## Recurrences
 
-Occurrences: 4. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 9. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-29 - A cross-review brief typed eleven from a list; the count was nine fields and two notes with typographic quotes. The script comparison caught the fourth typed figure before sending. The generator now computes it; send no figure the script did not print.
+- 2026-11-29 - A curator's working notes in a cross-review said 21 dispositions and a 12-record topic where the files give 20 and 9 listed entries. The input lists recounting from the files among the curator's own checks. Rule here: recount a figure from the files before it leaves working notes.
+- 2026-11-29 - A draft verification record gave a typed fetch count. Checking its sentences against the work exposed the figure; it was computed before commit.
 - 2026-11-29 - A lead reported a spot check as 17 quotations on 10 pages to the maintainer, in a brief and in notes; the script lists 16 on 9, printed no total, and the lines were counted by eye. Next brief: a typed 33 on 21 became the computed 32 on 20. Rule: a report copies the script's printed total.
+- 2026-11-29 - In a brief generator, one figure in a three-item brief, a count of words, was typed rather than computed, and was wrong. Rule restated: every figure in a brief is computed, the small ones too.
+- 2026-11-29 - In a cross-review, a note came to 302 characters by arithmetic and was shortened; the script measures 300. Rule here: measure by script, not by arithmetic.
+- 2026-11-29 - The input counts this as the seventh time a figure was typed first: a generator for three cross-review briefs carried two typed figures. Proofreading found that one count was three, not two; the other figure was also typed rather than derived. The generator now computes both.
 - 2026-11-29 - Three figures typed into a brief template were replaced by computed ones before the brief was sent; the input counts this as the sixth time a figure was typed first, and lists writing the brief generator among its checks.
 
 ## Related

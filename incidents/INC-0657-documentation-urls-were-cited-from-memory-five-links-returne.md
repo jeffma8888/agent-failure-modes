@@ -6,7 +6,7 @@ classes: [false-green, delegation]
 severity: medium
 status: mitigated
 topic: false-green/oracle-or-claim-written-from-memory
-occurrences: 2
+occurrences: 3
 ---
 
 # INC-0657 - Documentation URLs were cited from memory: five links returned 404
@@ -45,9 +45,10 @@ Checked: the author's citation audit covered all 73 cited sources and the correc
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-29 - A provider count quoted from a vendor page in the previous draft was no longer on the page when fetched again. Self-reported; taken from notes of the author's final message, which was not re-read. Rule restated: fetch again every page a changed line cites; remove or re-source a figure gone from it.
+- 2026-11-29 - A reviewer's guessed URL returned 404 where the URL cited in the text returned 200; the reviewer reported it among its own learnings.
 
 ## Related
 

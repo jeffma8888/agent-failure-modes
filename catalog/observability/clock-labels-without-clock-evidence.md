@@ -6,12 +6,12 @@
 
 **Rule:** Generate each timestamp directly from a completed clock read and mechanically compare the written label with that returned value; never estimate it, type it from memory or schedule its write alongside the read.
 
-15 incidents, 17 occurrences. Ordered by occurrences, then severity, then id.
+15 incidents, 18 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
 ### [INC-0274](../../incidents/INC-0274-write-times-from-a-command-output-not-from-memory.md) - Write times from a command output, not from memory
-- occurrences 11, severity medium, status fixed
+- occurrences 12, severity medium, status fixed
 - **Signature:** An evidence line recorded a time that was not read from a clock.
 - **Rule:** Write a recorded time from a command output, never from memory
 - **Recurrences:**
@@ -25,6 +25,7 @@
   - [INC-0567](../../incidents/INC-0567-heading-times-in-several-rulings-and-briefs-ran-thirty-to-se.md) - 2026-11-04 - Heading times in several rulings and briefs ran thirty to seventy minutes ahead of the real clock
   - [INC-0606](../../incidents/INC-0606-ruling-labels-written-from-an-estimated-clock-ran-up-to-six.md) - 2026-11-04 - Ruling labels written from an estimated clock ran up to six minutes ahead of the real clock
   - 2026-11-29 - A document's status line recorded the date the job was sent, not the date the revision was written two days later; the lead corrected it. Rule restated: write a date from the clock at the time of writing, never from the brief.
+  - 2026-11-29 - Status notes gave clock times from memory that were off by about 90 minutes. The input lists the clock command among the checks. Rule restated: run the clock command before writing a time.
 
 ### [INC-0611](../../incidents/INC-0611-a-time-label-was-written-in-the-same-script-that-read-the-cl.md) - A time label was written in the same script that read the clock afterwards, minutes after a rule to read the clock first was recorded
 - occurrences 5, severity low, status mitigated

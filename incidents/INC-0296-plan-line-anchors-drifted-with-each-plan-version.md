@@ -6,7 +6,7 @@ classes: [spec-and-scope, stale-module]
 severity: medium
 status: fixed
 topic: spec-and-scope/records-drift-or-lose-provenance
-occurrences: 2
+occurrences: 4
 ---
 
 # INC-0296 - Plan line anchors drifted with each plan version
@@ -45,9 +45,11 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 4. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-29 - A cross-review looked up a source entry by physical line number and got another entry. Matching by the source row ID exposed the error.
+- 2026-11-29 - In a cross-review, source entries looked up by physical line number returned other ids, and were reopened by identifier before any verdict. The input lists the ids in the output among the curator's own checks. Rule here: look a log entry up by its id, not by its line number.
+- 2026-11-29 - In a curator's revision, a lookup by file line number returned another entry and was redone by id. Not stated in the input: what the corrected lookup returned.
 
 ## Related
 

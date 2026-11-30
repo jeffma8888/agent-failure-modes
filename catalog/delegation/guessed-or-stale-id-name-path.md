@@ -6,14 +6,16 @@
 
 **Rule:** Write coordination records from the source and keep them where they survive. Discriminators: put ids, names and paths in messages only after reading them from git output, the live roster or main; refresh the roster at each phase change; put content others need in files, not messages; before cleaning a worktree, triage untracked items against main and keep what nothing supersedes.
 
-7 incidents, 7 occurrences. Ordered by occurrences, then severity, then id.
+7 incidents, 8 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
 ### [INC-0201](../../incidents/INC-0201-two-review-titles-named-the-wrong-reviewer.md) - Two review titles named the wrong reviewer
-- occurrences 1, severity medium, status fixed
+- occurrences 2, severity medium, status fixed
 - **Signature:** The report carried another reviewer name.
 - **Rule:** Check the attribution line of every report before landing it
+- **Recurrences:**
+  - 2026-11-29 - A report named the wrong later job for one of its findings. The input does not say how it was found or what followed from the wrong name.
 
 ### [INC-0206](../../incidents/INC-0206-a-guessed-commit-id-was-sent-to-two-teammates.md) - A guessed commit id was sent to two teammates
 - occurrences 1, severity medium, status fixed

@@ -6,7 +6,7 @@ classes: [tooling-paths]
 severity: low
 status: mitigated
 topic: tooling-paths/edit-or-match-hit-wrong-bytes
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0664 - A text edit wrote literal escape sequences instead of the intended characters
@@ -42,6 +42,12 @@ The author viewed the file after editing and observed the literal escapes. A suc
 ## Transferable rule
 
 > Treat edit arguments as literal text unless decoding is documented; supply the actual intended characters and read the changed file on disk after every edit.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - In a curation run, a read-back caught a literal escape sequence left in a recurrence note; it was replaced with plain wording. Not stated in the input: how the sequence got into the note. Rule here: read the file back after the last edit.
 
 ## Related
 

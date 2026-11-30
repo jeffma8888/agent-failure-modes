@@ -6,7 +6,7 @@ classes: [observability, false-green]
 severity: low
 status: mitigated
 topic: observability/missing-or-unverifiable-receipts
-occurrences: 12
+occurrences: 17
 ---
 
 # INC-0666 - A reviewer began grading from partial reads: a file view clipped in the middle and a criterion read only up to its waiver clause
@@ -45,7 +45,7 @@ Each slip was caught by the reviewer in the same run (the omission marker, a re-
 
 ## Recurrences
 
-Occurrences: 12. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 17. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-27 - A loop's output was clipped by one line; a marker said it was showing 30 of 31 lines, and the curator caught it from the marker. Rule restated: re-run any command whose output shows a clip marker.
 - 2026-11-27 - A review began from a full-file view that omitted text. Truncation markers exposed the gap; the follow-up rule required re-reading in ranges before relying on the view.
@@ -55,8 +55,13 @@ Occurrences: 12. Repeats of this failure are recorded here instead of as new inc
 - 2026-11-29 - A reviewer fed a tool result that the display had clipped to a JSON decoder, which failed on the incomplete payload. The parse error exposed it; the follow-up rule was to request only the fields needed so the whole response fits.
 - 2026-11-29 - A reviewer's first search of a thread's history again returned a clipped copy of a brief. Not stated in the input: how the clipping was noticed, or any consequence.
 - 2026-11-29 - A reviewer's first search of a thread's history returned a clipped copy of a brief. The exact wording was recovered from the stored transcript; the follow-up rule treats a brief recovered from search as clipped until its last line is seen.
+- 2026-11-29 - A shell loop of searches was silently truncated, and the searches were redone in a script. The input does not say how the truncation was noticed.
 - 2026-11-29 - In a cross-review, a combined page read returned an omission marker and was reopened in ranges. The input lists the marker among the curator's own checks.
+- 2026-11-29 - In a cross-review, a search of the curator's own thread returned the relayed brief only in part, so the curator read the stored message. Rule here: a search hit is not proof that the whole message was read.
+- 2026-11-29 - In a cross-review, one search was piped through a line cap, against the brief; its output was not used for a verdict. Not stated in the input: whether the search was rerun without the cap.
 - 2026-11-29 - In a curation revision, one comparison was piped through a line cap and lost output. Self-reported. Rule here: do not pipe a comparison through a line cap.
+- 2026-11-29 - In a curation run, one search was piped through a line limiter and several outputs were cut by column. The curator reports that no verdict depended on them. Not stated in the input: whether the full outputs were reopened.
+- 2026-11-29 - In a curation run, two front-matter views were limited to nine lines, which could have hidden the line being looked for; the check was redone on the first 14 lines of every target. Rule here: do not cap a view below the lines it must show.
 - 2026-11-29 - Reviewing another module, a curator ran one search that lost its middle output to the output filter. Not stated in the input: whether any verdict used the clipped output.
 
 ## Related

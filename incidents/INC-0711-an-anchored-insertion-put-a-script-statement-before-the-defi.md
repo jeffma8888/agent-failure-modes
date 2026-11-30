@@ -6,7 +6,7 @@ classes: [tooling-paths]
 severity: low
 status: mitigated
 topic: tooling-paths/edit-or-match-hit-wrong-bytes
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0711 - An anchored insertion put a script statement before the definition it needed
@@ -42,3 +42,9 @@ The next run exposed the undefined name, and there was one retry after the move.
 ## Transferable rule
 
 > Anchor an insertion to the line it must follow rather than the nearest unique text; run the edited script before relying on it.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A merge script inserted repeat entries into two evidence lists by taking the first list end after the id. The build stopped before generation. The lead restored the source and anchored on the repeats key; a new pre-write comparison failed on the first affected record under the old logic.

@@ -6,7 +6,7 @@ classes: [false-green, tooling-paths]
 severity: medium
 status: fixed
 topic: false-green/oracle-or-claim-written-from-memory
-occurrences: 1
+occurrences: 5
 ---
 
 # INC-0056 - Test seams declared from memory carried wrong field names, and a bulk replacement silently missed a row
@@ -42,6 +42,15 @@ The author's search of the design caught the names while revising, and a per-rep
 ## Transferable rule
 
 > Search for every identifier you put into a test oracle; never declare a seam from memory. Make each bulk replacement assert its expected match count.
+
+## Recurrences
+
+Occurrences: 5. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A pattern in a lead's fetch script assumed that every source line begins with an address; one begins with a title, and the script's assertion stopped it before any fetch.
+- 2026-11-29 - An assertion in a brief generator used a finding-heading format typed from memory of an earlier round. The section used a different format, and the assertion stopped the script before any write.
+- 2026-11-29 - In a price spot check, a pattern for per-user wording typed from memory missed a page that writes the unit with slashes. The failure was read and traced to the pattern.
+- 2026-11-29 - Two of a lead's 127 fact checks failed on its own guess at a page's wording: a link broke one expected span, and the document does not attribute the other term to that page. Neither was a defect in a cited fact; each failure was read against the page before it was called one.
 
 ## Related
 

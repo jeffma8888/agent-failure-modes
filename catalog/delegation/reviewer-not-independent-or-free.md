@@ -6,7 +6,7 @@
 
 **Rule:** Name the reviewer when the artifact lands, from whoever is free; first search commits AND review files for every earlier author or judge of the item, compare the reviewer's model with the author's, and re-read the plan's independence rules - the reviewer's own author check is the second line, never the first.
 
-9 incidents, 10 occurrences. Ordered by occurrences, then severity, then id.
+10 incidents, 11 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -49,3 +49,8 @@
 - occurrences 1, severity low, status fixed
 - **Signature:** A message contradicted the plan it was meant to follow.
 - **Rule:** Check an assignment against the independence rules of the plan before sending it
+
+### [INC-0739](../../incidents/INC-0739-a-reviewer-ruled-to-keep-its-own-work-without-disclosing-the.md) - A reviewer ruled to keep its own work without disclosing the conflict
+- occurrences 1, severity low, status open
+- **Signature:** A cross-review rules that one record be merged into another, the surviving record belongs to the reviewer's own module, and the review does not say so.
+- **Rule:** If a proposed merge would keep your own work, disclose that in the review and give a recommendation, not a ruling.

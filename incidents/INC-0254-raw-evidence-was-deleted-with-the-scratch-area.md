@@ -6,7 +6,7 @@ classes: [observability, checkpoint]
 severity: medium
 status: fixed
 topic: observability/missing-or-unverifiable-receipts
-occurrences: 2
+occurrences: 3
 ---
 
 # INC-0254 - Raw evidence was deleted with the scratch area
@@ -45,9 +45,10 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-27 - A document author's check scripts were deleted with the scratch folder and could not be rerun. The author disclosed an edit made after the last run, and the lead ran its own checks on the final file. Keep the check scripts until acceptance.
+- 2026-11-29 - An author asked for approval to delete its report file and its scratch folder, holding the fetch logs, fetched pages, edit script and check output, before the lead had verified the job. The lead read the report from the file, copied both, and refused; the author did not retry.
 
 ## Related
 

@@ -14,7 +14,7 @@ recurrence_of: INC-0274
 
 **Catalog:** [root](../catalog/README.md) / [observability](../catalog/observability/README.md) / [Timestamp labels disagree with the actual clock](../catalog/observability/clock-labels-without-clock-evidence.md)
 
-> **Recurrence of [INC-0274](./INC-0274-write-times-from-a-command-output-not-from-memory.md).** This record repeats an earlier failure and is kept for history; INC-0274 is the canonical record (11 occurrences in total) and carries the rule to apply.
+> **Recurrence of [INC-0274](./INC-0274-write-times-from-a-command-output-not-from-memory.md).** This record repeats an earlier failure and is kept for history; INC-0274 is the canonical record (12 occurrences in total) and carries the rule to apply.
 
 **Cost:** Minor: two timestamps were corrected minutes after they were written.
 

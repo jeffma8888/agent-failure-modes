@@ -6,7 +6,7 @@
 
 **Rule:** Close every hatch by name: forbid each escape route inline in one clause, list the only files a job may touch, define every term an independence rule uses, keep one template per role, derive dependency edges from what each file actually needs, and run a red check before the build agent starts.
 
-10 incidents, 14 occurrences. Ordered by occurrences, then severity, then id.
+11 incidents, 15 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -65,3 +65,8 @@
 - occurrences 1, severity low, status mitigated
 - **Signature:** A reviewer's brief goes out while the author's report is still missing, and the report, when it arrives, lists open questions the brief does not cover.
 - **Rule:** Recover the author's report and include its open questions before sending the next reviewer's brief.
+
+### [INC-0735](../../incidents/INC-0735-a-revision-brief-assumed-the-answer-to-the-question-it-assig.md) - A revision brief assumed the answer to the question it assigned
+- occurrences 1, severity low, status open
+- **Signature:** A brief asks an author to establish whether a claim holds and also presents the claim as a premise.
+- **Rule:** When a brief asks a teammate to verify a claim, state only what is known and ask the question without asserting its answer as a premise.

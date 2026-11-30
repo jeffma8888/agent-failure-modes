@@ -6,17 +6,27 @@
 
 **Rule:** Prove intended checker scope with explicit baseline, collected-target and per-observation evidence plus known-bad and known-good controls; require known events to be observed, distinguish empty results from failed collection and scan the full publishable range before accepting silence.
 
-12 incidents, 15 occurrences. Ordered by occurrences, then severity, then id.
+14 incidents, 21 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
 ### [INC-0675](../../incidents/INC-0675-a-leak-scanner-reported-clean-after-an-option-was-mistaken-f.md) - A leak scanner reported clean after an option was mistaken for a nonexistent scan root
-- occurrences 3, severity medium, status fixed
+- occurrences 4, severity medium, status fixed
 - **Signature:** A scanner exits zero and reports clean for a nonexistent root after examining zero files and loading zero private rules.
 - **Rule:** Reject unknown flags, nonexistent scan roots and zero-file scans; report the examined file count and loaded rule count before accepting a clean safety gate.
 - **Recurrences:**
   - 2026-11-27 - A pre-commit scan reported no hits after reading an empty diff even though three paths had changed. The preceding diff summary exposed the zero coverage; the follow-up rule required an input count before trusting a clean scan.
+  - 2026-11-29 - A quotation check reported a miss when the raw file containing the quotation was outside the checked page set. The lead read the failure and did not send it to the author as a defect.
   - 2026-11-29 - Given file names that do not exist, a lead's quotation checker printed a note for each missing file and continued, and reported three quotations as not found. Rule restated: a missing input stops a checker; it does not print a note and continue.
+
+### [INC-0718](../../incidents/INC-0718-a-search-behind-an-absence-statement-covered-fewer-pages-of.md) - A search behind an absence statement covered fewer pages of a section than the site's sitemap lists
+- occurrences 4, severity low, status open
+- **Signature:** An absence statement names the pages it searched, and the site's sitemap or full navigation lists more pages in that section than the statement searched.
+- **Rule:** Before saying a product does not document something, take the list of its pages from the site's sitemap or full navigation, not from the links on one page, and state the number of pages searched against the number that exist.
+- **Recurrences:**
+  - 2026-11-29 - A lead's own fetch list took the pages outside the documentation section from a reviewer's wording, three pages plus an index fetched for another finding, where the author's sitemap listing has six; the lead fetched the other two after the report.
+  - 2026-11-29 - An earlier audit missed functions that a reviewer found by listing a product's pages from its sitemap; the reviewer reported it among its own learnings.
+  - 2026-11-29 - The lead's absence check for a statement over two products took its page list from the sitemap of one, 25 pages, and not the other, 63; a cross-model reviewer listing both products' pages from their sitemaps found that one of the two documents related functions on pages nobody had listed.
 
 ### [INC-0691](../../incidents/INC-0691-whole-draft-duplicate-queries-missed-three-precedents-that-s.md) - Whole-draft duplicate queries missed three precedents that shorter symptom queries and bounded reads found
 - occurrences 2, severity low, status mitigated
@@ -70,7 +80,12 @@
 - **Signature:** The final tree passes a leak scan, and a scan of every commit of the range does not.
 - **Rule:** Scan every commit of a range, not only the final tree, before merging anything that will be pushed; a scrub in a later commit does not clean history.
 
-### [INC-0718](../../incidents/INC-0718-a-search-behind-an-absence-statement-covered-fewer-pages-of.md) - A search behind an absence statement covered fewer pages of a section than the site's sitemap lists
+### [INC-0725](../../incidents/INC-0725-an-absence-sentence-searched-on-one-section-would-have-overs.md) - An absence sentence searched on one section would have overstated a gap: pages it names carry hits outside its qualifier
+- occurrences 1, severity low, status mitigated
+- **Signature:** An absence statement is scoped by a qualifier, and a search of the other pages the statement names, such as a product tier page or a plugin index, returns hits.
+- **Rule:** Search every page an absence sentence names, not only the documentation section, and write into the sentence the hits its qualifier leaves out; a qualifier that keeps the sentence true does not excuse leaving the hits unsaid.
+
+### [INC-0738](../../incidents/INC-0738-a-prior-record-was-read-but-not-compared-with-a-relevant-dra.md) - A prior record was read but not compared with a relevant draft
 - occurrences 1, severity low, status open
-- **Signature:** An absence statement names the pages it searched, and the site's sitemap or full navigation lists more pages in that section than the statement searched.
-- **Rule:** Before saying a product does not document something, take the list of its pages from the site's sitemap or full navigation, not from the links on one page, and state the number of pages searched against the number that exist.
+- **Signature:** A final duplicate check lists, well below its first results, a record whose page had already been read without being tested against the item being checked.
+- **Rule:** Before deciding that an item is new, compare each prior record you have read with every item it could cover.

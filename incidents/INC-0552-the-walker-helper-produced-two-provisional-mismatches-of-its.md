@@ -6,7 +6,7 @@ classes: [detector-fail-closed]
 severity: low
 status: mitigated
 topic: null
-occurrences: 2
+occurrences: 4
 ---
 
 # INC-0552 - The walker helper produced two provisional mismatches of its own, which it traced and corrected append-only before any defect was filed
@@ -45,8 +45,10 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 4. Repeats of this failure are recorded here instead of as new incidents.
 
+- 2026-11-29 - A correction check failed because its pattern was case-sensitive at the start of a sentence. The lead read the provisional mismatch and did not send it to the author as a defect.
+- 2026-11-29 - A correction check missed two names because the log entry used shortened forms. The lead read the provisional mismatch and did not send it to the author as a defect.
 - 2026-11-29 - A lead's quotation checker reported a citation as on another page: it looked for the source number within 160 characters before the quotation, and the sentence was longer. The input lists reading each non-plain match before accepting it. Rule restated: read every non-match before reporting a defect.
 
 ## Related

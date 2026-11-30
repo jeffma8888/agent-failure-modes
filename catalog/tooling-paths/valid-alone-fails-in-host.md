@@ -6,7 +6,7 @@
 
 **Rule:** Check the host before writing against it: its module form, built-in fixture names, erasable-syntax rules and generator defaults; never track a file a tool rewrites per mode; when generated output must be hand-touched, change only the named defect and record raw and delivered hashes with the diff.
 
-8 incidents, 8 occurrences. Ordered by occurrences, then severity, then id.
+9 incidents, 9 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -49,3 +49,8 @@
 - occurrences 1, severity low, status fixed
 - **Signature:** A down migration contained a statement that fails after an earlier statement had already removed its target.
 - **Rule:** Fix a generated down migration by a minimal named edit with raw and delivered hashes, and report it as static until a round trip proves it
+
+### [INC-0740](../../incidents/INC-0740-blank-lines-after-table-headers-broke-the-tables.md) - Blank lines after table headers broke the tables
+- occurrences 1, severity low, status mitigated
+- **Signature:** A file created from a template has a blank line after each table header, and its tables are broken.
+- **Rule:** Check each table after writing it: leave no blank line after its header.

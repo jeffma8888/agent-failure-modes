@@ -6,7 +6,7 @@ classes: [false-green, tooling-paths]
 severity: medium
 status: fixed
 topic: false-green/step-failed-but-gate-passed
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0322 - A search helper ended a gather loop at the first file without a match
@@ -42,6 +42,12 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 ## Transferable rule
 
 > In loops, use a tool whose no-match status you control (append a guard) and check that every iteration printed
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A curator's check that each target record is canonical returned an error status because a count search exits non-zero when it finds nothing; the check was redone. Rule here: a count search that finds nothing exits non-zero, so read that as no match.
 
 ## Related
 

@@ -6,7 +6,7 @@ classes: [detector-fail-open, detector-fail-closed, tooling-paths, observability
 severity: high
 status: fixed
 topic: detector-fail-open/wrong-parser-or-pattern
-occurrences: 2
+occurrences: 5
 ---
 
 # INC-0029 - When a check reports missing content, the extractor is the first suspect
@@ -45,9 +45,12 @@ The two counts were 81 against 83; reading the actual label format off disk reve
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 5. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-29 - A plan reviewer's quotation checker missed citations separated from their quotation by prose; a mismatch between the count of quotations found and the count checked stopped the append. Rule restated: assert that a checker covered every item before trusting its pass.
+- 2026-11-29 - A reviewer traced two of the lead's failed probes of the previous round to the extraction or the surface used: a raw file and a separate repository hold the text.
+- 2026-11-29 - An author's parser skips the head element, so a quotation of a page title showed as a miss until it was compared with the raw title element. The author reported it itself.
+- 2026-11-29 - An extractor skipped ids followed by a comma, so the lead counted 41 where the author had 50 and first read the difference as the author's error. Listing both sets showed the author was right, and the lead fetched the other nine.
 
 ## Related
 

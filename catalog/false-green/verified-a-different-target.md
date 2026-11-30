@@ -6,15 +6,16 @@
 
 **Rule:** Verify the exact thing that ships with the canonical gate's own commands: the merged stack, every caller of a changed helper, the full branch range, a revision that holds the fix. A focused run, one branch or one option alone proves only itself; ask what two safe changes combined let a consumer confuse. A test that launches a runner runs it on a probe file, never the whole suite.
 
-12 incidents, 14 occurrences. Ordered by occurrences, then severity, then id.
+12 incidents, 15 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
 ### [INC-0686](../../incidents/INC-0686-a-final-edit-made-a-reported-check-total-stale.md) - A final edit made a reported check total stale
-- occurrences 3, severity low, status mitigated
+- occurrences 4, severity low, status mitigated
 - **Signature:** A check runs on draft wording, and a later revision is reported or validated without rerunning it on the final text.
 - **Rule:** Rerun every reported check after the last edit and report only that run's output; output captured before any later write describes a different artifact, however small the edit.
 - **Recurrences:**
+  - 2026-11-29 - A draft log sentence stated how often a phrase occurs in a body while the same edit added handoff sentences quoting that phrase, so the count was false as it was written; a verifier caught one of two such counts and both were removed.
   - 2026-11-29 - Handoff notes gave byte sizes for three briefs differing from the files on disk by 824 bytes each; listing the files before sending found it. Whether the files were regenerated or the note typed from an earlier listing is not established. Rule: re-measure; read the file in full before sending.
   - 2026-11-29 - In a curation revision, duplicate checks ran on wording that had not been written yet. The curator reported rerunning them on the file after editing.
 

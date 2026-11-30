@@ -6,7 +6,7 @@ classes: [spec-and-scope]
 severity: low
 status: mitigated
 topic: spec-and-scope/claims-outrun-available-evidence
-occurrences: 6
+occurrences: 11
 ---
 
 # INC-0692 - A rewrite of private notes into generic records added five details that the source rows do not contain
@@ -45,13 +45,18 @@ Checked: the curator re-read each record against its row and removed five detail
 
 ## Recurrences
 
-Occurrences: 6. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 11. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-29 - A cross-review found clauses the source rows do not state in every one of a curator's ten records (36 finding rows), after the curator's re-read had asked whether each sentence was plausible given its source row, not whether each clause could be pointed to in it. Point to the clause in the source.
 - 2026-11-29 - A curator's clause check removed four phrases it had inferred.
 - 2026-11-29 - A curator's drafts added details that are not in their sources; the curator found them on its own re-read of each draft against its source before finishing. Rule restated: re-read every drafted sentence against its source.
 - 2026-11-29 - A curator's own support pass removed about eight additions that the sources do not state. Rule restated: check each clause against its source before reporting, not after.
+- 2026-11-29 - A curator's support pass removed a presupposition about why a fetch returned compressed bytes: its source gives the result and the recommended fix, not the fetch configuration. Rule here: a cause the source does not state is not written as a fact.
+- 2026-11-29 - A curator's support pass removed a run name, an actor and two clauses that the source does not state.
+- 2026-11-29 - A curator's support pass removed three unsupported clauses, among them words saying that a rule was adopted where the source only records the rule. Rule here: a rule that a source records is recorded, not adopted, unless the source says it was applied.
+- 2026-11-29 - Five phrases in two draft log entries were corrected against the reviewer's section before writing. One said a heading was dropped; the source said the extraction counted it once and the raw page showed a second hit.
 - 2026-11-29 - In a curation revision, one record had to be reworded because a how-caught cell that lists several checks for several slips does not say which check caught which slip. Self-reported. Rule here: such a cell supports only that the input lists the check.
+- 2026-11-29 - The first draft of a curator's review log said a call ended in a traceback where the source says the status was printed next to a traceback; it was rewritten. The input lists re-reading the log against the quoted words among the curator's own checks.
 
 ## Related
 

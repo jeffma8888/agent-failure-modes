@@ -6,16 +6,36 @@
 
 **Rule:** Pair every negative or absence check with a positive control from the same read and state that must flip it, use one negative per rejection reason, assert the exact error or element rather than any match, and for a reaction assert the target is absent before the action and present after it.
 
-12 incidents, 15 occurrences. Ordered by occurrences, then severity, then id.
+12 incidents, 22 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
 ### [INC-0287](../../incidents/INC-0287-an-oracle-that-matches-a-substring-or-a-loose-boundary-can-b.md) - An oracle that matches a substring or a loose boundary can be satisfied by a decoy
-- occurrences 2, severity medium, status fixed
+- occurrences 6, severity medium, status fixed
 - **Signature:** An assertion passed on a decoy that merely contained the expected text.
 - **Rule:** Prove a claim on the exact element or attribute, and show the oracle rejects a decoy
 - **Recurrences:**
+  - 2026-11-29 - A check for a corrected quotation ran on page text stripped of markup, where a list item and a badge sit adjacent while the markup shows four element types between them; the check failed, and the fault was the check's.
+  - 2026-11-29 - A check locating log parts by their labels hit a mention of a label inside an earlier part. The lead read the failure before sending anything; the final checks passed. Rule restated: match the opening of a part, not its label.
   - 2026-11-29 - A quotation check compared quotations with page text stripped of markup, where a list item and a separate licence badge read as one string; a document carried a quotation joining the two. A reviewer of another model caught it in the markup. Rule: report a cross-element match as a splice.
+  - 2026-11-29 - A substring search for a short word matched inside longer words, so absence searches were redone on whole words. The author reported it itself. Rule recorded: match whole words in an absence search.
+  - 2026-11-29 - In a revision, a curator's supplementary audit misread one finding label until its numeric prefix was anchored. Not stated in the input: what the reading had picked up before the prefix was anchored, or any consequence.
+
+### [INC-0642](../../incidents/INC-0642-a-quote-check-passed-on-the-collector-s-own-annotations-beca.md) - A quote check passed on the collector's own annotations because it only asked whether the text appeared anywhere in the capture file
+- occurrences 4, severity medium, status fixed
+- **Signature:** A claim says the source names something, its supporting quote is in the capture file, and the same words are not on the live page.
+- **Rule:** Keep verbatim captures and collector notes in visibly separate blocks, and grade every quote against the verbatim block only; a match anywhere in a capture file is not a match in the source.
+- **Recurrences:**
+  - 2026-11-29 - A check treated wording proposed for another document as a quotation from a source page. The lead read the false failure before reporting anything; the final checks passed.
+  - 2026-11-29 - A quotation-coverage count mixed a tool diagnostic in quotation marks with quotations from a document. Classify spans by their source before counting them. Not stated in the input: how the mixed count was noticed.
+  - 2026-11-29 - On a dry run, a fact checker loaded the author's own copies as if they were the source pages. Not stated in the input: what exposed it, or whether the check was rerun against the pages.
+
+### [INC-0082](../../incidents/INC-0082-an-absence-check-passed-vacuously-because-the-forbidden-text.md) - An absence check passed vacuously because the forbidden text never matched the real title and the document may never have been read
+- occurrences 2, severity medium, status fixed
+- **Signature:** A test asserts a string occurs zero times in a page, and the count is zero for reasons unrelated to the page content.
+- **Rule:** Every absence assertion needs a positive control from the same read, and matching must be substring-tolerant of the real data shape.
+- **Recurrences:**
+  - 2026-11-29 - A dry-run test that a quotation sits in one text node was written as membership in the list of nodes, which is true only if the node holds nothing else. Not stated in the input: what exposed it, or whether the check was rewritten.
 
 ### [INC-0318](../../incidents/INC-0318-a-path-guard-probed-only-with-nonexistent-paths-could-never.md) - A path guard probed only with nonexistent paths could never fail
 - occurrences 2, severity medium, status fixed
@@ -24,22 +44,10 @@
 - **Recurrences:**
   - 2026-11-29 - A refusal check was planned before the operation it was supposed to reject would exist, so absence could stand in for refusal. The reviewer missed it on the first pass and found it when rechecking negative cases. Check that the operation exists before testing refusal.
 
-### [INC-0642](../../incidents/INC-0642-a-quote-check-passed-on-the-collector-s-own-annotations-beca.md) - A quote check passed on the collector's own annotations because it only asked whether the text appeared anywhere in the capture file
-- occurrences 2, severity medium, status fixed
-- **Signature:** A claim says the source names something, its supporting quote is in the capture file, and the same words are not on the live page.
-- **Rule:** Keep verbatim captures and collector notes in visibly separate blocks, and grade every quote against the verbatim block only; a match anywhere in a capture file is not a match in the source.
-- **Recurrences:**
-  - 2026-11-29 - A quotation-coverage count mixed a tool diagnostic in quotation marks with quotations from a document. Classify spans by their source before counting them. Not stated in the input: how the mixed count was noticed.
-
 ### [INC-0601](../../incidents/INC-0601-a-nested-driver-deleted-node-options-so-a-preload-capture-ne.md) - A nested driver deleted NODE_OPTIONS, so a preload capture never reached the nested harness and a zero counted from copied receipts was not zero
 - occurrences 1, severity high, status mitigated
 - **Signature:** A results file reports an empty denial list while the log lists denials.
 - **Rule:** A capture injected through an inherited environment variable is blind to any child that clears it; count from the log, and treat a zero from copies as unproven until a positive control shows the capture reaches the innermost process.
-
-### [INC-0082](../../incidents/INC-0082-an-absence-check-passed-vacuously-because-the-forbidden-text.md) - An absence check passed vacuously because the forbidden text never matched the real title and the document may never have been read
-- occurrences 1, severity medium, status fixed
-- **Signature:** A test asserts a string occurs zero times in a page, and the count is zero for reasons unrelated to the page content.
-- **Rule:** Every absence assertion needs a positive control from the same read, and matching must be substring-tolerant of the real data shape.
 
 ### [INC-0083](../../incidents/INC-0083-controls-that-fail-in-only-one-direction-a-drop-guard-keyed.md) - Controls that fail in only one direction, a drop guard keyed on a name pattern, and refusal tests satisfied by unrelated connection errors
 - occurrences 1, severity medium, status fixed

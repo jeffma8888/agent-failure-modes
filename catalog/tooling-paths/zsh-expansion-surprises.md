@@ -6,12 +6,12 @@
 
 **Rule:** Assume zsh: brace every variable before a colon (${r}:path), never rely on word splitting of an unquoted variable, iterate arrays with the quoted all-elements form, run bash-only env scripts via bash -c, and confirm each side-effecting send by its own exit status.
 
-7 incidents, 12 occurrences. Ordered by occurrences, then severity, then id.
+7 incidents, 13 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
 ### [INC-0207](../../incidents/INC-0207-three-sends-failed-because-a-packed-string-went-out-as-one-a.md) - Three sends failed because a packed string went out as one argument
-- occurrences 7, severity medium, status fixed
+- occurrences 8, severity medium, status fixed
 - **Signature:** The sends failed with exit 1.
 - **Rule:** Check the exit status of every send, and pass real arguments, not a packed string
 - **Recurrences:**
@@ -20,6 +20,7 @@
   - 2026-11-27 - A shell passed three paths packed into one scalar as one nonexistent path. The pre-commit diff was empty instead of covering the three changed files; its empty summary exposed the argument error.
   - 2026-11-29 - A review loop assumed that a space-delimited scalar would expand to separate words. Missing output files exposed the failure; arrays or explicit arguments were the prescribed replacement.
   - 2026-11-29 - An author's shell loop over an unquoted variable did not split it into words. Self-reported; the input lists the commands' own output among its checks and was recorded from notes of the author's final message, which was not re-read. Rule: in this shell, loop over an array, not an unquoted string.
+  - 2026-11-29 - In a cross-review, a loop over an unquoted list passed all ids as one argument, in the job that reviewed a repeat of that mechanism. The input lists the tool's output among the curator's checks. Not stated in the input: whether the loop was rerun.
   - 2026-11-29 - In an authoring run, a shell loop over pairs did not split words. The input lists empty or unreadable output among the checks and says the slip was caught before any edit used the output. Use an array or a script.
 
 ### [INC-0165](../../incidents/INC-0165-a-shell-variable-followed-by-a-colon-and-a-letter-became-a-h.md) - A shell variable followed by a colon and a letter became a history modifier

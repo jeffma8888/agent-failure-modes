@@ -6,7 +6,7 @@ classes: [tooling-paths, observability]
 severity: low
 status: fixed
 topic: null
-occurrences: 1
+occurrences: 3
 ---
 
 # INC-0081 - Reviewers and QA wrote absolute home paths and notes paths into repository docs, and only the push guard caught them
@@ -42,6 +42,13 @@ Checked: the guard blocked each occurrence before push. Not checked: whether the
 ## Transferable rule
 
 > Tell authors how to cite private material in the brief, and keep the leak scan as a pre-push gate rather than the only control.
+
+## Recurrences
+
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A brief put a path on the writer's machine in a sentence it asked an author to record in a public file. The lead found it by reading, not by a check. A leak scan before the commit would have caught it one job late.
+- 2026-11-29 - A sentence a lead's brief asked an author to record in a public log row held a path on the lead's machine; the author copied it word for word, and none of its verifiers looked for paths. The lead found it by reading. Rule: scan a public file for local paths before reporting, whatever the brief says.
 
 ## Related
 

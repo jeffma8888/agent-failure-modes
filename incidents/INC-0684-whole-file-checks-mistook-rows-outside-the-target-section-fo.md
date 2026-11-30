@@ -6,7 +6,7 @@ classes: [detector-fail-closed, false-green, tooling-paths]
 severity: medium
 status: mitigated
 topic: null
-occurrences: 5
+occurrences: 10
 ---
 
 # INC-0684 - Whole-file checks mistook rows outside the target section for evidence
@@ -45,9 +45,14 @@ The legend, duplicate-key assertion, log table, and independent row tally locate
 
 ## Recurrences
 
-Occurrences: 5. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 10. Repeats of this failure are recorded here instead of as new incidents.
 
+- 2026-11-29 - A brief generator checked a whole review for model names even though the reviewer model appears in its first line. The assertion was moved to the replacement texts consumed by the brief.
+- 2026-11-29 - A brief generator used a fixed character window as a section boundary and found one false hit in the next section. Reading the output and markup caught it; the generator now uses the page headings as boundaries.
 - 2026-11-29 - A check meant for added log lines scanned the whole file. An older entry quoted a matching pattern, so the assertion stopped the script before it wrote anything.
+- 2026-11-29 - A check required a status word on every line citing a page instead of only where the feature was credited. The lead read the failure before reporting anything; the final checks passed.
+- 2026-11-29 - A check that counted a corrected quotation anywhere in the file failed, because the only line still holding it is the new log row that records the words removed, which the lead's own ruling requires to be there.
+- 2026-11-29 - A dry-run lookup searched a whole log for a row id also used in an earlier table. Rule restated: look a row up inside its own table.
 - 2026-11-29 - A review-brief generator used a phrase that matched the document body and a quotation in its review log. The uniqueness assertion stopped the script before it wrote anything; the anchor was then restricted to the start of a line.
 - 2026-11-29 - A whole-file check keyed rows by number, so another table with the same numbers overwrote the target rows in the check. Comparing the assertion with the file showed that the reported change had not occurred.
 - 2026-11-29 - In an authoring run, a log row first wrote the bracketed blocking tag in prose, which would have raised the count of labels in the file from one to two. The input lists a done-check on the label count among the author's checks. Rule here: never write a counted tag in log prose.

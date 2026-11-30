@@ -6,7 +6,7 @@ classes: [observability, spec-and-scope]
 severity: low
 status: open
 topic: observability/missing-or-unverifiable-receipts
-occurrences: 2
+occurrences: 3
 ---
 
 # INC-0705 - A lead's notes recorded a hash without the bytes it covers, and a verified fact without the command that verified it
@@ -45,8 +45,9 @@ Checked: a byte-for-byte comparison with the expected file found them equal, thr
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
 
+- 2026-11-29 - A job's per-page fetch list was not kept, so the next job could not name which pages the earlier one missed and fetched all of them. Rule recorded: keep every job's fetch list.
 - 2026-11-29 - A quotation check ran from an inline script that was not saved, so whether one spliced quotation was among those it tested cannot be shown. Rule: save the check script and its ledger with the fetched pages.
 
 ## Related

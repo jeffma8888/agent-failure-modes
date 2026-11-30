@@ -6,7 +6,7 @@
 
 **Rule:** Treat strings as bytes the tool will interpret: quote heredocs (<<'EOF'), anchor replacements on the whole unique line and diff afterwards, put specific rewrite rules before general ones, strip escape codes and trailing padding before matching, exclude your own command from process searches, and assert the match count.
 
-12 incidents, 12 occurrences. Ordered by occurrences, then severity, then id.
+14 incidents, 16 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -16,6 +16,20 @@
 - **Rule:** Strip terminal escape codes before parsing a report, and keep a zero match assertion so a failed extraction writes nothing
 - **Recurrences:**
   - [INC-0561](../../incidents/INC-0561-a-verifier-matched-plain-text-in-colored-logs-and-stopped.md) - 2026-11-04 - A verifier matched plain text in colored logs and stopped
+
+### [INC-0664](../../incidents/INC-0664-a-text-edit-wrote-literal-escape-sequences-instead-of-the-in.md) - A text edit wrote literal escape sequences instead of the intended characters
+- occurrences 2, severity low, status mitigated
+- **Signature:** An edited document displays backslash escape spellings where line breaks or punctuation were intended.
+- **Rule:** Treat edit arguments as literal text unless decoding is documented; supply the actual intended characters and read the changed file on disk after every edit.
+- **Recurrences:**
+  - 2026-11-29 - In a curation run, a read-back caught a literal escape sequence left in a recurrence note; it was replaced with plain wording. Not stated in the input: how the sequence got into the note. Rule here: read the file back after the last edit.
+
+### [INC-0711](../../incidents/INC-0711-an-anchored-insertion-put-a-script-statement-before-the-defi.md) - An anchored insertion put a script statement before the definition it needed
+- occurrences 2, severity low, status mitigated
+- **Signature:** The first run after an anchored insertion stops on an undefined name in the inserted line.
+- **Rule:** Anchor an insertion to the line it must follow rather than the nearest unique text; run the edited script before relying on it.
+- **Recurrences:**
+  - 2026-11-29 - A merge script inserted repeat entries into two evidence lists by taking the first list end after the id. The build stopped before generation. The lead restored the source and anchored on the repeats key; a new pre-write comparison failed on the first affected record under the old logic.
 
 ### [INC-0024](../../incidents/INC-0024-backtick-command-substitution-in-a-heredoc-corrupts-and-exec.md) - Backtick command substitution in a heredoc corrupts and executes
 - occurrences 1, severity high, status fixed
@@ -47,11 +61,6 @@
 - **Signature:** A driver waits for a text in a log tail, and the text is never printed or is colored.
 - **Rule:** A mutation driver must judge exit codes, not log tails; if text must be matched, strip escapes for matching only.
 
-### [INC-0664](../../incidents/INC-0664-a-text-edit-wrote-literal-escape-sequences-instead-of-the-in.md) - A text edit wrote literal escape sequences instead of the intended characters
-- occurrences 1, severity low, status mitigated
-- **Signature:** An edited document displays backslash escape spellings where line breaks or punctuation were intended.
-- **Rule:** Treat edit arguments as literal text unless decoding is documented; supply the actual intended characters and read the changed file on disk after every edit.
-
 ### [INC-0688](../../incidents/INC-0688-retrying-a-failed-patch-inserted-the-same-guard-a-second-tim.md) - Retrying a failed patch inserted the same guard a second time
 - occurrences 1, severity low, status mitigated
 - **Signature:** A patch reports an error; the same change is retried, and inspection finds two copies of the insertion on disk.
@@ -62,7 +71,12 @@
 - **Signature:** A line scan places an insertion one line after the intended position in a file with a final newline.
 - **Rule:** Split text into lines with the terminators retained; do not count the empty field after a final newline as another line.
 
-### [INC-0711](../../incidents/INC-0711-an-anchored-insertion-put-a-script-statement-before-the-defi.md) - An anchored insertion put a script statement before the definition it needed
-- occurrences 1, severity low, status mitigated
-- **Signature:** The first run after an anchored insertion stops on an undefined name in the inserted line.
-- **Rule:** Anchor an insertion to the line it must follow rather than the nearest unique text; run the edited script before relying on it.
+### [INC-0728](../../incidents/INC-0728-a-page-title-quoted-in-a-table-cell-carried-the-column-separ.md) - A page title quoted in a table cell carried the column separator and split the table row into five cells
+- occurrences 1, severity low, status open
+- **Signature:** A table row holds more cells than the table has columns, and the extra separator comes from a quoted page title inside one cell.
+- **Rule:** After every edit to a table, count the cells of each row against its header, and write a quoted title without the table's column separator.
+
+### [INC-0734](../../incidents/INC-0734-a-brief-generator-cut-quoted-excerpts-in-mid-word-at-a-fixed.md) - A brief generator cut quoted excerpts in mid-word at a fixed character count
+- occurrences 1, severity low, status open
+- **Signature:** A generated brief ends several quotations mid-word after slicing them at a character count.
+- **Rule:** When shortening a quotation for a brief, end the excerpt at a clause boundary rather than slicing at a fixed character count.

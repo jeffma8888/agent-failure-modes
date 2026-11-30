@@ -6,7 +6,7 @@ classes: [detector-fail-open, spec-and-scope]
 severity: low
 status: open
 topic: detector-fail-open/coverage-and-controls-not-proven
-occurrences: 1
+occurrences: 4
 ---
 
 # INC-0718 - A search behind an absence statement covered fewer pages of a section than the site's sitemap lists
@@ -42,6 +42,14 @@ Checked by the lead: the section's pages listed from the sitemap (25), that coun
 ## Transferable rule
 
 > Before saying a product does not document something, take the list of its pages from the site's sitemap or full navigation, not from the links on one page, and state the number of pages searched against the number that exist.
+
+## Recurrences
+
+Occurrences: 4. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A lead's own fetch list took the pages outside the documentation section from a reviewer's wording, three pages plus an index fetched for another finding, where the author's sitemap listing has six; the lead fetched the other two after the report.
+- 2026-11-29 - An earlier audit missed functions that a reviewer found by listing a product's pages from its sitemap; the reviewer reported it among its own learnings.
+- 2026-11-29 - The lead's absence check for a statement over two products took its page list from the sitemap of one, 25 pages, and not the other, 63; a cross-model reviewer listing both products' pages from their sitemaps found that one of the two documents related functions on pages nobody had listed.
 
 ## Related
 

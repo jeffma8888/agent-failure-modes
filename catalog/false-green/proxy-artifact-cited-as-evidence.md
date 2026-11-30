@@ -6,17 +6,21 @@
 
 **Rule:** Cite only evidence that directly establishes the claimed fact: open the artifact and check it holds what it claims (digests, bodies, byte equality, a runtime result), retain it, and copy every id or value verbatim from the output of the call that produced it, after that call has returned.
 
-11 incidents, 13 occurrences. Ordered by occurrences, then severity, then id.
+12 incidents, 18 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
 ### [INC-0658](../../incidents/INC-0658-facts-were-cited-to-a-neighbouring-page-that-does-not-state.md) - Facts were cited to a neighbouring page that does not state them: a general product page, the newest release, a paginated index
-- occurrences 3, severity low, status mitigated
+- occurrences 7, severity low, status mitigated
 - **Signature:** A cited page loads and is about the right subject, but searching it for the claim finds nothing; the statement lives on a sibling page such as an older release note or a per-item page.
 - **Rule:** Cite each fact to the page whose text states it (the release note that contains it, the per-item page, the specific doc), and search that page for the claim before citing; a page merely about the subject, the newest release or an index page is not support.
 - **Recurrences:**
   - 2026-11-25 - A research author stated that a workflow engine deploys as a single node and cited its deployment guide; the guide covers installation mechanisms only and states no topology. Caught by the author's own page check during revision.
   - 2026-11-26 - An author cited audience confidence ratings to a section that discusses those audiences but assigns no ratings; one rating came from another document. The reviewer nearly accepted them because the section covered the topic, then read the cited lines.
+  - 2026-11-29 - A log entry described a page with a phrase that appears on two other cited pages, not on the one named. Reading the failed check against the pages located the phrase.
+  - 2026-11-29 - A log row cites one page for a phrase that two other sources carry; a cross-model reviewer found it in text that earlier review rounds and the lead's checks had passed.
+  - 2026-11-29 - A report said in four lines that registry items install under an experimental toggle, from a sentence about another kind of item; the item's own page gives another install path. The lead found it reading that page; a second job set the two facts side by side and labelled their link an inference.
+  - 2026-11-29 - Two entries cited as corroboration belong to other categories than the one they were cited for, which the author found and recorded on a correction pass.
 
 ### [INC-0228](../../incidents/INC-0228-a-digest-manifest-without-digests-was-cited-as-evidence.md) - A digest manifest without digests was cited as evidence
 - occurrences 1, severity medium, status fixed
@@ -67,3 +71,8 @@
 - occurrences 1, severity low, status open
 - **Signature:** A note makes a result sound like tool output even though a separate comparison produced it.
 - **Rule:** Name the step that produced each reported result, and reread the note against the actual tool output to separate what the tool printed from what you derived independently.
+
+### [INC-0729](../../incidents/INC-0729-half-a-verdict-was-kept-partly-because-another-document-cite.md) - Half a verdict was kept partly because another document cites it, and the replacement offered for it went untested until a correction pass
+- occurrences 1, severity low, status open
+- **Signature:** A sentence is kept, or a proposed replacement set aside, on the ground that another document cites the sentence, and the replacement is not tested against the sources.
+- **Rule:** Never keep a sentence because another document cites it: test the sentence, and any replacement offered for it, against their sources, and when the sentence changes, carry the change to the citing document as a handoff.

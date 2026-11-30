@@ -6,7 +6,7 @@ classes: [spec-and-scope, false-green]
 severity: low
 status: open
 topic: spec-and-scope/claims-outrun-available-evidence
-occurrences: 3
+occurrences: 5
 ---
 
 # INC-0714 - Drafts and citations were written without the reads they depended on
@@ -45,9 +45,11 @@ Checked: the first curator caught the slips on its own re-reads; the second re-r
 
 ## Recurrences
 
-Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 5. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-29 - A curator read one record it had filed against only just before reporting. The input lists a module re-read and a last duplicate check; it does not identify the detecting check or report a consequence. Rule: read the record before filing against it.
+- 2026-11-29 - A verification draft said every quotation result had been read when 16 had not. Checking the sentences against the work exposed the claim; the outstanding results were read before commit.
+- 2026-11-29 - In a cross-review, a curator's ruling on one disposition changed after it read the full page of the alternative record; the rule lines alone pointed the other way. Rule here: read the full page of the alternative record before ruling on a disposition.
 - 2026-11-29 - One source entry was merged into a new record and then split out again when a curator's last duplicate check surfaced an existing record with the same mechanism. Rule: run the duplicate check before deciding a merge.
 
 ## Related

@@ -6,7 +6,7 @@ classes: [false-green, detector-fail-open]
 severity: medium
 status: fixed
 topic: false-green/check-satisfied-by-unrelated-cause
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0082 - An absence check passed vacuously because the forbidden text never matched the real title and the document may never have been read
@@ -42,6 +42,12 @@ Checked in review by reading the seeded title and the assertion. Not checked: ru
 ## Transferable rule
 
 > Every absence assertion needs a positive control from the same read, and matching must be substring-tolerant of the real data shape.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A dry-run test that a quotation sits in one text node was written as membership in the list of nodes, which is true only if the node holds nothing else. Not stated in the input: what exposed it, or whether the check was rewritten.
 
 ## Related
 

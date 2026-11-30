@@ -6,7 +6,7 @@ classes: [delegation, observability]
 severity: medium
 status: fixed
 topic: delegation/guessed-or-stale-id-name-path
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0201 - Two review titles named the wrong reviewer
@@ -42,6 +42,12 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 ## Transferable rule
 
 > Check the attribution line of every report before landing it
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A report named the wrong later job for one of its findings. The input does not say how it was found or what followed from the wrong name.
 
 ## Related
 

@@ -6,7 +6,7 @@ classes: [delegation, false-green]
 severity: medium
 status: mitigated
 topic: delegation/finished-on-disk-no-reply
-occurrences: 5
+occurrences: 8
 ---
 
 # INC-0695 - An author's final message was the unexpanded text of a command meant to print its report; the send confirmation was taken as delivery and the report file deleted
@@ -45,11 +45,14 @@ Checked: the lead read the literal message, looked for the named file and recons
 
 ## Recurrences
 
-Occurrences: 5. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 8. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-29 - A curator's final message arrived as an unexpanded command substitution naming a report file that was never written; its review file was complete. The lead caught it by reading the message's first line and listing the directory.
 - 2026-11-29 - A final report arrived wrapped in literal shell syntax despite a plain-text instruction. The recipient checked its first and last lines and stripped the wrapper; this time the report text itself was complete.
+- 2026-11-29 - A placeholder survived unexpanded in one line of a generated correction brief. Reading the generated brief and the page markup caught it before dispatch, and the generator now asserts that no placeholder remains.
 - 2026-11-29 - A reviewer's final message used a literal shell substitution around a here-document despite a plain-text instruction. The lead saw the wrapper on the first and last lines; the full report was inside, so nothing was lost. The lead now checks both lines of every report for shell syntax.
+- 2026-11-29 - An author's final message arrived as a literal command substitution naming a report file, not as the report. The lead read the report from the file and copied it.
+- 2026-11-29 - An author's final message arrived as an unexpanded command that reads the report file, although the brief asked for typed text. The lead read the file it names and saved a copy on arrival.
 - 2026-11-29 - Three cross-review briefs arrived as literal command substitutions. One teammate asked twice for confirmation; two opened the named file and started. The lead read back the delivered text. Pass brief text as an argument from a script and read back the first delivery in each batch.
 
 ## Related

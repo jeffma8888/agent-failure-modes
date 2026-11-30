@@ -6,7 +6,7 @@ classes: [false-green, checkpoint]
 severity: low
 status: mitigated
 topic: false-green/verified-a-different-target
-occurrences: 3
+occurrences: 4
 ---
 
 # INC-0686 - A final edit made a reported check total stale
@@ -45,8 +45,9 @@ The author disclosed the post-check edit and the lead ran separate checks on the
 
 ## Recurrences
 
-Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 4. Repeats of this failure are recorded here instead of as new incidents.
 
+- 2026-11-29 - A draft log sentence stated how often a phrase occurs in a body while the same edit added handoff sentences quoting that phrase, so the count was false as it was written; a verifier caught one of two such counts and both were removed.
 - 2026-11-29 - Handoff notes gave byte sizes for three briefs differing from the files on disk by 824 bytes each; listing the files before sending found it. Whether the files were regenerated or the note typed from an earlier listing is not established. Rule: re-measure; read the file in full before sending.
 - 2026-11-29 - In a curation revision, duplicate checks ran on wording that had not been written yet. The curator reported rerunning them on the file after editing.
 

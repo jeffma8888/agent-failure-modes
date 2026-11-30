@@ -6,7 +6,7 @@
 
 **Rule:** Before issuing an order, read it against the executor's tool rules and permission ceiling and the guards or digest pins of every command and file it names; a ruling never overrides those rules, a shared service restart belongs to its owner, and the rules you write for teammates bind your own shell too.
 
-10 incidents, 11 occurrences. Ordered by occurrences, then severity, then id.
+11 incidents, 12 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -61,3 +61,8 @@
 - occurrences 1, severity low, status open
 - **Signature:** A handoff includes a forbidden status word inside a quotation.
 - **Rule:** Scan the handoff for forbidden words after every edit, including words inside quotations.
+
+### [INC-0726](../../incidents/INC-0726-a-reviewer-could-not-establish-write-authority-for-the-appen.md) - A reviewer could not establish write authority for the append its brief asked for, and left its finished section in a scratch file
+- occurrences 1, severity low, status open
+- **Signature:** A reviewer reports in its first lines that it could not establish write authority for an append its brief asked for, and its finished output exists only in a scratch file.
+- **Rule:** When a brief asks a teammate to append to a file, say in so many words that it may write that file; a teammate that cannot write it says so in its first lines and leaves its complete, checked output in a scratch file.

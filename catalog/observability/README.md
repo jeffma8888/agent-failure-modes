@@ -8,7 +8,7 @@ The signal you trust hides the truth: an outcome flag masks a chronically over-b
 
 **You are probably here if:** Logs, timing, counts or status look reassuring, but the underlying run, evidence or reported chronology cannot be verified.
 
-47 incidents filed here (68 occurrences); 61 more filed elsewhere are also tagged observability.
+47 incidents filed here (76 occurrences); 62 more filed elsewhere are also tagged observability.
 
 ## Topics
 
@@ -16,8 +16,8 @@ n = occurrences: incidents filed in the topic plus their repeats.
 
 | Topic | Go here if | n | Link |
 |---|---|---|---|
-| Missing evidence keeps findings unverified | You cannot verify a finding from inspectable evidence of the actual run, and repeated inspection still leaves the same questions open. | 29 | [missing-or-unverifiable-receipts](missing-or-unverifiable-receipts.md) |
-| Timestamp labels disagree with the actual clock | A ruling, brief or receipt has a time ahead of the clock, a guessed label or a quoted clock value no call returned. | 17 | [clock-labels-without-clock-evidence](clock-labels-without-clock-evidence.md) |
+| Missing evidence keeps findings unverified | You cannot verify a finding from inspectable evidence of the actual run, and repeated inspection still leaves the same questions open. | 36 | [missing-or-unverifiable-receipts](missing-or-unverifiable-receipts.md) |
+| Timestamp labels disagree with the actual clock | A ruling, brief or receipt has a time ahead of the clock, a guessed label or a quoted clock value no call returned. | 18 | [clock-labels-without-clock-evidence](clock-labels-without-clock-evidence.md) |
 | A reassuring signal contradicts the underlying evidence | The reported result looks settled, but inspecting the actual target does not support what the signal or summary claims. | 15 | [misleading-metrics-and-status](misleading-metrics-and-status.md) |
 
 ## Class-level incidents
@@ -46,13 +46,13 @@ Filed in this class but in none of its topics.
 
 ## Also tagged observability
 
-61 incidents filed under another home class also carry this class. Listed by the node where they live:
+62 incidents filed under another home class also carry this class. Listed by the node where they live:
 
+- [delegation/finished-on-disk-no-reply](../delegation/finished-on-disk-no-reply.md): INC-0091, INC-0128, INC-0317, INC-0733
 - [delegation/guessed-or-stale-id-name-path](../delegation/guessed-or-stale-id-name-path.md): INC-0201, INC-0206, INC-0263, INC-0722
 - [false-green/green-but-cases-never-ran](../false-green/green-but-cases-never-ran.md): INC-0239, INC-0253, INC-0266, INC-0283
 - [ipc-and-env](../ipc-and-env/README.md): INC-0049, INC-0059, INC-0068, INC-0325
 - [concurrency](../concurrency/README.md): INC-0048, INC-0554, INC-0558
-- [delegation/finished-on-disk-no-reply](../delegation/finished-on-disk-no-reply.md): INC-0091, INC-0128, INC-0317
 - [detector-fail-open/coverage-and-controls-not-proven](../detector-fail-open/coverage-and-controls-not-proven.md): INC-0037, INC-0140, INC-0292
 - [detector-fail-open/wrong-parser-or-pattern](../detector-fail-open/wrong-parser-or-pattern.md): INC-0019, INC-0029, INC-0077
 - [false-green/count-or-total-computed-wrong](../false-green/count-or-total-computed-wrong.md): INC-0252, INC-0259, INC-0310

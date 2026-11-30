@@ -6,7 +6,7 @@ classes: [false-green, spec-and-scope]
 severity: medium
 status: fixed
 topic: false-green/check-satisfied-by-unrelated-cause
-occurrences: 2
+occurrences: 6
 ---
 
 # INC-0287 - An oracle that matches a substring or a loose boundary can be satisfied by a decoy
@@ -45,9 +45,13 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 6. Repeats of this failure are recorded here instead of as new incidents.
 
+- 2026-11-29 - A check for a corrected quotation ran on page text stripped of markup, where a list item and a badge sit adjacent while the markup shows four element types between them; the check failed, and the fault was the check's.
+- 2026-11-29 - A check locating log parts by their labels hit a mention of a label inside an earlier part. The lead read the failure before sending anything; the final checks passed. Rule restated: match the opening of a part, not its label.
 - 2026-11-29 - A quotation check compared quotations with page text stripped of markup, where a list item and a separate licence badge read as one string; a document carried a quotation joining the two. A reviewer of another model caught it in the markup. Rule: report a cross-element match as a splice.
+- 2026-11-29 - A substring search for a short word matched inside longer words, so absence searches were redone on whole words. The author reported it itself. Rule recorded: match whole words in an absence search.
+- 2026-11-29 - In a revision, a curator's supplementary audit misread one finding label until its numeric prefix was anchored. Not stated in the input: what the reading had picked up before the prefix was anchored, or any consequence.
 
 ## Related
 

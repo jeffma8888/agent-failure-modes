@@ -6,9 +6,16 @@
 
 **Rule:** Take each step's verdict from its own status and output: set pipefail or capture status on the next line, stop a chain at the first failure, gate on step records not a wrapper's exit, fail a clean-pass control on error text, never chain a required write after a diagnostic and check the file exists, re-read a dependent write's precondition before it, and prove a failing child turns the gate red.
 
-12 incidents, 12 occurrences. Ordered by occurrences, then severity, then id.
+12 incidents, 13 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
+
+### [INC-0322](../../incidents/INC-0322-a-search-helper-ended-a-gather-loop-at-the-first-file-withou.md) - A search helper ended a gather loop at the first file without a match
+- occurrences 2, severity medium, status fixed
+- **Signature:** A loop printed results for some inputs and silently skipped the rest.
+- **Rule:** In loops, use a tool whose no-match status you control (append a guard) and check that every iteration printed
+- **Recurrences:**
+  - 2026-11-29 - A curator's check that each target record is canonical returned an error status because a count search exits non-zero when it finds nothing; the check was redone. Rule here: a count search that finds nothing exits non-zero, so read that as no match.
 
 ### [INC-0490](../../incidents/INC-0490-a-wrapper-exited-zero-while-a-step-record-said-the-step-fail.md) - A wrapper exited zero while a step record said the step failed
 - occurrences 2, severity medium, status mitigated
@@ -26,11 +33,6 @@
 - occurrences 1, severity medium, status fixed
 - **Signature:** A write skipped by a failed diagnostic left every later check green.
 - **Rule:** Never chain a write after a diagnostic with &&; assert the written file exists before trusting later checks
-
-### [INC-0322](../../incidents/INC-0322-a-search-helper-ended-a-gather-loop-at-the-first-file-withou.md) - A search helper ended a gather loop at the first file without a match
-- occurrences 1, severity medium, status fixed
-- **Signature:** A loop printed results for some inputs and silently skipped the rest.
-- **Rule:** In loops, use a tool whose no-match status you control (append a guard) and check that every iteration printed
 
 ### [INC-0347](../../incidents/INC-0347-a-final-print-in-a-wrapper-replaced-the-command-s-failure-wi.md) - A final print in a wrapper replaced the command's failure with success
 - occurrences 1, severity medium, status fixed

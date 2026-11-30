@@ -6,7 +6,7 @@ classes: [false-green, spec-and-scope]
 severity: medium
 status: fixed
 topic: false-green/check-satisfied-by-unrelated-cause
-occurrences: 2
+occurrences: 4
 ---
 
 # INC-0642 - A quote check passed on the collector's own annotations because it only asked whether the text appeared anywhere in the capture file
@@ -45,9 +45,11 @@ Checked: the page was re-fetched and the claims compared with its wording. Not c
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 4. Repeats of this failure are recorded here instead of as new incidents.
 
+- 2026-11-29 - A check treated wording proposed for another document as a quotation from a source page. The lead read the false failure before reporting anything; the final checks passed.
 - 2026-11-29 - A quotation-coverage count mixed a tool diagnostic in quotation marks with quotations from a document. Classify spans by their source before counting them. Not stated in the input: how the mixed count was noticed.
+- 2026-11-29 - On a dry run, a fact checker loaded the author's own copies as if they were the source pages. Not stated in the input: what exposed it, or whether the check was rerun against the pages.
 
 ## Related
 

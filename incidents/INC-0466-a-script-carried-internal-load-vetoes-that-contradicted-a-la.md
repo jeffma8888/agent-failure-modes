@@ -6,7 +6,7 @@ classes: [spec-and-scope]
 severity: low
 status: fixed
 topic: spec-and-scope/fix-misses-related-consumers
-occurrences: 1
+occurrences: 3
 ---
 
 # INC-0466 - A script carried internal load vetoes that contradicted a later decision, and the script bytes were immutable
@@ -42,6 +42,13 @@ Checked by the lead. Not checked: whether the new rule prevents recurrence.
 ## Transferable rule
 
 > When a ruling changes a gate, list every script that encodes the old gate before the ruling is relied on
+
+## Recurrences
+
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A correction check demanded retention of the word preceding a corrected title. The lead read the failure before reporting anything, and the final checks passed. Rule restated: a check derived from a finding is rewritten when a ruling changes what the finding asks.
+- 2026-11-29 - A correction check rejected a date the current ruling required. The lead read the failure before sending any finding; the final checks passed. Rule restated: a check derived from a finding is rewritten when a ruling changes what the finding asks.
 
 ## Related
 

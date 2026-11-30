@@ -6,7 +6,7 @@ classes: [detector-fail-closed, spec-and-scope]
 severity: low
 status: fixed
 topic: null
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0052 - A hygiene rule written against surface syntax rejects valid cases; enforce the property at the boundary where it happens
@@ -42,6 +42,12 @@ The author re-read each rule against the features it must permit and found both 
 ## Transferable rule
 
 > Enforce a property where it happens (the network boundary), not by banning the syntax that usually precedes it. Before adopting a hygiene rule, run it against the features the project must test and ask what valid input it would reject.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A correction checker banned bare addresses in a handoff line. The addresses were valid and needed because the receiving document uses different source references. The failure was read before any defect was reported.
 
 ## Related
 

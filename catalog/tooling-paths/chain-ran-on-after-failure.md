@@ -6,18 +6,19 @@
 
 **Rule:** Validate every precondition before the first write, join dependent steps with && (never ; or a pipe into a formatter), print each step's exit status, put external and destructive writes last, split the chain at every approval boundary, and dry-run the WHOLE script on scratch copies.
 
-9 incidents, 15 occurrences. Ordered by occurrences, then severity, then id.
+9 incidents, 16 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
 ### [INC-0357](../../incidents/INC-0357-a-landing-helper-piped-a-guarded-commit-into-a-formatter-so.md) - A landing helper piped a guarded commit into a formatter, so the guard's failure did not stop the cleanup
-- occurrences 5, severity low, status fixed
+- occurrences 6, severity low, status fixed
 - **Signature:** A scrub guard failed, yet the helper went on to delete the source file because the pipeline reported the formatter's zero status.
 - **Rule:** Never pipe a gating command into a formatter in a chain whose later steps destroy the input; check the gate's own exit status
 - **Recurrences:**
   - [INC-0480](../../incidents/INC-0480-a-push-gate-that-piped-the-test-run-into-a-trimming-command.md) - 2026-11-02 - A push gate that piped the test run into a trimming command would have pushed even if the tests had failed
   - [INC-0623](../../incidents/INC-0623-a-helper-piped-to-tail-and-followed-by-ran-the-next-step-alt.md) - 2026-11-04 - A helper piped to tail and followed by && ran the next step although the helper failed, because a pipeline's status is its last command's
   - 2026-11-29 - A merge check labelled a pipeline's last-stage exit status as the search status. Reading the empty output exposed the discrepancy; use the result or status of the stage that matters.
+  - 2026-11-29 - A vendor-word search was piped through a line limiter, whose exit status was printed as the search status. The lead reran the search and reported its own status.
   - 2026-11-29 - After a piped validator call, the printed zero came from the line filter, not from the validator that produced the traceback. The lead read the traceback and reran without the pipe. Capture the validator output and its own status separately.
 
 ### [INC-0051](../../incidents/INC-0051-a-fallible-edit-script-followed-by-a-semicolon-let-the-commi.md) - A fallible edit script followed by a semicolon let the commit run on a partial result
