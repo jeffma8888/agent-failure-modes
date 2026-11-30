@@ -6,9 +6,16 @@
 
 **Rule:** Pair every negative or absence check with a positive control from the same read and state that must flip it, use one negative per rejection reason, assert the exact error or element rather than any match, and for a reaction assert the target is absent before the action and present after it.
 
-12 incidents, 14 occurrences. Ordered by occurrences, then severity, then id.
+12 incidents, 15 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
+
+### [INC-0287](../../incidents/INC-0287-an-oracle-that-matches-a-substring-or-a-loose-boundary-can-b.md) - An oracle that matches a substring or a loose boundary can be satisfied by a decoy
+- occurrences 2, severity medium, status fixed
+- **Signature:** An assertion passed on a decoy that merely contained the expected text.
+- **Rule:** Prove a claim on the exact element or attribute, and show the oracle rejects a decoy
+- **Recurrences:**
+  - 2026-11-29 - A quotation check compared quotations with page text stripped of markup, where a list item and a separate licence badge read as one string; a document carried a quotation joining the two. A reviewer of another model caught it in the markup. Rule: report a cross-element match as a splice.
 
 ### [INC-0318](../../incidents/INC-0318-a-path-guard-probed-only-with-nonexistent-paths-could-never.md) - A path guard probed only with nonexistent paths could never fail
 - occurrences 2, severity medium, status fixed
@@ -53,11 +60,6 @@
 - occurrences 1, severity medium, status fixed
 - **Signature:** The forbidden token was gone and the duty remained.
 - **Rule:** Check each named duty and its follow-through lines; a negative grep alone proves nothing
-
-### [INC-0287](../../incidents/INC-0287-an-oracle-that-matches-a-substring-or-a-loose-boundary-can-b.md) - An oracle that matches a substring or a loose boundary can be satisfied by a decoy
-- occurrences 1, severity medium, status fixed
-- **Signature:** An assertion passed on a decoy that merely contained the expected text.
-- **Rule:** Prove a claim on the exact element or attribute, and show the oracle rejects a decoy
 
 ### [INC-0058](../../incidents/INC-0058-a-broad-exception-handler-hid-the-difference-between-not-fou.md) - A broad exception handler hid the difference between 'not found' and 'unknown name'
 - occurrences 1, severity low, status fixed

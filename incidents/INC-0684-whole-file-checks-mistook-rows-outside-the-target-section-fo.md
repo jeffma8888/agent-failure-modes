@@ -6,7 +6,7 @@ classes: [detector-fail-closed, false-green, tooling-paths]
 severity: medium
 status: mitigated
 topic: null
-occurrences: 3
+occurrences: 5
 ---
 
 # INC-0684 - Whole-file checks mistook rows outside the target section for evidence
@@ -45,10 +45,12 @@ The legend, duplicate-key assertion, log table, and independent row tally locate
 
 ## Recurrences
 
-Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 5. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-29 - A check meant for added log lines scanned the whole file. An older entry quoted a matching pattern, so the assertion stopped the script before it wrote anything.
+- 2026-11-29 - A review-brief generator used a phrase that matched the document body and a quotation in its review log. The uniqueness assertion stopped the script before it wrote anything; the anchor was then restricted to the start of a line.
 - 2026-11-29 - A whole-file check keyed rows by number, so another table with the same numbers overwrote the target rows in the check. Comparing the assertion with the file showed that the reported change had not occurred.
+- 2026-11-29 - In an authoring run, a log row first wrote the bracketed blocking tag in prose, which would have raised the count of labels in the file from one to two. The input lists a done-check on the label count among the author's checks. Rule here: never write a counted tag in log prose.
 
 ## Related
 

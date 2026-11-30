@@ -6,20 +6,24 @@
 
 **Rule:** Check all requirements together on explicit units and edge cases before signing, including dependency contracts, hard size limits, producer-consumer compatibility, and final-step rounding.
 
-16 incidents, 24 occurrences. Ordered by occurrences, then severity, then id.
+16 incidents, 28 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
 ### [INC-0127](../../incidents/INC-0127-a-document-already-at-its-hard-size-cap-had-no-room-for-the.md) - A document already at its hard size cap had no room for the next transcription, so the cap was met only after editing
-- occurrences 6, severity medium, status fixed
+- occurrences 10, severity medium, status fixed
 - **Signature:** An edit is made first and the size cap is discovered afterward.
 - **Rule:** Plan against a hard cap before the edit, not after.
 - **Recurrences:**
   - 2026-11-26 - A design document's first five sections used 69 KB of a 70 KB cap before the tail sections existed, forcing about 6 KB of trims over 70 exact-match edits; the skeleton had no per-section byte budget. A template check left to the end also found six sections missing a required table.
   - 2026-11-27 - A set of thirteen revisions consumed about 5,500 of the 5,548 bytes remaining under a document cap. Repeated byte counts showed that prose had to be trimmed five times during the work instead of budgeting trims first.
   - 2026-11-27 - Three sections exceeded byte allowances set in a capped document outline. A fill helper exposed the overruns; the follow-up rule required measuring each completed section against its allowance.
+  - 2026-11-29 - A candidate status line for a byte-capped notes file was 25 bytes over the cap; the assertion before the write stopped it. The input marks it as a repeat of two earlier cases.
   - 2026-11-29 - A new status line for a byte-capped document was written without measuring it against the cap first. A budget assertion placed before the first write stopped the script, 11 bytes over; one retry. Rule: measure any text bound for a capped document before writing it.
   - 2026-11-29 - A status line for a byte-capped notes file was again written without measuring it first. The budget assertion stopped the script 13 bytes over the cap before any write; one retry. The assert-before-first-write rule held; measure capped text before writing it.
+  - 2026-11-29 - For the third time, a status line for a byte-capped notes file was drafted without measuring it. It looked shorter but was two bytes over; the assertion before the first write stopped it, and the retry measured first. Rule: print the size against the cap in a first pass and write only in a second.
+  - 2026-11-29 - In a cross-review, two drafted notes measured over a 300-character limit, at 316 and 321. The input lists the curator's own measuring among its checks. Rule: measure a note when writing it.
+  - 2026-11-29 - One of a curator's recurrence notes was 304 characters against a limit of 300. The input lists the validator among the curator's checks, without saying which slip it exposed. Rule: measure a note's length when writing it.
 
 ### [INC-0650](../../incidents/INC-0650-an-options-comparison-applied-the-same-hard-constraint-at-di.md) - An options comparison applied the same hard constraint at different severities
 - occurrences 4, severity medium, status fixed

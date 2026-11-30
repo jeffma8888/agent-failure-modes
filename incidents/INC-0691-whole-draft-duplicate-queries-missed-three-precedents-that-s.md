@@ -6,7 +6,7 @@ classes: [detector-fail-open]
 severity: low
 status: mitigated
 topic: detector-fail-open/coverage-and-controls-not-proven
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0691 - Whole-draft duplicate queries missed three precedents that shorter symptom queries and bounded reads found
@@ -42,6 +42,12 @@ Checked: short symptom queries and bounded catalog reads found the three direct 
 ## Transferable rule
 
 > Search for duplicates once per mechanism using short symptom wording rather than the whole draft, and read the plausible catalog matches before deciding that no precedent exists.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A curator's whole-phrase duplicate searches returned off-topic candidates, and short symptom searches found the neighbouring records. Rule restated: search duplicates by short symptom phrases as well as by the whole title.
 
 ## Related
 

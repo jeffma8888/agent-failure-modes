@@ -6,16 +6,17 @@
 
 **Rule:** Give the sandbox only what it can check statically. Discriminators: cd only to a literal absolute path; probe code from a file inside the scratch tree, never a regex literal on the command line; scope searches to tracked files in your own tree; list every binary a profile must exec, setuid ones included; prove a path-alias fix with the default spelling and no workaround.
 
-6 incidents, 6 occurrences. Ordered by occurrences, then severity, then id.
+6 incidents, 7 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
 ### [INC-0249](../../incidents/INC-0249-a-cd-to-a-path-in-a-variable-was-refused-by-the-sandbox.md) - A cd to a path in a variable was refused by the sandbox
-- occurrences 2, severity medium, status fixed
+- occurrences 3, severity medium, status fixed
 - **Signature:** The command was refused although the path was allowed.
 - **Rule:** Use literal paths for cd in a sandbox
 - **Recurrences:**
   - [INC-0607](../../incidents/INC-0607-a-sandboxed-shell-refused-a-directory-change-whose-target-wa.md) - 2026-11-04 - A sandboxed shell refused a directory change whose target was held in a variable
+  - 2026-11-29 - In a curation revision, the curator reported a refusal on a directory change whose target was held in a variable inside a subshell.
 
 ### [INC-0094](../../incidents/INC-0094-macos-sandbox-exec-refused-to-exec-a-setuid-binary-so-a-sand.md) - macOS sandbox-exec refused to exec a setuid binary, so a sandboxed acceptance profile failed on the process-introspection tool
 - occurrences 1, severity medium, status fixed

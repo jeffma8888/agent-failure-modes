@@ -6,22 +6,25 @@
 
 **Rule:** Obtain inspectable evidence from a bounded diagnostic on the actual product instead of repeating inconclusive static reviews; preserve complete item-level logs and failure channels outside scratch state, verify launch artifacts and bound required reads so summaries never substitute for evidence.
 
-15 incidents, 25 occurrences. Ordered by occurrences, then severity, then id.
+15 incidents, 29 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
 ### [INC-0666](../../incidents/INC-0666-a-reviewer-began-grading-from-partial-reads-a-file-view-clip.md) - A reviewer began grading from partial reads: a file view clipped in the middle and a criterion read only up to its waiver clause
-- occurrences 9, severity low, status mitigated
+- occurrences 12, severity low, status mitigated
 - **Signature:** A file view shows an omission marker in the middle, or a grade is written for a criterion or section before its last clause and the requirement it cites have been read.
 - **Rule:** Never grade from a partial read: if a view shows an omission marker or fewer bytes than the file holds, re-read in ranges until it is whole; read each criterion to its last clause, and open every requirement a section claims to satisfy, before writing a verdict on it.
 - **Recurrences:**
   - 2026-11-27 - A loop's output was clipped by one line; a marker said it was showing 30 of 31 lines, and the curator caught it from the marker. Rule restated: re-run any command whose output shows a clip marker.
   - 2026-11-27 - A review began from a full-file view that omitted text. Truncation markers exposed the gap; the follow-up rule required re-reading in ranges before relying on the view.
+  - 2026-11-29 - A curator's filtered command output had to be read from the raw log in ranges. Rule restated: read long output from the full log, not the filtered view.
   - 2026-11-29 - A curator's first view of a review stopped at line 60 of 186 on a size limit, and a help listing was first read through a line cap. The input names the tool's truncation markers as a way the slips in that run were caught, without saying which slips. Read long files in ranges.
   - 2026-11-29 - A duplicate check was again piped through a line limit that cut each ranked result after two or three candidates; the missing candidates showed it. One record was judged from the visible part of a page an output filter had clipped. Do not cap a ranked check below the candidates you must read.
   - 2026-11-29 - A reviewer fed a tool result that the display had clipped to a JSON decoder, which failed on the incomplete payload. The parse error exposed it; the follow-up rule was to request only the fields needed so the whole response fits.
   - 2026-11-29 - A reviewer's first search of a thread's history again returned a clipped copy of a brief. Not stated in the input: how the clipping was noticed, or any consequence.
   - 2026-11-29 - A reviewer's first search of a thread's history returned a clipped copy of a brief. The exact wording was recovered from the stored transcript; the follow-up rule treats a brief recovered from search as clipped until its last line is seen.
+  - 2026-11-29 - In a cross-review, a combined page read returned an omission marker and was reopened in ranges. The input lists the marker among the curator's own checks.
+  - 2026-11-29 - In a curation revision, one comparison was piped through a line cap and lost output. Self-reported. Rule here: do not pipe a comparison through a line cap.
   - 2026-11-29 - Reviewing another module, a curator ran one search that lost its middle output to the output filter. Not stated in the input: whether any verdict used the clipped output.
 
 ### [INC-0041](../../incidents/INC-0041-a-verifier-that-lived-and-answered-can-still-deliver-an-unus.md) - A verifier that lived and answered can still deliver an unusable verdict
@@ -44,6 +47,13 @@
 - **Rule:** When a static closure packet does not converge in three rounds, replace it by running the thing on current code and diagnosing the receipts
 - **Recurrences:**
   - [INC-0488](../../incidents/INC-0488-static-review-rounds-on-a-test-harness-left-the-same-finding.md) - 2026-11-02 - Static review rounds on a test harness left the same findings open
+
+### [INC-0705](../../incidents/INC-0705-a-lead-s-notes-recorded-a-hash-without-the-bytes-it-covers-a.md) - A lead's notes recorded a hash without the bytes it covers, and a verified fact without the command that verified it
+- occurrences 2, severity low, status open
+- **Signature:** A note gives a hash without the exact bytes it covers or the command that printed it, or says a fact was checked without saying how, and a later attempt to repeat the check does not match or cannot be made.
+- **Rule:** Write beside every hash the exact bytes it covers and the command that printed it, and beside every verified fact the command that verified it; where both files exist, verify by comparing them, since a hash in notes is a pointer, not the oracle.
+- **Recurrences:**
+  - 2026-11-29 - A quotation check ran from an inline script that was not saved, so whether one spliced quotation was among those it tested cannot be shown. Rule: save the check script and its ledger with the fetched pages.
 
 ### [INC-0036](../../incidents/INC-0036-a-relaunch-that-bypasses-the-canonical-launcher-runs-healthy.md) - A relaunch that bypasses the canonical launcher runs healthy but unobservable, and the diagnostic inverts
 - occurrences 1, severity medium, status fixed
@@ -89,8 +99,3 @@
 - occurrences 1, severity low, status mitigated
 - **Signature:** An instruction requires reading a range of a file whose size exceeds what the reader tool returns.
 - **Rule:** Do not require a read whose size exceeds what the reader tool returns; name the exact sections to read, and treat an unnamed old section as outside the compliance check.
-
-### [INC-0705](../../incidents/INC-0705-a-lead-s-notes-recorded-a-hash-without-the-bytes-it-covers-a.md) - A lead's notes recorded a hash without the bytes it covers, and a verified fact without the command that verified it
-- occurrences 1, severity low, status open
-- **Signature:** A note gives a hash without the exact bytes it covers or the command that printed it, or says a fact was checked without saying how, and a later attempt to repeat the check does not match or cannot be made.
-- **Rule:** Write beside every hash the exact bytes it covers and the command that printed it, and beside every verified fact the command that verified it; where both files exist, verify by comparing them, since a hash in notes is a pointer, not the oracle.

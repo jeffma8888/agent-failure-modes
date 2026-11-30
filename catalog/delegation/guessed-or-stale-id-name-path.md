@@ -6,7 +6,7 @@
 
 **Rule:** Write coordination records from the source and keep them where they survive. Discriminators: put ids, names and paths in messages only after reading them from git output, the live roster or main; refresh the roster at each phase change; put content others need in files, not messages; before cleaning a worktree, triage untracked items against main and keep what nothing supersedes.
 
-6 incidents, 6 occurrences. Ordered by occurrences, then severity, then id.
+7 incidents, 7 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -39,3 +39,8 @@
 - occurrences 1, severity low, status mitigated
 - **Signature:** A brief names a path in a worktree and the file later lives only on main.
 - **Rule:** In a brief, name the path on main, or land the file first; a path in another tree stops being valid when the file lands.
+
+### [INC-0722](../../incidents/INC-0722-a-search-of-three-teammate-threads-returned-only-older-messa.md) - A search of three teammate threads returned only older messages, so three log entries rest on the lead's notes
+- occurrences 1, severity low, status open
+- **Signature:** A log entry about a teammate's run rests on the lead's notes after a search of the teammate's thread for the latest final message returns only older messages.
+- **Rule:** Copy a teammate's learnings section into a file when its message arrives; do not write it from memory later.

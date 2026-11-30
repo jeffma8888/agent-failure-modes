@@ -6,7 +6,7 @@ classes: [delegation, observability]
 severity: medium
 status: fixed
 topic: delegation/finished-on-disk-no-reply
-occurrences: 6
+occurrences: 7
 ---
 
 # INC-0128 - Finished work sat for hours because replies never arrived, the clock was misread and worktrees were not swept
@@ -45,13 +45,14 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 
 ## Recurrences
 
-Occurrences: 6. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 7. Repeats of this failure are recorded here instead of as new incidents.
 
 - [INC-0317](./INC-0317-finished-teammates-sat-unnoticed-because-their-completion-re.md) - 2026-11-01 - Finished teammates sat unnoticed because their completion replies never arrived
 - [INC-0416](./INC-0416-ten-teammate-threads-showed-state-paused-with-complete-outpu.md) - 2026-11-02 - Ten teammate threads showed state paused with complete outputs on disk and no reply message
 - [INC-0451](./INC-0451-the-lead-missed-eight-teammate-replies-with-no-compaction-an.md) - 2026-11-02 - The lead missed eight teammate replies with no compaction and saw them only through thread activity
 - [INC-0573](./INC-0573-teammate-replies-stopped-reaching-the-lead-for-about-25-minu.md) - 2026-11-04 - Teammate replies stopped reaching the lead for about 25 minutes while their files landed on disk
 - [INC-0630](./INC-0630-a-lead-ended-its-turn-waiting-for-a-reviewer-s-completion-me.md) - 2026-11-07 - A lead ended its turn waiting for a reviewer's completion message while the reviewer's finished files were already on disk, and nothing moved for days
+- 2026-11-29 - A teammate finished a review and wrote its final message in its own thread, but nothing reached the lead. The file had been complete and unchanged for about half an hour when the lead checked its modification time, read its end and searched the thread. The delivery cause was not established.
 
 ## Related
 

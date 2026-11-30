@@ -6,7 +6,7 @@ classes: [spec-and-scope]
 severity: low
 status: mitigated
 topic: spec-and-scope/claims-outrun-available-evidence
-occurrences: 3
+occurrences: 6
 ---
 
 # INC-0692 - A rewrite of private notes into generic records added five details that the source rows do not contain
@@ -45,10 +45,13 @@ Checked: the curator re-read each record against its row and removed five detail
 
 ## Recurrences
 
-Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 6. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-29 - A cross-review found clauses the source rows do not state in every one of a curator's ten records (36 finding rows), after the curator's re-read had asked whether each sentence was plausible given its source row, not whether each clause could be pointed to in it. Point to the clause in the source.
+- 2026-11-29 - A curator's clause check removed four phrases it had inferred.
 - 2026-11-29 - A curator's drafts added details that are not in their sources; the curator found them on its own re-read of each draft against its source before finishing. Rule restated: re-read every drafted sentence against its source.
+- 2026-11-29 - A curator's own support pass removed about eight additions that the sources do not state. Rule restated: check each clause against its source before reporting, not after.
+- 2026-11-29 - In a curation revision, one record had to be reworded because a how-caught cell that lists several checks for several slips does not say which check caught which slip. Self-reported. Rule here: such a cell supports only that the input lists the check.
 
 ## Related
 

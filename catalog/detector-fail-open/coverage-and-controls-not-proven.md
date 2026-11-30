@@ -6,16 +6,24 @@
 
 **Rule:** Prove intended checker scope with explicit baseline, collected-target and per-observation evidence plus known-bad and known-good controls; require known events to be observed, distinguish empty results from failed collection and scan the full publishable range before accepting silence.
 
-11 incidents, 12 occurrences. Ordered by occurrences, then severity, then id.
+12 incidents, 15 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
 ### [INC-0675](../../incidents/INC-0675-a-leak-scanner-reported-clean-after-an-option-was-mistaken-f.md) - A leak scanner reported clean after an option was mistaken for a nonexistent scan root
-- occurrences 2, severity medium, status fixed
+- occurrences 3, severity medium, status fixed
 - **Signature:** A scanner exits zero and reports clean for a nonexistent root after examining zero files and loading zero private rules.
 - **Rule:** Reject unknown flags, nonexistent scan roots and zero-file scans; report the examined file count and loaded rule count before accepting a clean safety gate.
 - **Recurrences:**
   - 2026-11-27 - A pre-commit scan reported no hits after reading an empty diff even though three paths had changed. The preceding diff summary exposed the zero coverage; the follow-up rule required an input count before trusting a clean scan.
+  - 2026-11-29 - Given file names that do not exist, a lead's quotation checker printed a note for each missing file and continued, and reported three quotations as not found. Rule restated: a missing input stops a checker; it does not print a note and continue.
+
+### [INC-0691](../../incidents/INC-0691-whole-draft-duplicate-queries-missed-three-precedents-that-s.md) - Whole-draft duplicate queries missed three precedents that shorter symptom queries and bounded reads found
+- occurrences 2, severity low, status mitigated
+- **Signature:** Whole-draft duplicate queries produce noisy hits; short queries about the mechanism and targeted catalog reads identify closer precedents.
+- **Rule:** Search for duplicates once per mechanism using short symptom wording rather than the whole draft, and read the plausible catalog matches before deciding that no precedent exists.
+- **Recurrences:**
+  - 2026-11-29 - A curator's whole-phrase duplicate searches returned off-topic candidates, and short symptom searches found the neighbouring records. Rule restated: search duplicates by short symptom phrases as well as by the whole title.
 
 ### [INC-0596](../../incidents/INC-0596-an-observer-recorded-zero-denied-connects-while-it-also-miss.md) - An observer recorded zero denied connects while it also missed the server's database connect, so zero denied proved nothing
 - occurrences 1, severity high, status mitigated
@@ -62,7 +70,7 @@
 - **Signature:** The final tree passes a leak scan, and a scan of every commit of the range does not.
 - **Rule:** Scan every commit of a range, not only the final tree, before merging anything that will be pushed; a scrub in a later commit does not clean history.
 
-### [INC-0691](../../incidents/INC-0691-whole-draft-duplicate-queries-missed-three-precedents-that-s.md) - Whole-draft duplicate queries missed three precedents that shorter symptom queries and bounded reads found
-- occurrences 1, severity low, status mitigated
-- **Signature:** Whole-draft duplicate queries produce noisy hits; short queries about the mechanism and targeted catalog reads identify closer precedents.
-- **Rule:** Search for duplicates once per mechanism using short symptom wording rather than the whole draft, and read the plausible catalog matches before deciding that no precedent exists.
+### [INC-0718](../../incidents/INC-0718-a-search-behind-an-absence-statement-covered-fewer-pages-of.md) - A search behind an absence statement covered fewer pages of a section than the site's sitemap lists
+- occurrences 1, severity low, status open
+- **Signature:** An absence statement names the pages it searched, and the site's sitemap or full navigation lists more pages in that section than the statement searched.
+- **Rule:** Before saying a product does not document something, take the list of its pages from the site's sitemap or full navigation, not from the links on one page, and state the number of pages searched against the number that exist.

@@ -6,7 +6,7 @@ classes: [detector-fail-closed]
 severity: low
 status: mitigated
 topic: null
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0552 - The walker helper produced two provisional mismatches of its own, which it traced and corrected append-only before any defect was filed
@@ -42,6 +42,12 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 ## Transferable rule
 
 > Trace a provisional mismatch to its expectation before filing a defect, and correct it append-only with evidence.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A lead's quotation checker reported a citation as on another page: it looked for the source number within 160 characters before the quotation, and the sentence was longer. The input lists reading each non-plain match before accepting it. Rule restated: read every non-match before reporting a defect.
 
 ## Related
 

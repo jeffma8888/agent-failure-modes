@@ -6,7 +6,7 @@ classes: [false-green, spec-and-scope]
 severity: medium
 status: fixed
 topic: false-green/check-satisfied-by-unrelated-cause
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0287 - An oracle that matches a substring or a loose boundary can be satisfied by a decoy
@@ -42,6 +42,12 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 ## Transferable rule
 
 > Prove a claim on the exact element or attribute, and show the oracle rejects a decoy
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A quotation check compared quotations with page text stripped of markup, where a list item and a separate licence badge read as one string; a document carried a quotation joining the two. A reviewer of another model caught it in the markup. Rule: report a cross-element match as a splice.
 
 ## Related
 

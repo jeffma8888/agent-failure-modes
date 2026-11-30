@@ -6,7 +6,7 @@ classes: [detector-fail-open, false-green, tooling-paths]
 severity: medium
 status: fixed
 topic: detector-fail-open/coverage-and-controls-not-proven
-occurrences: 2
+occurrences: 3
 ---
 
 # INC-0675 - A leak scanner reported clean after an option was mistaken for a nonexistent scan root
@@ -45,9 +45,10 @@ Reported: the positional-root rerun on 2026-11-19 caught the invocation error, a
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-27 - A pre-commit scan reported no hits after reading an empty diff even though three paths had changed. The preceding diff summary exposed the zero coverage; the follow-up rule required an input count before trusting a clean scan.
+- 2026-11-29 - Given file names that do not exist, a lead's quotation checker printed a note for each missing file and continued, and reported three quotations as not found. Rule restated: a missing input stops a checker; it does not print a note and continue.
 
 ## Provenance
 

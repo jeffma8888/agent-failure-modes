@@ -6,7 +6,7 @@ classes: [spec-and-scope, identity-and-keying]
 severity: low
 status: mitigated
 topic: spec-and-scope/claims-outrun-available-evidence
-occurrences: 2
+occurrences: 3
 ---
 
 # INC-0676 - Topic grouping was mistaken for evidence that neighbouring incidents were repeats
@@ -45,8 +45,9 @@ Reported check: independent cross-model review reduced one group from nine propo
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
 
+- 2026-11-29 - In a cross-review, a curator compared three modules and found two wrong links in its own: a foreground deadline filed as a clipped read and an uncomputed figure filed as a summary from expectation. Neither canonical rule would have prevented its case.
 - 2026-11-29 - Reviewing another module, a curator nearly decided two verdicts on a shared root cause alone, before testing whether the existing record's rule is one the new case's author could have followed. Caught on the curator's own re-reads.
 
 ## Provenance

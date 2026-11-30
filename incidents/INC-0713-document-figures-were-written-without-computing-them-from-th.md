@@ -6,7 +6,7 @@ classes: [spec-and-scope, false-green]
 severity: low
 status: mitigated
 topic: spec-and-scope/records-drift-or-lose-provenance
-occurrences: 1
+occurrences: 4
 ---
 
 # INC-0713 - Document figures were written without computing them from the underlying source at the time of writing
@@ -42,6 +42,14 @@ Checked: the lead recomputed from the file before sending one brief and while wr
 ## Transferable rule
 
 > Compute every reported count, line number, or delta from the underlying file or exact strings before writing it; in a generated brief, insert values computed by the script that writes it.
+
+## Recurrences
+
+Occurrences: 4. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A cross-review brief typed eleven from a list; the count was nine fields and two notes with typographic quotes. The script comparison caught the fourth typed figure before sending. The generator now computes it; send no figure the script did not print.
+- 2026-11-29 - A lead reported a spot check as 17 quotations on 10 pages to the maintainer, in a brief and in notes; the script lists 16 on 9, printed no total, and the lines were counted by eye. Next brief: a typed 33 on 21 became the computed 32 on 20. Rule: a report copies the script's printed total.
+- 2026-11-29 - Three figures typed into a brief template were replaced by computed ones before the brief was sent; the input counts this as the sixth time a figure was typed first, and lists writing the brief generator among its checks.
 
 ## Related
 

@@ -8,7 +8,7 @@ The planned scope, contract or claim does not match what the work can actually d
 
 **You are probably here if:** Work cannot run, lands in the wrong place or proves less than claimed; check conflicting requirements, missing prerequisites, wrong scope or unchecked callers.
 
-139 incidents filed here (167 occurrences); 68 more filed elsewhere are also tagged spec-and-scope.
+141 incidents filed here (185 occurrences); 69 more filed elsewhere are also tagged spec-and-scope.
 
 ## Topics
 
@@ -16,11 +16,11 @@ n = occurrences: incidents filed in the topic plus their repeats.
 
 | Topic | Go here if | n | Link |
 |---|---|---|---|
-| Claims or instructions say more than the evidence supports | A question is already answered, a diagnosis is only conditional, a value has no source, or a landing summary claims more work than the author delivered. | 35 | [claims-outrun-available-evidence](claims-outrun-available-evidence.md) |
-| A cited baseline, count, line, or digest no longer matches its source | A baseline, count, citation, finding, or ruling no longer matches its source; moved or signed bytes differ, or review re-reads unchanged ranges and misses the actual delta. | 24 | [records-drift-or-lose-provenance](records-drift-or-lose-provenance.md) |
-| Requirements, units, or hard limits cannot hold together | A duration exceeds its cap, a count has no unit, a complete identity cannot fit the transport, or a validator rejects a value its producer must emit. | 24 | [requirements-and-limits-collide](requirements-and-limits-collide.md) |
+| Claims or instructions say more than the evidence supports | A question is already answered, a diagnosis is only conditional, a value has no source, or a landing summary claims more work than the author delivered. | 44 | [claims-outrun-available-evidence](claims-outrun-available-evidence.md) |
+| A cited baseline, count, line, or digest no longer matches its source | A baseline, count, citation, finding, or ruling no longer matches its source; moved or signed bytes differ, or review re-reads unchanged ranges and misses the actual delta. | 28 | [records-drift-or-lose-provenance](records-drift-or-lose-provenance.md) |
+| Requirements, units, or hard limits cannot hold together | A duration exceeds its cap, a count has no unit, a complete identity cannot fit the transport, or a validator rejects a value its producer must emit. | 28 | [requirements-and-limits-collide](requirements-and-limits-collide.md) |
 | Green tests omit or misstate required behavior | A named parameter is untested, moved files vanish from a run, coverage summarizes a tier, an oracle pins the wrong detail, or static gates miss a unit regression. | 16 | [tests-do-not-prove-the-contract](tests-do-not-prove-the-contract.md) |
-| Work lands under the wrong owner, path, or write boundary | A task needs unowned files, a brief forbids a required output, a file is never collected, tools disagree on ownership, or a rule covers a whole commit instead of its affected files. | 15 | [wrong-owner-path-or-scope](wrong-owner-path-or-scope.md) |
+| Work lands under the wrong owner, path, or write boundary | A task needs unowned files, a brief forbids a required output, a file is never collected, tools disagree on ownership, or a rule covers a whole commit instead of its affected files. | 16 | [wrong-owner-path-or-scope](wrong-owner-path-or-scope.md) |
 | Framework behavior contradicts the design or test | The framework transforms input before a check, swallows a refusal, adds unexpected defaults, makes an undeclared request, or loses behavior when a component is replaced. | 14 | [framework-contract-assumptions](framework-contract-assumptions.md) |
 | Instructions fail a gate or omit the required operation | A gate cannot pass after its preceding step, a required command or parameter is unavailable, a tool exceeds promised effects, a runner cannot reach a check, or cleanup only seeds and leaves old rows. | 13 | [instructions-tools-cannot-follow](instructions-tools-cannot-follow.md) |
 | A planned step cannot run because its prerequisite is missing | A row needs data, types, a callable seam, a component, or approval that arrives later; pressure grows to invent a stub or weaken the contract. | 13 | [missing-or-late-prerequisites](missing-or-late-prerequisites.md) |
@@ -42,7 +42,7 @@ Filed in this class but in none of its topics.
 
 ## Also tagged spec-and-scope
 
-68 incidents filed under another home class also carry this class. Listed by the node where they live:
+69 incidents filed under another home class also carry this class. Listed by the node where they live:
 
 - [delegation/brief-or-plan-left-a-gap](../delegation/brief-or-plan-left-a-gap.md): INC-0087, INC-0098, INC-0135, INC-0331, INC-0678
 - [false-green/oracle-or-claim-written-from-memory](../false-green/oracle-or-claim-written-from-memory.md): INC-0057, INC-0061, INC-0234, INC-0694
@@ -64,6 +64,7 @@ Filed in this class but in none of its topics.
 - [tooling-paths/valid-alone-fails-in-host](../tooling-paths/valid-alone-fails-in-host.md): INC-0090, INC-0171
 - [delegation/order-collides-with-rule-or-guard](../delegation/order-collides-with-rule-or-guard.md): INC-0716
 - [delegation/reviewer-not-independent-or-free](../delegation/reviewer-not-independent-or-free.md): INC-0337
+- [detector-fail-open/coverage-and-controls-not-proven](../detector-fail-open/coverage-and-controls-not-proven.md): INC-0718
 - [false-green/count-or-total-computed-wrong](../false-green/count-or-total-computed-wrong.md): INC-0323
 - [false-green/mutation-witness-proves-less](../false-green/mutation-witness-proves-less.md): INC-0336
 - [false-green/verified-a-different-target](../false-green/verified-a-different-target.md): INC-0035

@@ -6,7 +6,7 @@ classes: [concurrency, spec-and-scope]
 severity: low
 status: open
 topic: null
-occurrences: 2
+occurrences: 3
 ---
 
 # INC-0700 - A parallel batch issued later reads before either of two ordered briefs could govern them
@@ -45,9 +45,10 @@ Checked: the curator reported the parallel block and stated order. Not reported:
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-29 - A curator read ordered briefs in parallel, so one could not inform the next. The input reports a draft-to-source re-read for the run, but does not say how the ordering slip was noticed or report an incorrect read that followed.
+- 2026-11-29 - In a curator's run, the call that created the output file shared a block with a read of the brief. Not stated in the input: which check showed it, or any consequence.
 
 ## Related
 

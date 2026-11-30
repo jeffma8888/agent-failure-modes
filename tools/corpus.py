@@ -1906,6 +1906,7 @@ _BATCH19: list[dict] = [
         "related": ["INC-0056", "INC-0055", 'INC-0367'],
         "recurrences": [
             {"date": "2026-11-26", "note": "A reviewer first measured an assumed documentation-subdirectory path, though the intended document lived at repository root. Discover the actual file location before reading or measuring it instead of inferring a conventional layout."},
+            {"date": "2026-11-29", "note": "A lead's quotation checker reported three quotations of the project's own documents as not found because two of five file names had been typed from memory and do not exist; the names were then read from the folder. Rule restated: take file names from a listing."},
         ],
     },
     {
@@ -2873,6 +2874,10 @@ _BATCH20: list[dict] = [
             {"date": "2026-11-27", "note": "A set of thirteen revisions consumed about 5,500 of the 5,548 bytes remaining under a document cap. Repeated byte counts showed that prose had to be trimmed five times during the work instead of budgeting trims first."},
             {"date": "2026-11-29", "note": "A new status line for a byte-capped document was written without measuring it against the cap first. A budget assertion placed before the first write stopped the script, 11 bytes over; one retry. Rule: measure any text bound for a capped document before writing it."},
             {"date": "2026-11-29", "note": "A status line for a byte-capped notes file was again written without measuring it first. The budget assertion stopped the script 13 bytes over the cap before any write; one retry. The assert-before-first-write rule held; measure capped text before writing it."},
+            {"date": "2026-11-29", "note": "For the third time, a status line for a byte-capped notes file was drafted without measuring it. It looked shorter but was two bytes over; the assertion before the first write stopped it, and the retry measured first. Rule: print the size against the cap in a first pass and write only in a second."},
+            {"date": "2026-11-29", "note": "A candidate status line for a byte-capped notes file was 25 bytes over the cap; the assertion before the write stopped it. The input marks it as a repeat of two earlier cases."},
+            {"date": "2026-11-29", "note": "One of a curator's recurrence notes was 304 characters against a limit of 300. The input lists the validator among the curator's checks, without saying which slip it exposed. Rule: measure a note's length when writing it."},
+            {"date": "2026-11-29", "note": "In a cross-review, two drafted notes measured over a 300-character limit, at 316 and 321. The input lists the curator's own measuring among its checks. Rule: measure a note when writing it."},
         ],
     },
     {
@@ -2892,6 +2897,9 @@ _BATCH20: list[dict] = [
         "verification": "Checked by the person who reported it. Not checked: whether the new rule prevents recurrence.",
         "rule": 'Sweep the disk and read a real clock before trusting replies.',
         "related": ['INC-0091', 'INC-0350', 'INC-0373', 'INC-0379'],
+        "recurrences": [
+            {"date": "2026-11-29", "note": "A teammate finished a review and wrote its final message in its own thread, but nothing reached the lead. The file had been complete and unchanged for about half an hour when the lead checked its modification time, read its end and searched the thread. The delivery cause was not established."},
+        ],
     },
     {
         "id": "INC-0129",
@@ -4315,6 +4323,8 @@ _BATCH20: list[dict] = [
             {"date": "2026-11-12", "note": "While bisecting launch flags for a hung app, a set of flags held in one unquoted variable was passed to env under zsh, which does not word-split it, so every variant ran with the same single malformed argument and the bisect could not tell the variants apart."},
             {"date": "2026-11-27", "note": "A shell passed three paths packed into one scalar as one nonexistent path. The pre-commit diff was empty instead of covering the three changed files; its empty summary exposed the argument error."},
             {"date": "2026-11-29", "note": "A review loop assumed that a space-delimited scalar would expand to separate words. Missing output files exposed the failure; arrays or explicit arguments were the prescribed replacement."},
+            {"date": "2026-11-29", "note": "An author's shell loop over an unquoted variable did not split it into words. Self-reported; the input lists the commands' own output among its checks and was recorded from notes of the author's final message, which was not re-read. Rule: in this shell, loop over an array, not an unquoted string."},
+            {"date": "2026-11-29", "note": "In an authoring run, a shell loop over pairs did not split words. The input lists empty or unreadable output among the checks and says the slip was caught before any edit used the output. Use an array or a script."},
         ],
     },
     {
@@ -4408,6 +4418,7 @@ _BATCH20: list[dict] = [
         "related": ['INC-0165'],
         "recurrences": [
             {"date": "2026-11-29", "note": "A review command tried to write a relative scratch path after changing directories. The resolved destination was outside the intended workspace and the write was refused."},
+            {"date": "2026-11-29", "note": "In a curation run, a file-view call resolved a relative path from the workspace root; the input lists the tool's error among the checks. Rule here: use absolute paths with file tools."},
         ],
     },
     {
@@ -5076,6 +5087,9 @@ _BATCH20: list[dict] = [
         "verification": "Checked by the person who reported it. Not checked: whether the new rule prevents recurrence.",
         "rule": 'Use literal paths for cd in a sandbox',
         "related": ['INC-0212', 'INC-0369', 'INC-0370'],
+        "recurrences": [
+            {"date": "2026-11-29", "note": "In a curation revision, the curator reported a refusal on a directory change whose target was held in a variable inside a subshell."},
+        ],
     },
     {
         "id": "INC-0250",
@@ -5771,6 +5785,9 @@ _BATCH20: list[dict] = [
         "verification": "Checked by the person who reported it. Not checked: whether the new rule prevents recurrence.",
         "rule": 'Prove a claim on the exact element or attribute, and show the oracle rejects a decoy',
         "related": ['INC-0176', 'INC-0236'],
+        "recurrences": [
+            {"date": "2026-11-29", "note": "A quotation check compared quotations with page text stripped of markup, where a list item and a separate licence badge read as one string; a document carried a quotation joining the two. A reviewer of another model caught it in the markup. Rule: report a cross-element match as a splice."},
+        ],
     },
     {
         "id": "INC-0288",
@@ -7037,6 +7054,7 @@ _BATCH20: list[dict] = [
         "related": ['INC-0347', 'INC-0280', 'INC-0162', 'INC-0254', 'INC-0362', 'INC-0364'],
         "recurrences": [
             {"date": "2026-11-29", "note": "A merge check labelled a pipeline's last-stage exit status as the search status. Reading the empty output exposed the discrepancy; use the result or status of the stage that matters."},
+            {"date": "2026-11-29", "note": "After a piped validator call, the printed zero came from the line filter, not from the validator that produced the traceback. The lead read the traceback and reran without the pipe. Capture the validator output and its own status separately."},
         ],
     },
     {
@@ -8039,6 +8057,9 @@ _BATCH20: list[dict] = [
         "verification": "Checked by the lead. Not checked: whether the new rule prevents recurrence.",
         "rule": "A signed record cites only rulings that exist, or says the item is to be ruled",
         "related": ['INC-0390', 'INC-0376'],
+        "recurrences": [
+            {"date": "2026-11-29", "note": "In a cross-review, verdict entries were written before the findings they point to, so for a while one cell promised a wording change that had not been identified. Rule: write a pointer only when its target exists."},
+        ],
     },
     {
         "id": "INC-0414",
@@ -10546,6 +10567,9 @@ _BATCH20: list[dict] = [
         "verification": "Checked by the person who reported it. Not checked: whether the new rule prevents recurrence.",
         "rule": 'Trace a provisional mismatch to its expectation before filing a defect, and correct it append-only with evidence.',
         "related": ['INC-0547'],
+        "recurrences": [
+            {"date": "2026-11-29", "note": "A lead's quotation checker reported a citation as on another page: it looked for the source number within 160 characters before the quotation, and the sentence was longer. The input lists reading each non-plain match before accepting it. Rule restated: read every non-match before reporting a defect."},
+        ],
     },
     {
         "id": "INC-0553",
@@ -12468,6 +12492,9 @@ _BATCH20: list[dict] = [
         "verification": "Checked: the author's citation audit covered all 73 cited sources and the corrected links load. Not checked: whether quotes in earlier, already-closed documents still match their pages. Corrected 2026-11-29: this record first also counted two vendor quotes as no longer on their pages. A later review found one phrase on its page, and the other had been wording from the draft under review that a reviewer quoted in order to dispute it, so that claim was removed; the false absence claim is INC-0701.",
         "rule": "Fetch every URL before you cite it or hand it to anyone, and copy it from the page that loaded; quote only text from a fetch made in the revision that cites it. A remembered or reconstructed route is a guess, and so is wording from an earlier visit.",
         "related": ["INC-0206", "INC-0642", "INC-0701"],
+        "recurrences": [
+            {"date": "2026-11-29", "note": "A provider count quoted from a vendor page in the previous draft was no longer on the page when fetched again. Self-reported; taken from notes of the author's final message, which was not re-read. Rule restated: fetch again every page a changed line cites; remove or re-source a figure gone from it."},
+        ],
     },
     {
         "id": "INC-0658",
@@ -12644,6 +12671,9 @@ _BATCH20: list[dict] = [
             {"date": "2026-11-29", "note": "A curator's first view of a review stopped at line 60 of 186 on a size limit, and a help listing was first read through a line cap. The input names the tool's truncation markers as a way the slips in that run were caught, without saying which slips. Read long files in ranges."},
             {"date": "2026-11-29", "note": "A reviewer's first search of a thread's history again returned a clipped copy of a brief. Not stated in the input: how the clipping was noticed, or any consequence."},
             {"date": "2026-11-29", "note": "Reviewing another module, a curator ran one search that lost its middle output to the output filter. Not stated in the input: whether any verdict used the clipped output."},
+            {"date": "2026-11-29", "note": "In a curation revision, one comparison was piped through a line cap and lost output. Self-reported. Rule here: do not pipe a comparison through a line cap."},
+            {"date": "2026-11-29", "note": "A curator's filtered command output had to be read from the raw log in ranges. Rule restated: read long output from the full log, not the filtered view."},
+            {"date": "2026-11-29", "note": "In a cross-review, a combined page read returned an omission marker and was reopened in ranges. The input lists the marker among the curator's own checks."},
         ],
     },
     {
@@ -12755,6 +12785,9 @@ _BATCH20: list[dict] = [
         "verification": "Checked: the scan exits non-zero on a planted hit and on a missing file, zero on a clean file, and the amended commit passes the guard. Not checked: whether the guard's own patterns cover every identifier form a teammate might write.",
         "rule": "Make every pre-commit scrub load the leak guard's own pattern source, run it before staging and fail closed when it cannot load; fix a leak found in an unpushed head by amending that head alone, never by a later commit.",
         "related": ["INC-0081", "INC-0504", "INC-0364", "INC-0224"],
+        "recurrences": [
+            {"date": "2026-11-29", "note": "A curation module carried typographic apostrophes in nine fields and two notes, which the brief's search does not look for; the input lists the lead's script among the checks. Rule here: put the typographic-quote check in the curator's validator, not only in the lead's combine step."},
+        ],
     },
     {
         "id": "INC-0673",
@@ -12816,6 +12849,7 @@ _BATCH20: list[dict] = [
         ],
         "recurrences": [
             {"date": "2026-11-27", "note": "A pre-commit scan reported no hits after reading an empty diff even though three paths had changed. The preceding diff summary exposed the zero coverage; the follow-up rule required an input count before trusting a clean scan."},
+            {"date": "2026-11-29", "note": "Given file names that do not exist, a lead's quotation checker printed a note for each missing file and continued, and reported three quotations as not found. Rule restated: a missing input stops a checker; it does not print a note and continue."},
         ],
     },
     {
@@ -12840,6 +12874,7 @@ _BATCH20: list[dict] = [
         ],
         "recurrences": [
             {"date": "2026-11-29", "note": "Reviewing another module, a curator nearly decided two verdicts on a shared root cause alone, before testing whether the existing record's rule is one the new case's author could have followed. Caught on the curator's own re-reads."},
+            {"date": "2026-11-29", "note": "In a cross-review, a curator compared three modules and found two wrong links in its own: a foreground deadline filed as a clipped read and an uncomputed figure filed as a summary from expectation. Neither canonical rule would have prevented its case."},
         ],
     },
     {
@@ -12994,6 +13029,8 @@ _BATCH20: list[dict] = [
         "recurrences": [
             {"date": "2026-11-29", "note": "A whole-file check keyed rows by number, so another table with the same numbers overwrote the target rows in the check. Comparing the assertion with the file showed that the reported change had not occurred."},
             {"date": "2026-11-29", "note": "A check meant for added log lines scanned the whole file. An older entry quoted a matching pattern, so the assertion stopped the script before it wrote anything."},
+            {"date": "2026-11-29", "note": "In an authoring run, a log row first wrote the bracketed blocking tag in prose, which would have raised the count of labels in the file from one to two. The input lists a done-check on the label count among the author's checks. Rule here: never write a counted tag in log prose."},
+            {"date": "2026-11-29", "note": "A review-brief generator used a phrase that matched the document body and a quotation in its review log. The uniqueness assertion stopped the script before it wrote anything; the anchor was then restricted to the start of a line."},
         ],
     },
     {
@@ -13034,6 +13071,10 @@ _BATCH20: list[dict] = [
         "verification": "The author disclosed the post-check edit and the lead ran separate checks on the final file. The later duplicate search on the final wording found a closer record. Neither account reports a subsequent run following the corrected timing.",
         "rule": "Rerun every reported check after the last edit and report only that run's output; output captured before any later write describes a different artifact, however small the edit.",
         "related": ["INC-0284", "INC-0254"],
+        "recurrences": [
+            {"date": "2026-11-29", "note": "Handoff notes gave byte sizes for three briefs differing from the files on disk by 824 bytes each; listing the files before sending found it. Whether the files were regenerated or the note typed from an earlier listing is not established. Rule: re-measure; read the file in full before sending."},
+            {"date": "2026-11-29", "note": "In a curation revision, duplicate checks ran on wording that had not been written yet. The curator reported rerunning them on the file after editing."},
+        ],
     },
     {
         "id": "INC-0687",
@@ -13127,6 +13168,9 @@ _BATCH20: list[dict] = [
         "verification": "Checked: short symptom queries and bounded catalog reads found the three direct precedents missed by the whole-draft queries. Not reported: whether other drafts were tested with both approaches.",
         "rule": "Search for duplicates once per mechanism using short symptom wording rather than the whole draft, and read the plausible catalog matches before deciding that no precedent exists.",
         "related": ["INC-0676"],
+        "recurrences": [
+            {"date": "2026-11-29", "note": "A curator's whole-phrase duplicate searches returned off-topic candidates, and short symptom searches found the neighbouring records. Rule restated: search duplicates by short symptom phrases as well as by the whole title."},
+        ],
     },
     {
         "id": "INC-0692",
@@ -13148,6 +13192,9 @@ _BATCH20: list[dict] = [
         "recurrences": [
             {"date": "2026-11-29", "note": "A cross-review found clauses the source rows do not state in every one of a curator's ten records (36 finding rows), after the curator's re-read had asked whether each sentence was plausible given its source row, not whether each clause could be pointed to in it. Point to the clause in the source."},
             {"date": "2026-11-29", "note": "A curator's drafts added details that are not in their sources; the curator found them on its own re-read of each draft against its source before finishing. Rule restated: re-read every drafted sentence against its source."},
+            {"date": "2026-11-29", "note": "In a curation revision, one record had to be reworded because a how-caught cell that lists several checks for several slips does not say which check caught which slip. Self-reported. Rule here: such a cell supports only that the input lists the check."},
+            {"date": "2026-11-29", "note": "A curator's own support pass removed about eight additions that the sources do not state. Rule restated: check each clause against its source before reporting, not after."},
+            {"date": "2026-11-29", "note": "A curator's clause check removed four phrases it had inferred."},
         ],
     },
     {
@@ -13187,6 +13234,9 @@ _BATCH20: list[dict] = [
         "recurrences": [
             {"date": "2026-11-29", "note": "A curator checked each of a reviewer's replacement texts against its source row: applied as written, they would have dropped six facts the rows state, so six became third texts. A replacement that removes an unsupported sentence can also remove a supported one."},
             {"date": "2026-11-29", "note": "A curator tested a reviewer's replacement texts by asking whether each clause could be pointed to in its source, and found six that dropped a stated fact or added an unstated one, and one more addition in a field no finding covered. Apply the support test to a reviewer's replacement text as well."},
+            {"date": "2026-11-29", "note": "A reviewer's suggested fix, three dated bullets on ownership, would have repeated facts the document already states; the author pointed to the existing bullets and put the choice to the reviewer. Self-reported. Rule: before applying a suggested addition, search the document for its facts."},
+            {"date": "2026-11-29", "note": "A cross-reviewer nearly asked to rewrite two fields. Re-reading the source showed that it supports their mapping of three checks to three faults, and that the rewrite would drop a stated fact. Rule: check a finding against its source in both directions before writing it."},
+            {"date": "2026-11-29", "note": "A field set that a curator in a cross-review proposed for a merged record called a plan author's revision run a review. The input names the lead, reading the proposed text against the source's who cell. Rule: text proposed for a record names each run as its source does."},
         ],
     },
     {
@@ -13210,6 +13260,7 @@ _BATCH20: list[dict] = [
             {"date": "2026-11-29", "note": "A final report arrived wrapped in literal shell syntax despite a plain-text instruction. The recipient checked its first and last lines and stripped the wrapper; this time the report text itself was complete."},
             {"date": "2026-11-29", "note": "A reviewer's final message used a literal shell substitution around a here-document despite a plain-text instruction. The lead saw the wrapper on the first and last lines; the full report was inside, so nothing was lost. The lead now checks both lines of every report for shell syntax."},
             {"date": "2026-11-29", "note": "A curator's final message arrived as an unexpanded command substitution naming a report file that was never written; its review file was complete. The lead caught it by reading the message's first line and listing the directory."},
+            {"date": "2026-11-29", "note": "Three cross-review briefs arrived as literal command substitutions. One teammate asked twice for confirmation; two opened the named file and started. The lead read back the delivered text. Pass brief text as an argument from a script and read back the first delivery in each batch."},
         ],
     },
     {
@@ -13301,6 +13352,7 @@ _BATCH20: list[dict] = [
         "related": ["INC-0048", "INC-0634"],
         "recurrences": [
             {"date": "2026-11-29", "note": "A curator read ordered briefs in parallel, so one could not inform the next. The input reports a draft-to-source re-read for the run, but does not say how the ordering slip was noticed or report an incorrect read that followed."},
+            {"date": "2026-11-29", "note": "In a curator's run, the call that created the output file shared a block with a read of the brief. Not stated in the input: which check showed it, or any consequence."},
         ],
     },
     {
@@ -13322,6 +13374,7 @@ _BATCH20: list[dict] = [
         "related": ["INC-0082", "INC-0658", "INC-0657"],
         "recurrences": [
             {"date": "2026-11-29", "note": "A spot-check reported three phrases missing from a source page fetched with a 50 KB cap. The fetched size prompted a full fetch, which found all three before anything was written."},
+            {"date": "2026-11-29", "note": "A third-round review said two cited pages lack a word and a sentence the document attributes to them; the author's fetch and the lead's full fetch (146 KB, 261 KB) found both. How the review read the pages is not recorded. Rule: state tool and bytes received; verify a premise before a fix."},
         ],
     },
     {
@@ -13395,6 +13448,9 @@ _BATCH20: list[dict] = [
         "verification": "Checked: a byte-for-byte comparison with the expected file found them equal, three candidate byte ranges were hashed, and five local stores and listings were tried for the model check. Not stated in the input: whether the model check was later repeated by another means.",
         "rule": "Write beside every hash the exact bytes it covers and the command that printed it, and beside every verified fact the command that verified it; where both files exist, verify by comparing them, since a hash in notes is a pointer, not the oracle.",
         "related": ["INC-0699", "INC-0381", "INC-0510"],
+        "recurrences": [
+            {"date": "2026-11-29", "note": "A quotation check ran from an inline script that was not saved, so whether one spliced quotation was among those it tested cannot be shown. Rule: save the check script and its ledger with the fetched pages."},
+        ],
     },
     {
         "id": "INC-0706",
@@ -13484,6 +13540,9 @@ _BATCH20: list[dict] = [
         "verification": "The missing tail exposed the incomplete first output, and the two read-only checks finished in the background. The cross-review records two promotions. The curation run records a re-read of the drafts against their sources, but not how the time-limit cut was detected. The input does not say whether an explicit-timeout retry was tested or whether any draft or verdict used unfinished output.",
         "rule": "Set an explicit foreground timeout on a call that may run long, and check that the command has finished before using its output; if the task continues in the background, wait for completion.",
         "related": ["INC-0666", "INC-0590", "INC-0469"],
+        "recurrences": [
+            {"date": "2026-11-29", "note": "A duplicate-check batch in a curation run moved to the background despite a 35-second deadline. The curator waited for the completion notice before using its rankings."},
+        ],
     },
     {
         "id": "INC-0711",
@@ -13536,6 +13595,11 @@ _BATCH20: list[dict] = [
         "verification": "Checked: the lead recomputed from the file before sending one brief and while writing the next brief generator; the byte delta, once computed, was +9, not the +10 written. The input lists a pre-append assertion among the checks of the review that wrote the delta and does not say which slip it exposed. Not stated in the input: whether the earlier brief with the typed line number had already been sent, whether other figures were recomputed, whether the written byte delta was corrected, or whether the rule held in later runs.",
         "rule": "Compute every reported count, line number, or delta from the underlying file or exact strings before writing it; in a generated brief, insert values computed by the script that writes it.",
         "related": ["INC-0626", "INC-0198", "INC-0070", "INC-0709", "INC-0704"],
+        "recurrences": [
+            {"date": "2026-11-29", "note": "A lead reported a spot check as 17 quotations on 10 pages to the maintainer, in a brief and in notes; the script lists 16 on 9, printed no total, and the lines were counted by eye. Next brief: a typed 33 on 21 became the computed 32 on 20. Rule: a report copies the script's printed total."},
+            {"date": "2026-11-29", "note": "A cross-review brief typed eleven from a list; the count was nine fields and two notes with typographic quotes. The script comparison caught the fourth typed figure before sending. The generator now computes it; send no figure the script did not print."},
+            {"date": "2026-11-29", "note": "Three figures typed into a brief template were replaced by computed ones before the brief was sent; the input counts this as the sixth time a figure was typed first, and lists writing the brief generator among its checks."},
+        ],
     },
     {
         "id": "INC-0714",
@@ -13554,6 +13618,10 @@ _BATCH20: list[dict] = [
         "verification": "Checked: the first curator caught the slips on its own re-reads; the second re-read each draft against its source before finishing. Not stated in the input: whether a full page or topic-file read exposed any further error in a citation, evidence cell or draft, or whether a second reader checked the final text.",
         "rule": "Read the candidate records before drafting, open a record's page before citing it or listing it as related, and complete the reads an evidence cell claims before writing it; search results and rule summaries are not the page.",
         "related": ["INC-0691", "INC-0658", "INC-0666"],
+        "recurrences": [
+            {"date": "2026-11-29", "note": "A curator read one record it had filed against only just before reporting. The input lists a module re-read and a last duplicate check; it does not identify the detecting check or report a consequence. Rule: read the record before filing against it."},
+            {"date": "2026-11-29", "note": "One source entry was merged into a new record and then split out again when a curator's last duplicate check surfaced an existing record with the same mechanism. Rule: run the duplicate check before deciding a merge."},
+        ],
     },
     {
         "id": "INC-0715",
@@ -13572,6 +13640,9 @@ _BATCH20: list[dict] = [
         "verification": "Checked: the input records the run's slips as caught by the author itself, by a final scan for forbidden words, a recount of bullets, and re-reads of position claims and quotations. Not stated in the input: which check exposed this one, which command was run, or whether anyone else examined it.",
         "rule": "When a brief says you do not run version control, make your baseline by copying the file to scratch before the first edit and diff against that copy; a read-only version-control command is still one the brief rules out.",
         "related": ["INC-0489"],
+        "recurrences": [
+            {"date": "2026-11-29", "note": "An author appended a version query for a forbidden version-control program to a diff command by reflex, even though the brief ruled out read-only calls too. The query touched no repository."},
+        ],
     },
     {
         "id": "INC-0716",
@@ -13590,6 +13661,130 @@ _BATCH20: list[dict] = [
         "verification": "The author checked for forbidden words in the final scan. The input does not say whether the after-each-edit check was then adopted or tested.",
         "rule": "Scan the handoff for forbidden words after every edit, including words inside quotations.",
         "related": ["INC-0655", "INC-0686"],
+    },
+    {
+        "id": "INC-0717",
+        "title": "An analysis said nobody covers a combination that a competitor's pages document for a product in its own comparison table",
+        "date": "2026-11-29",
+        "classes": ["spec-and-scope", "false-green"],
+        "topic": "spec-and-scope/claims-outrun-available-evidence",
+        "severity": "medium",
+        "status": "open",
+        "cost": "The gap statement stood through two approved versions and three review rounds, and three downstream documents cite it. Not stated in the input: the time lost, or whether the citing documents were corrected.",
+        "signature": "An analysis lists a combination of properties as a gap that nobody covers, while its own comparison table records a product with one of those properties and that product's pages document the others.",
+        "what": "A document's analysis listed a self-hosted, cross-vendor, open control plane as a gap that nobody covers. The document's own comparison table recorded a competitor's team hub as self-hostable, and that vendor's pages document dispatch to several vendors' agents on customer machines under a permissive licence, in a package first published three months before the research. The claim survived two approved versions and three review rounds, and three downstream documents cite it. The input names the author, the reviewers of rounds one to three and the lead as involved. In a cross-model re-check of the third version, a fourth reviewer of another model found it by opening the competitor's product pages.",
+        "root_cause": "The input does not state the cause directly. Its rule calls a gap an inference from absence and asks that every statement that nobody covers something be tested against each row of the document's own comparison table; that table already recorded the competitor's hub as self-hostable.",
+        "why_hard": "A gap is an inference from absence. The document's table recorded the competitor's hub as self-hostable; the dispatch to several vendors' agents and the permissive licence are documented on that vendor's pages, which the reviewer who found it opened. Not stated in the input: why the statement survived three review rounds.",
+        "fix": "Rule recorded: test every statement that nobody covers something against each row of the document's own comparison table, have the review brief ask for one counterexample search per gap, and, since a gap is an inference from absence, name the closest product and say what it lacks. Not stated in the input: whether the gap statement or the three citing documents were revised.",
+        "verification": "Checked: in the cross-model re-check of the third version, a fourth reviewer found the error by opening the competitor's product pages. Not stated in the input: whether the statement was revised, whether the citing documents were updated, or whether a review brief has asked for the counterexample search since.",
+        "rule": "Test every statement that nobody covers something against each row of the document's own comparison table, and make the review brief ask for one counterexample search per gap; a gap is an inference from absence, so name the closest product and say what it lacks.",
+        "related": ["INC-0649", "INC-0668", "INC-0701", "INC-0718"],
+    },
+    {
+        "id": "INC-0718",
+        "title": "A search behind an absence statement covered fewer pages of a section than the site's sitemap lists",
+        "date": "2026-11-29",
+        "classes": ["detector-fail-open", "spec-and-scope"],
+        "topic": "detector-fail-open/coverage-and-controls-not-proven",
+        "severity": "low",
+        "status": "open",
+        "cost": "The absence statement still held when all 25 pages were searched, but one nested page shows an example, an agent reviewing a pull request and posting its findings, that the document's overlap sentence does not name. Not stated in the input: whether that sentence was changed, or what the re-check cost.",
+        "signature": "An absence statement names the pages it searched, and the site's sitemap or full navigation lists more pages in that section than the statement searched.",
+        "what": "In part of a document's fourth version, the author stated that three items are not documented on a vendor's pages and named the set searched: the product page, the 15 documentation pages of that section and one more page. The site's sitemap lists 25 pages in that section. The lead listed the section's pages from the sitemap, compared the count with the count in the document, fetched all 25 pages and repeated the searches. The five terms with no hits still had none, so the statement holds, but one nested page shows an example in which an agent reviews a pull request and posts its findings, which the document's overlap sentence does not name.",
+        "root_cause": "The searched set held fewer of the section's pages than the sitemap lists. The input does not establish how the author built that set; its rule asks for the list of pages to come from the sitemap or the full navigation rather than from the links on one page, and for the count searched to be stated against the count that exist.",
+        "why_hard": "Not stated in the input: why the searched set looked complete to its author. The absence statement itself held over all 25 pages; what the full search added was an example on a nested page that the overlap sentence does not name.",
+        "fix": "The lead listed the section's pages from the sitemap, fetched all 25 and repeated the searches. Rule recorded: before saying a product does not document something, take the list of pages from the site's sitemap or full navigation, not from the links on one page, and state the count searched against the count that exist. Not stated in the input: whether the overlap sentence was revised.",
+        "verification": "Checked by the lead: the section's pages listed from the sitemap (25), that count compared with the count in the document, and the searches repeated over all 25 pages, which found no hits for the five terms and one nested page with an example the overlap sentence does not name. Not stated in the input: whether the overlap sentence was revised.",
+        "rule": "Before saying a product does not document something, take the list of its pages from the site's sitemap or full navigation, not from the links on one page, and state the number of pages searched against the number that exist.",
+        "related": ["INC-0701", "INC-0082", "INC-0675", "INC-0717"],
+    },
+    {
+        "id": "INC-0719",
+        "title": "A quotation checker assumed one-based line numbers in a saved change ledger that numbers lines from zero",
+        "date": "2026-11-29",
+        "classes": ["detector-fail-closed"],
+        "severity": "low",
+        "status": "open",
+        "cost": "The checker's first run stopped. Not stated in the input: any other cost.",
+        "signature": "A checker that reads line numbers from a saved ledger stops on its first run, because the ledger numbers lines from zero and the checker assumes numbering from one.",
+        "what": "While verifying a revision, the lead ran a quotation checker that uses a saved change ledger. The checker stopped on its first run because the ledger numbers lines from zero and the checker assumed numbering from one. The input lists the script's assertion among the checks that caught the slips of that verification, without saying which slip each check caught.",
+        "root_cause": "The checker assumed that the saved ledger numbers lines from one; the ledger numbers them from zero.",
+        "why_hard": "The input does not say why the numbering was assumed, or how the mismatch showed beyond the stopped run.",
+        "fix": "Rule recorded: assert the indexing of a saved ledger against the file before using it. The input does not say what, if anything, was changed after the first run stopped; it says only that the checker then reported results.",
+        "verification": "Checked: the first run stopped, and the input lists the script's assertion among the checks of that verification. Not stated in the input: which slip the script's assertion caught, or whether a check of the ledger's indexing against the file was added.",
+        "rule": "Assert the numbering base of a saved ledger's line numbers against the file it describes before a script uses them.",
+        "related": ["INC-0552", "INC-0709"],
+    },
+    {
+        "id": "INC-0720",
+        "title": "A fetch returned compressed bytes instead of readable text",
+        "date": "2026-11-29",
+        "classes": ["tooling-paths"],
+        "topic": "tooling-paths/tool-defaults-not-target",
+        "severity": "low",
+        "status": "open",
+        "cost": "One fetch in each of two runs returned compressed bytes; in the first run no edit used them. Not stated in the input: time cost, or whether the output of the second fetch was used.",
+        "signature": "A fetch returns compressed bytes rather than readable output.",
+        "what": "In an authoring run, one fetch returned compressed bytes. The issue was noticed before any edit used the result. In another authoring run, one fetch made without the decompression option returned compressed bytes.",
+        "root_cause": "The first fetch returned compressed bytes; the input does not say how it was requested. The second fetch was made without the decompression option.",
+        "why_hard": "Not stated in the input: why the first fetch returned compressed bytes, or why the decompression option was left out of the second fetch.",
+        "fix": "Request decompression on the fetch.",
+        "verification": "The input lists empty or unreadable output among the author's own checks in the first run and says the slip was caught before any edit used the result. For the second run it lists the commands' own output among self-reported checks, recorded from the lead's notes of a final message that was not re-read. Not stated in the input: whether either fetch was retried with decompression.",
+        "rule": "Request decompression on every fetch.",
+    },
+    {
+        "id": "INC-0721",
+        "title": "A record drafted from an earlier log entry still said a correction was due after it had been made",
+        "date": "2026-11-29",
+        "classes": ["spec-and-scope"],
+        "topic": "spec-and-scope/records-drift-or-lose-provenance",
+        "severity": "low",
+        "status": "open",
+        "cost": "Two sentences of one record were replaced before publication. Not stated in the input: the time spent, or whether any other record needed the same change.",
+        "signature": "A record drafted from an earlier source says that something is due later, or that its source does not say whether it happened, and by the day of publication it has happened.",
+        "what": "At a corpus merge, a new record written from an earlier log entry still said that its correction was due with the next batch, and that the input does not say whether the correction was made. Both corrections had been made that day. The lead replaced the two sentences with the dated outcome before publishing.",
+        "root_cause": "The record carried a promise from its source, a correction due later, and at the merge it still said so although both corrections had been made that day. Not stated in the input: when the record was drafted relative to the corrections.",
+        "why_hard": "The promise came from the record's own source, an earlier log entry. Not stated in the input: why the wording persisted in the draft until the merge.",
+        "fix": "The lead replaced the two sentences with the dated outcome before publishing. Rule stated: before publication, check whether a promise carried from the source has been kept and state the outcome with its date.",
+        "verification": "Checked: both corrections had been made on the day of the merge, and the two sentences were replaced with the dated outcome before publishing. The input lists a reading of each new record against the state of the public record at the merge among its checks, without saying which slip it exposed. Not stated in the input: whether any other record needed the same change, or whether the rule held at a later merge.",
+        "rule": "Before publishing a record that carries a promise from its source, such as a correction due later, check whether the promise has been kept and state the outcome with its date.",
+        "related": ["INC-0706", "INC-0648", "INC-0659", "INC-0338"],
+    },
+    {
+        "id": "INC-0722",
+        "title": "A search of three teammate threads returned only older messages, so three log entries rest on the lead's notes",
+        "date": "2026-11-29",
+        "classes": ["delegation", "observability"],
+        "topic": "delegation/guessed-or-stale-id-name-path",
+        "severity": "low",
+        "status": "open",
+        "cost": "Three log entries rest on the lead's notes, because the search did not return the teammates' latest final messages. Not stated in the input: whether the notes differ from the messages, or the time spent searching.",
+        "signature": "A log entry about a teammate's run rests on the lead's notes after a search of the teammate's thread for the latest final message returns only older messages.",
+        "what": "The lead searched three teammate threads for their latest final messages. The search returned only older messages, so three log entries rest on the lead's notes. The input does not say whether the latest messages were found later.",
+        "root_cause": "The search meant to find the teammates' latest final messages returned only older messages. Not stated in the input: why it did, or whether a copy of the latest messages existed anywhere else.",
+        "why_hard": "The input lists the dates and content of the search results among its checks. Not stated in the input: why the search returned only older messages or whether it displayed an explicit warning.",
+        "fix": "The three entries rest on the lead's notes. Rule stated: copy a teammate's learnings section into a file when the message arrives, not from memory later.",
+        "verification": "Checked: the search of the three threads returned only older messages; the input lists the dates and content of the search results among its checks. The entries rest on the lead's notes. Not stated in the input: any comparison of the entries with the teammates' latest final messages, which the search did not return, or whether those messages were found later.",
+        "rule": "Copy a teammate's learnings section into a file when its message arrives; do not write it from memory later.",
+        "related": ["INC-0346", "INC-0548", "INC-0041", "INC-0128"],
+    },
+    {
+        "id": "INC-0723",
+        "title": "A duplicate checker was first run at its default of five results where the brief asks for the sixth candidate as well",
+        "date": "2026-11-29",
+        "classes": ["tooling-paths", "detector-fail-open"],
+        "topic": "tooling-paths/tool-defaults-not-target",
+        "severity": "low",
+        "status": "open",
+        "cost": "Not stated in the input: whether a sixth candidate was missed in the first run, or any wrong verdict or rework that followed from it.",
+        "signature": "A ranked check is run at the tool's default number of results, and the brief asks for more candidates than that default returns.",
+        "what": "In a cross-review, a curator first ran the duplicate checker at its default of five results. The brief asks for the sixth candidate as well.",
+        "root_cause": "The checker was run at its default result limit of five, where the brief asks for the sixth candidate as well. The input does not say why the limit was left at its default.",
+        "why_hard": "Not stated in the input: whether anything in the first run's output showed that it held fewer results than the brief asks for. The input lists the tool's help text among the curator's own checks.",
+        "fix": "Rule stated: read a tool's help for its result limit before a ranked check. Not stated in the input: the limit used in any later run.",
+        "verification": "Checked: the input lists the tool's help text among the curator's own checks, without saying which slip it exposed. Not stated in the input: whether the check was repeated with at least six results, or whether a sixth candidate changed any verdict.",
+        "rule": "Read a tool's help for its result limit before running a ranked check.",
+        "related": ["INC-0710", "INC-0666", "INC-0691", "INC-0529"],
     },
 ]
 

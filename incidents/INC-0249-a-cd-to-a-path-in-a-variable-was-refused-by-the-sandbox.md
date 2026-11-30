@@ -6,7 +6,7 @@ classes: [tooling-paths]
 severity: medium
 status: fixed
 topic: tooling-paths/sandbox-refuses-allowed-target
-occurrences: 2
+occurrences: 3
 ---
 
 # INC-0249 - A cd to a path in a variable was refused by the sandbox
@@ -45,9 +45,10 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
 
 - [INC-0607](./INC-0607-a-sandboxed-shell-refused-a-directory-change-whose-target-wa.md) - 2026-11-04 - A sandboxed shell refused a directory change whose target was held in a variable
+- 2026-11-29 - In a curation revision, the curator reported a refusal on a directory change whose target was held in a variable inside a subshell.
 
 ## Related
 

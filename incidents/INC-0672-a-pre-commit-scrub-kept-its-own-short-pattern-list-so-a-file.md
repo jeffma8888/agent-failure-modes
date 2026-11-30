@@ -6,7 +6,7 @@ classes: [detector-fail-open]
 severity: low
 status: fixed
 topic: detector-fail-open/wrong-parser-or-pattern
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0672 - A pre-commit scrub kept its own short pattern list, so a file naming a model by its raw identifier was committed and only the post-commit leak guard caught it
@@ -42,6 +42,12 @@ Checked: the scan exits non-zero on a planted hit and on a missing file, zero on
 ## Transferable rule
 
 > Make every pre-commit scrub load the leak guard's own pattern source, run it before staging and fail closed when it cannot load; fix a leak found in an unpushed head by amending that head alone, never by a later commit.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A curation module carried typographic apostrophes in nine fields and two notes, which the brief's search does not look for; the input lists the lead's script among the checks. Rule here: put the typographic-quote check in the curator's validator, not only in the lead's combine step.
 
 ## Related
 

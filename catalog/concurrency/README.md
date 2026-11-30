@@ -8,7 +8,7 @@ Independent agents or sessions contend for one shared resource - a rate-limited 
 
 **You are probably here if:** Jobs stall, race or vanish because several agents or runs share one thing: a provider quota, a host lock or load gate, a cluster, a worktree, a script.
 
-20 incidents filed here (25 occurrences); 17 more filed elsewhere are also tagged concurrency.
+20 incidents filed here (26 occurrences); 17 more filed elsewhere are also tagged concurrency.
 
 ## Incidents
 
@@ -23,19 +23,20 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
   - 2026-11-26 - A tracking log and a durable note recorded a guessed commit hash in the parallel batch that created the commit. The lead found the mismatch after reading the commit output.
   - 2026-11-26 - Second time in one evening: a lead wrote a spawned thread's id into a retain call, a roster and a memory note in the batch after the spawn, from an id it had composed, not read; the retain failed with thread not found. The roster write must now quote the spawn output line.
 
+### [INC-0700](../../incidents/INC-0700-a-parallel-batch-issued-later-reads-before-either-of-two-ord.md) - A parallel batch issued later reads before either of two ordered briefs could govern them
+- occurrences 3, severity low, status open
+- **Signature:** A call reads an overriding brief in the same parallel block as actions the brief is supposed to govern.
+- **Rule:** Read briefs in the required order, resolve any overriding instructions before acting on either brief, and issue governed reads in a later block.
+- **Recurrences:**
+  - 2026-11-29 - A curator read ordered briefs in parallel, so one could not inform the next. The input reports a draft-to-source re-read for the run, but does not say how the ordering slip was noticed or report an incorrect read that followed.
+  - 2026-11-29 - In a curator's run, the call that created the output file shared a block with a read of the brief. Not stated in the input: which check showed it, or any consequence.
+
 ### [INC-0066](../../incidents/INC-0066-a-worker-s-end-of-run-cleanup-deleted-a-shared-scratch-direc.md) - A worker's end-of-run cleanup deleted a shared scratch directory, taking the coordinator's live watcher and its log with it
 - occurrences 2, severity medium, status mitigated
 - **Signature:** Two agents are told to use the same scratch directory, and one of them finishes by deleting the directory recursively.
 - **Rule:** Delete only the files you created, by name, never a parent directory you were pointed at; a successful create-parents call says nothing about ownership. Give each worker its own scratch subdirectory, never run a live control process from shared temp space, and report every delete.
 - **Recurrences:**
   - 2026-11-29 - An author's end-of-run clean-up removed cache files in the lead's scratch folder that the author had not created; reported in the author's own account. Rule restated: delete only what you created.
-
-### [INC-0700](../../incidents/INC-0700-a-parallel-batch-issued-later-reads-before-either-of-two-ord.md) - A parallel batch issued later reads before either of two ordered briefs could govern them
-- occurrences 2, severity low, status open
-- **Signature:** A call reads an overriding brief in the same parallel block as actions the brief is supposed to govern.
-- **Rule:** Read briefs in the required order, resolve any overriding instructions before acting on either brief, and issue governed reads in a later block.
-- **Recurrences:**
-  - 2026-11-29 - A curator read ordered briefs in parallel, so one could not inform the next. The input reports a draft-to-source re-read for the run, but does not say how the ordering slip was noticed or report an incorrect read that followed.
 
 ### [INC-0011](../../incidents/INC-0011-concurrent-agent-brains-silently-starve-and-kill-each-other.md) - Concurrent agent brains silently starve and kill each other
 - occurrences 1, severity critical, status mitigated
@@ -77,13 +78,9 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - **Signature:** A package manager command in one worktree changed the dependency links of another worktree.
 - **Rule:** Never share a dependency tree between worktrees by symlink; give each worktree a private clone; never run the package manager unless the exact command is authorized; keep the verify-before-run settings off for every child; compare the full link inventory against a clean sibling after any suspected mutation
 
-### [INC-0522](../../incidents/INC-0522-a-helper-script-was-edited-in-place-while-another-process-wa.md) - A helper script was edited in place while another process was executing it, and that run died with a syntax error at a shifted line
-- occurrences 1, severity medium, status mitigated
-- **Signature:** A script that other threads run is rewritten in place, and a running shell fails at a line number that no longer matches.
-- **Rule:** Never rewrite a script in place while any process may run it; write a new file and switch names, and quote the helper hash in the evidence that used it.
+The 9 entries below are listed by title only so this node stays under 12 KB. Open the page, or run `python3 tools/afm.py show INC-XXXX`, for its signature and rule.
 
-The 8 entries below are listed by title only so this node stays under 12 KB. Open the page, or run `python3 tools/afm.py show INC-XXXX`, for its signature and rule.
-
+- [INC-0522](../../incidents/INC-0522-a-helper-script-was-edited-in-place-while-another-process-wa.md) - A helper script was edited in place while another process was executing it, and that run died with a syntax error at a shifted line (n=1, medium)
 - [INC-0554](../../incidents/INC-0554-a-host-wide-load-gate-held-a-one-shot-time-windowed-check-un.md) - A host-wide load gate held a one-shot, time-windowed check until its window passed, because processes outside the team drove the load (n=1, medium)
 - [INC-0575](../../incidents/INC-0575-a-lock-design-passed-its-own-14-tests-and-a-reviewer-s-four.md) - A lock design passed its own 14 tests, and a reviewer's four forced interleavings each broke it (n=1, medium)
 - [INC-0445](../../incidents/INC-0445-a-migration-lock-covered-the-whole-branch-when-it-needed-to.md) - A migration lock covered the whole branch when it needed to cover only the generators and schema paths (n=1, low)

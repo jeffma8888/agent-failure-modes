@@ -6,7 +6,7 @@ classes: [spec-and-scope]
 severity: low
 status: fixed
 topic: spec-and-scope/claims-outrun-available-evidence
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0413 - An acceptance document cited a ruling that did not yet exist when it was signed
@@ -42,6 +42,12 @@ Checked by the lead. Not checked: whether the new rule prevents recurrence.
 ## Transferable rule
 
 > A signed record cites only rulings that exist, or says the item is to be ruled
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - In a cross-review, verdict entries were written before the findings they point to, so for a while one cell promised a wording change that had not been identified. Rule: write a pointer only when its target exists.
 
 ## Related
 

@@ -6,16 +6,17 @@
 
 **Rule:** Write paths for where the file will RUN, not where it sits now: absolute paths across worktrees, imports checked from the active destination, manifests that do not follow symlinks, and never a link whose target depends on which tree reads it - verify every link resolves inside its own tree before any test.
 
-6 incidents, 7 occurrences. Ordered by occurrences, then severity, then id.
+6 incidents, 8 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
 ### [INC-0212](../../incidents/INC-0212-a-relative-path-was-resolved-against-the-wrong-root.md) - A relative path was resolved against the wrong root
-- occurrences 2, severity medium, status fixed
+- occurrences 3, severity medium, status fixed
 - **Signature:** The command was refused for a path it did not name.
 - **Rule:** Use absolute paths when working across worktrees
 - **Recurrences:**
   - 2026-11-29 - A review command tried to write a relative scratch path after changing directories. The resolved destination was outside the intended workspace and the write was refused.
+  - 2026-11-29 - In a curation run, a file-view call resolved a relative path from the workspace root; the input lists the tool's error among the checks. Rule here: use absolute paths with file tools.
 
 ### [INC-0633](../../incidents/INC-0633-an-untracked-workspace-link-in-the-main-checkout-was-rewritt.md) - An untracked workspace link in the main checkout was rewritten during a sibling worktree's provisioning to a target that only worked from main by accident, and four days later a gate that copied dependencies failed in a way that looked like a product fault
 - occurrences 1, severity high, status mitigated

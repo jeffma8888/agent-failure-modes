@@ -6,7 +6,7 @@
 
 **Rule:** Prove extraction and classification against actual-format records, malformed input and adversarial decoys inside the full failure boundary; require plausible parsed values and the exact intended output evidence before trusting silence or a match.
 
-10 incidents, 15 occurrences. Ordered by occurrences, then severity, then id.
+10 incidents, 16 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -33,6 +33,13 @@
 - **Recurrences:**
   - 2026-11-29 - A plan reviewer's quotation checker missed citations separated from their quotation by prose; a mismatch between the count of quotations found and the count checked stopped the append. Rule restated: assert that a checker covered every item before trusting its pass.
 
+### [INC-0672](../../incidents/INC-0672-a-pre-commit-scrub-kept-its-own-short-pattern-list-so-a-file.md) - A pre-commit scrub kept its own short pattern list, so a file naming a model by its raw identifier was committed and only the post-commit leak guard caught it
+- occurrences 2, severity low, status fixed
+- **Signature:** A file passes the pre-commit scrub and then fails the leak guard on a term the scrub does not list.
+- **Rule:** Make every pre-commit scrub load the leak guard's own pattern source, run it before staging and fail closed when it cannot load; fix a leak found in an unpushed head by amending that head alone, never by a later commit.
+- **Recurrences:**
+  - 2026-11-29 - A curation module carried typographic apostrophes in nine fields and two notes, which the brief's search does not look for; the input lists the lead's script among the checks. Rule here: put the typographic-quote check in the curator's validator, not only in the lead's combine step.
+
 ### [INC-0077](../../incidents/INC-0077-keeping-an-error-prefix-did-not-keep-the-downstream-classifi.md) - Keeping an error prefix did not keep the downstream classification, and a free-text reason could carry markers or secrets
 - occurrences 1, severity high, status mitigated
 - **Signature:** New text is appended to a log line that a downstream classifier scans, on the argument that the line keeps its prefix.
@@ -52,11 +59,6 @@
 - occurrences 1, severity medium, status fixed
 - **Signature:** The legacy list still matched lookalikes.
 - **Rule:** Probe a classifier extension with lookalike negatives
-
-### [INC-0672](../../incidents/INC-0672-a-pre-commit-scrub-kept-its-own-short-pattern-list-so-a-file.md) - A pre-commit scrub kept its own short pattern list, so a file naming a model by its raw identifier was committed and only the post-commit leak guard caught it
-- occurrences 1, severity low, status fixed
-- **Signature:** A file passes the pre-commit scrub and then fails the leak guard on a term the scrub does not list.
-- **Rule:** Make every pre-commit scrub load the leak guard's own pattern source, run it before staging and fail closed when it cannot load; fix a leak found in an unpushed head by amending that head alone, never by a later commit.
 
 ### [INC-0690](../../incidents/INC-0690-a-lexical-topic-router-ranked-a-wrong-topic-first-for-three.md) - A lexical topic router ranked a wrong topic first for three records because it matched incidental words, not the mechanism
 - occurrences 1, severity low, status mitigated

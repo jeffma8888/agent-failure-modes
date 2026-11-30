@@ -6,7 +6,7 @@
 
 **Rule:** Pin tools by absolute path and verify each wrapper, launch form and config exists and behaves as assumed in THIS shell before relying on it; close gates only through the canonical entry; read the tool's error stream and name the failure class before attributing a failure to the target.
 
-13 incidents, 15 occurrences. Ordered by occurrences, then severity, then id.
+15 incidents, 18 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -17,6 +17,13 @@
 - **Recurrences:**
   - 2026-11-16 - A triage written ten days earlier marked a company's funding stage unchecked after the search tool errored; the fallback chain already in the research procedure (news feeds, metasearch, forum and filing searches, a job-board API, direct fetches) settled it in about ten calls and moved a score.
   - 2026-11-25 - A research author marked two vendors' pricing unverified because their pricing route returned a single-page-app shell with no text; the homepage and the site's llms.txt carried the prices. Caught by a reviewer, then by the author's re-fetch.
+
+### [INC-0710](../../incidents/INC-0710-a-tool-deadline-returned-control-before-long-commands-had-fi.md) - A tool deadline returned control before long commands had finished
+- occurrences 2, severity low, status open
+- **Signature:** A tool returns at its time limit before a command has finished; the first output can look complete.
+- **Rule:** Set an explicit foreground timeout on a call that may run long, and check that the command has finished before using its output; if the task continues in the background, wait for completion.
+- **Recurrences:**
+  - 2026-11-29 - A duplicate-check batch in a curation run moved to the background despite a 35-second deadline. The curator waited for the completion notice before using its rankings.
 
 ### [INC-0072](../../incidents/INC-0072-four-different-fetch-failures-were-all-reported-as-the-site.md) - Four different fetch failures were all reported as 'the site blocks automated access'
 - occurrences 1, severity medium, status mitigated
@@ -68,12 +75,17 @@
 - **Signature:** Every item in a bulk fetch fails at command dispatch before any source can be retrieved.
 - **Rule:** Before batching a new CLI invocation, run one representative request through the exact dispatch path and verify the intended result; do not multiply an untested command route.
 
-### [INC-0710](../../incidents/INC-0710-a-tool-deadline-returned-control-before-long-commands-had-fi.md) - A tool deadline returned control before long commands had finished
-- occurrences 1, severity low, status open
-- **Signature:** A tool returns at its time limit before a command has finished; the first output can look complete.
-- **Rule:** Set an explicit foreground timeout on a call that may run long, and check that the command has finished before using its output; if the task continues in the background, wait for completion.
-
 ### [INC-0712](../../incidents/INC-0712-import-based-validation-left-bytecode-in-a-shared-scratch-fo.md) - Import-based validation left bytecode in a shared scratch folder
 - occurrences 1, severity low, status open
 - **Signature:** A shared scratch folder contains bytecode from import-based validation, with no single writer identified as its source.
 - **Rule:** Disable bytecode generation in an import-based validator before it imports the files it checks; do not depend on every caller setting a flag.
+
+### [INC-0720](../../incidents/INC-0720-a-fetch-returned-compressed-bytes-instead-of-readable-text.md) - A fetch returned compressed bytes instead of readable text
+- occurrences 1, severity low, status open
+- **Signature:** A fetch returns compressed bytes rather than readable output.
+- **Rule:** Request decompression on every fetch.
+
+### [INC-0723](../../incidents/INC-0723-a-duplicate-checker-was-first-run-at-its-default-of-five-res.md) - A duplicate checker was first run at its default of five results where the brief asks for the sixth candidate as well
+- occurrences 1, severity low, status open
+- **Signature:** A ranked check is run at the tool's default number of results, and the brief asks for more candidates than that default returns.
+- **Rule:** Read a tool's help for its result limit before running a ranked check.

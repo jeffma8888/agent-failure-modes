@@ -6,7 +6,7 @@ classes: [false-green, delegation]
 severity: medium
 status: mitigated
 topic: false-green/oracle-or-claim-written-from-memory
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0657 - Documentation URLs were cited from memory: five links returned 404
@@ -42,6 +42,12 @@ Checked: the author's citation audit covered all 73 cited sources and the correc
 ## Transferable rule
 
 > Fetch every URL before you cite it or hand it to anyone, and copy it from the page that loaded; quote only text from a fetch made in the revision that cites it. A remembered or reconstructed route is a guess, and so is wording from an earlier visit.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A provider count quoted from a vendor page in the previous draft was no longer on the page when fetched again. Self-reported; taken from notes of the author's final message, which was not re-read. Rule restated: fetch again every page a changed line cites; remove or re-source a figure gone from it.
 
 ## Related
 

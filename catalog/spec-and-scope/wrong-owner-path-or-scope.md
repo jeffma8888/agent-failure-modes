@@ -6,16 +6,17 @@
 
 **Rule:** Derive each assignment and write boundary from the governing layout and ownership registry, check every affected file and dependency before dispatch, and apply a ruling to the individual files it governs rather than the whole commit.
 
-14 incidents, 15 occurrences. Ordered by occurrences, then severity, then id.
+14 incidents, 16 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
 ### [INC-0074](../../incidents/INC-0074-a-brief-named-a-source-directory-the-repository-does-not-hav.md) - A brief named a source directory the repository does not have, written from a conventional layout instead of a listing
-- occurrences 2, severity low, status fixed
+- occurrences 3, severity low, status fixed
 - **Signature:** A brief scopes work to a directory by name, and the name is the conventional one for the language or framework rather than one anyone listed.
 - **Rule:** Write path rules in a brief from a listing taken when the brief is written, never from memory of a conventional layout.
 - **Recurrences:**
   - 2026-11-26 - A reviewer first measured an assumed documentation-subdirectory path, though the intended document lived at repository root. Discover the actual file location before reading or measuring it instead of inferring a conventional layout.
+  - 2026-11-29 - A lead's quotation checker reported three quotations of the project's own documents as not found because two of five file names had been typed from memory and do not exist; the names were then read from the folder. Rule restated: take file names from a listing.
 
 ### [INC-0085](../../incidents/INC-0085-a-helper-owned-by-one-test-root-was-imported-by-later-roots.md) - A helper owned by one test root was imported by later roots, creating an undeclared dependency
 - occurrences 1, severity medium, status fixed

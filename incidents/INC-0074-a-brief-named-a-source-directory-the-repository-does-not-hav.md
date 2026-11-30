@@ -6,7 +6,7 @@ classes: [spec-and-scope, delegation]
 severity: low
 status: fixed
 topic: spec-and-scope/wrong-owner-path-or-scope
-occurrences: 2
+occurrences: 3
 ---
 
 # INC-0074 - A brief named a source directory the repository does not have, written from a conventional layout instead of a listing
@@ -45,9 +45,10 @@ Checked: the two failing briefs against the actual repository layout. Not checke
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-26 - A reviewer first measured an assumed documentation-subdirectory path, though the intended document lived at repository root. Discover the actual file location before reading or measuring it instead of inferring a conventional layout.
+- 2026-11-29 - A lead's quotation checker reported three quotations of the project's own documents as not found because two of five file names had been typed from memory and do not exist; the names were then read from the folder. Rule restated: take file names from a listing.
 
 ## Related
 

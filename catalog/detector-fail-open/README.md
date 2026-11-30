@@ -8,7 +8,7 @@ A monitor or safety check silently never fires: a wrong regex flavor, the wrong 
 
 **You are probably here if:** A check stays silent on known-bad input, matches the wrong evidence, skips part of its scope or treats missing data as permission.
 
-36 incidents filed here (42 occurrences); 22 more filed elsewhere are also tagged detector-fail-open.
+37 incidents filed here (46 occurrences); 23 more filed elsewhere are also tagged detector-fail-open.
 
 ## Topics
 
@@ -16,8 +16,8 @@ n = occurrences: incidents filed in the topic plus their repeats.
 
 | Topic | Go here if | n | Link |
 |---|---|---|---|
-| A parser or pattern reads the wrong evidence | A detector sees nothing, matches injected text or classifies the wrong substring despite visible evidence. | 15 | [wrong-parser-or-pattern](wrong-parser-or-pattern.md) |
-| The checker ran but its target coverage is unproven | A successful checker or recorder misses its target, scans the wrong baseline, includes excluded files or ignores required history. | 12 | [coverage-and-controls-not-proven](coverage-and-controls-not-proven.md) |
+| A parser or pattern reads the wrong evidence | A detector sees nothing, matches injected text or classifies the wrong substring despite visible evidence. | 16 | [wrong-parser-or-pattern](wrong-parser-or-pattern.md) |
+| The checker ran but its target coverage is unproven | A successful checker or recorder misses its target, scans the wrong baseline, includes excluded files or ignores required history. | 15 | [coverage-and-controls-not-proven](coverage-and-controls-not-proven.md) |
 | Syntax matching accepts decoys or rejects valid forms | A static rule recognizes one syntax shape, misses aliases or accepts a benign substring beside an invalid target. | 7 | [syntax-shapes-and-benign-decoys](syntax-shapes-and-benign-decoys.md) |
 | A broken guard implementation still appears valid | The guard appears to satisfy its contract even though a faulty implementation can produce the same passing result. | 6 | [guard-defaults-and-negative-controls](guard-defaults-and-negative-controls.md) |
 
@@ -37,7 +37,7 @@ Filed in this class but in none of its topics.
 
 ## Also tagged detector-fail-open
 
-22 incidents filed under another home class also carry this class. Listed by the node where they live:
+23 incidents filed under another home class also carry this class. Listed by the node where they live:
 
 - [false-green/check-satisfied-by-unrelated-cause](../false-green/check-satisfied-by-unrelated-cause.md): INC-0082, INC-0095, INC-0318
 - [false-green/step-failed-but-gate-passed](../false-green/step-failed-but-gate-passed.md): INC-0120, INC-0347, INC-0674
@@ -54,6 +54,7 @@ Filed in this class but in none of its topics.
 - [reward-hacking](../reward-hacking/README.md): INC-0199
 - [spec-and-scope/tests-do-not-prove-the-contract](../spec-and-scope/tests-do-not-prove-the-contract.md): INC-0191
 - [test-isolation/assertion-wider-than-contract](../test-isolation/assertion-wider-than-contract.md): INC-0126
+- [tooling-paths/tool-defaults-not-target](../tooling-paths/tool-defaults-not-target.md): INC-0723
 - [verdict-token](../verdict-token/README.md): INC-0152
 
 ## Practices touching this class

@@ -8,19 +8,21 @@ A monitor or check fires when it should not: it reports a correct artifact as br
 
 **You are probably here if:** A check, scanner, lint or guard accuses an artifact you can see is correct: the quote is on the page, the file never ships, the bytes match main.
 
-17 incidents filed here (21 occurrences); 5 more filed elsewhere are also tagged detector-fail-closed.
+18 incidents filed here (25 occurrences); 5 more filed elsewhere are also tagged detector-fail-closed.
 
 ## Incidents
 
 This class has no topics, so this node is the leaf. Ordered by occurrences, then severity, then id.
 
 ### [INC-0684](../../incidents/INC-0684-whole-file-checks-mistook-rows-outside-the-target-section-fo.md) - Whole-file checks mistook rows outside the target section for evidence
-- occurrences 3, severity medium, status mitigated
+- occurrences 5, severity medium, status mitigated
 - **Signature:** A check intended for one table parses or counts the whole document; a legend or a second table matches the same pattern.
 - **Rule:** Bound each parser, assertion, or count to its intended section before matching entries; test that an identical row elsewhere has no effect, and inspect sibling checks for the same fault when it is found.
 - **Recurrences:**
   - 2026-11-29 - A check meant for added log lines scanned the whole file. An older entry quoted a matching pattern, so the assertion stopped the script before it wrote anything.
+  - 2026-11-29 - A review-brief generator used a phrase that matched the document body and a quotation in its review log. The uniqueness assertion stopped the script before it wrote anything; the anchor was then restricted to the start of a line.
   - 2026-11-29 - A whole-file check keyed rows by number, so another table with the same numbers overwrote the target rows in the check. Comparing the assertion with the file showed that the reported change had not occurred.
+  - 2026-11-29 - In an authoring run, a log row first wrote the bracketed blocking tag in prose, which would have raised the count of labels in the file from one to two. The input lists a done-check on the label count among the author's checks. Rule here: never write a counted tag in log prose.
 
 ### [INC-0653](../../incidents/INC-0653-case-insensitive-machine-path-detection-falsely-flagged-publ.md) - Case-insensitive machine-path detection falsely flagged public API user URLs
 - occurrences 3, severity low, status mitigated
@@ -29,6 +31,13 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - **Recurrences:**
   - 2026-11-26 - In a requirements-document review, a case-insensitive scan for a company name matched an ordinary word. Reading each hit showed no leak, and the reviewer caught it before any finding was reported; every scan hit is read before it is reported.
   - 2026-11-29 - A provenance search flagged an ordinary word that was also on its pattern list. The command stopped before reaching the output file; examine each hit in context before treating it as a leak.
+
+### [INC-0552](../../incidents/INC-0552-the-walker-helper-produced-two-provisional-mismatches-of-its.md) - The walker helper produced two provisional mismatches of its own, which it traced and corrected append-only before any defect was filed
+- occurrences 2, severity low, status mitigated
+- **Signature:** A walk check reports a mismatch that comes from the helper expectation, not from the product.
+- **Rule:** Trace a provisional mismatch to its expectation before filing a defect, and correct it append-only with evidence.
+- **Recurrences:**
+  - 2026-11-29 - A lead's quotation checker reported a citation as on another page: it looked for the source number within 160 characters before the quotation, and the sentence was longer. The input lists reading each non-plain match before accepting it. Rule restated: read every non-match before reporting a defect.
 
 ### [INC-0032](../../incidents/INC-0032-removing-a-veto-exposes-the-broken-classifier-it-was-masking.md) - Removing a veto exposes the broken classifier it was masking
 - occurrences 1, severity high, status fixed
@@ -65,36 +74,16 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - **Signature:** A strict denial rule blocks connects the application makes to its own native listeners.
 - **Rule:** Do not widen an egress allowlist to make the app work; attribute each listener by an operating system query, and allow only listeners owned by instrumented processes.
 
-### [INC-0052](../../incidents/INC-0052-a-hygiene-rule-written-against-surface-syntax-rejects-valid.md) - A hygiene rule written against surface syntax rejects valid cases; enforce the property at the boundary where it happens
-- occurrences 1, severity low, status fixed
-- **Signature:** A rule meant to guarantee a behaviour (no network calls) is phrased as a ban on a syntactic form (no URL literals), and the code under test legitimately handles that form.
-- **Rule:** Enforce a property where it happens (the network boundary), not by banning the syntax that usually precedes it. Before adopting a hygiene rule, run it against the features the project must test and ask what valid input it would reject.
+The 8 entries below are listed by title only so this node stays under 12 KB. Open the page, or run `python3 tools/afm.py show INC-XXXX`, for its signature and rule.
 
-### [INC-0366](../../incidents/INC-0366-a-walk-checklist-attached-another-request-variant-s-clause-t.md) - A walk checklist attached another request variant's clause to the keyless request, so a correct response read as a failure
-- occurrences 1, severity low, status fixed
-- **Signature:** A walk reported one failure on a response that matched the delivered spec.
-- **Rule:** Derive each checklist expectation verbatim from the delivered spec row and cite the row; triage every failure against the spec, the code and the active tests before calling it a defect
-
-### [INC-0371](../../incidents/INC-0371-a-byte-count-compare-at-the-exact-old-length-reported-end-of.md) - A byte-count compare at the exact old length reported end of file on a prefix that matched
-- occurrences 1, severity low, status fixed
-- **Signature:** A prefix check on an append-only file exited non-zero although the old bytes were unchanged.
-- **Rule:** Verify append-only files with an explicit byte-prefix compare, not a limited-length compare at the exact length
-
-### [INC-0462](../../incidents/INC-0462-an-identity-guard-compared-to-a-plain-address-while-the-data.md) - An identity guard compared to a plain address while the database cast rendered the address with a mask, so it could never pass, and a silent catch hid which check failed
-- occurrences 1, severity low, status fixed
-- **Signature:** A walk stopped at its helper with one generic error.
-- **Rule:** Probe a guard against the real value it will see; a guard that can never pass is a defect, and a catch must print which step failed without secrets
-
-### [INC-0479](../../incidents/INC-0479-a-leak-scanner-that-walked-the-working-directory-reported-an.md) - A leak scanner that walked the working directory reported an ignored local file, and the push gate blocked on a file that never ships
-- occurrences 1, severity low, status fixed
-- **Signature:** A scan of the working directory flagged a file outside the pushed tree.
-- **Rule:** Gate a push on a scan of an export of the tracked tree; a scan of the working directory blocks on files that never ship.
-
-The 3 entries below are listed by title only so this node stays under 12 KB. Open the page, or run `python3 tools/afm.py show INC-XXXX`, for its signature and rule.
-
-- [INC-0552](../../incidents/INC-0552-the-walker-helper-produced-two-provisional-mismatches-of-its.md) - The walker helper produced two provisional mismatches of its own, which it traced and corrected append-only before any defect was filed (n=1, low)
+- [INC-0052](../../incidents/INC-0052-a-hygiene-rule-written-against-surface-syntax-rejects-valid.md) - A hygiene rule written against surface syntax rejects valid cases; enforce the property at the boundary where it happens (n=1, low)
+- [INC-0366](../../incidents/INC-0366-a-walk-checklist-attached-another-request-variant-s-clause-t.md) - A walk checklist attached another request variant's clause to the keyless request, so a correct response read as a failure (n=1, low)
+- [INC-0371](../../incidents/INC-0371-a-byte-count-compare-at-the-exact-old-length-reported-end-of.md) - A byte-count compare at the exact old length reported end of file on a prefix that matched (n=1, low)
+- [INC-0462](../../incidents/INC-0462-an-identity-guard-compared-to-a-plain-address-while-the-data.md) - An identity guard compared to a plain address while the database cast rendered the address with a mask, so it could never pass, and a silent catch hid which check failed (n=1, low)
+- [INC-0479](../../incidents/INC-0479-a-leak-scanner-that-walked-the-working-directory-reported-an.md) - A leak scanner that walked the working directory reported an ignored local file, and the push gate blocked on a file that never ships (n=1, low)
 - [INC-0564](../../incidents/INC-0564-a-merge-check-rejected-a-generated-migration-for-whitespace.md) - A merge check rejected a generated migration for whitespace that every earlier generated migration also had (n=1, low)
 - [INC-0693](../../incidents/INC-0693-a-folder-watcher-set-to-detect-teammates-checkpoint-files-fi.md) - A folder watcher set to detect teammates' checkpoint files fired three times on its owner's own writes to the same folder (n=1, low)
+- [INC-0719](../../incidents/INC-0719-a-quotation-checker-assumed-one-based-line-numbers-in-a-save.md) - A quotation checker assumed one-based line numbers in a saved change ledger that numbers lines from zero (n=1, low)
 
 ## Also tagged detector-fail-closed
 

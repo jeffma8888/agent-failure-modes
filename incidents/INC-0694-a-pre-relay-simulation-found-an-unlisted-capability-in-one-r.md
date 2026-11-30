@@ -6,7 +6,7 @@ classes: [false-green, delegation, spec-and-scope]
 severity: medium
 status: mitigated
 topic: false-green/oracle-or-claim-written-from-memory
-occurrences: 3
+occurrences: 6
 ---
 
 # INC-0694 - A pre-relay simulation found an unlisted capability in one review amendment and gate changes for thirteen stories from dependency edits
@@ -45,10 +45,13 @@ Checked: the replacements were applied to a copy, the inherited gates were diffe
 
 ## Recurrences
 
-Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 6. Repeats of this failure are recorded here instead of as new incidents.
 
+- 2026-11-29 - A cross-reviewer nearly asked to rewrite two fields. Re-reading the source showed that it supports their mapping of three checks to three faults, and that the rewrite would drop a stated fact. Rule: check a finding against its source in both directions before writing it.
 - 2026-11-29 - A curator checked each of a reviewer's replacement texts against its source row: applied as written, they would have dropped six facts the rows state, so six became third texts. A replacement that removes an unsupported sentence can also remove a supported one.
 - 2026-11-29 - A curator tested a reviewer's replacement texts by asking whether each clause could be pointed to in its source, and found six that dropped a stated fact or added an unstated one, and one more addition in a field no finding covered. Apply the support test to a reviewer's replacement text as well.
+- 2026-11-29 - A field set that a curator in a cross-review proposed for a merged record called a plan author's revision run a review. The input names the lead, reading the proposed text against the source's who cell. Rule: text proposed for a record names each run as its source does.
+- 2026-11-29 - A reviewer's suggested fix, three dated bullets on ownership, would have repeated facts the document already states; the author pointed to the existing bullets and put the choice to the reviewer. Self-reported. Rule: before applying a suggested addition, search the document for its facts.
 
 ## Related
 

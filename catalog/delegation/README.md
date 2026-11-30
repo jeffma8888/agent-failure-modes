@@ -8,7 +8,7 @@ Delegated work misfires at the handoff between lead and worker. The brief leaves
 
 **You are probably here if:** Delegated work stalls or misfires: finished files but no reply, a reviewer stopping at an author check, an order a rule refuses, a brief with a gap.
 
-53 incidents filed here (62 occurrences); 30 more filed elsewhere are also tagged delegation.
+54 incidents filed here (66 occurrences); 30 more filed elsewhere are also tagged delegation.
 
 ## Topics
 
@@ -17,11 +17,11 @@ n = occurrences: incidents filed in the topic plus their repeats.
 | Topic | Go here if | n | Link |
 |---|---|---|---|
 | The brief or plan left a gap the worker fell through | A worker scaffolded a loop a clause did not name, edited a file the brief never listed, stopped on an undefined term, got another role's template line, or hit a prerequisite the audit missed | 14 | [brief-or-plan-left-a-gap](brief-or-plan-left-a-gap.md) |
-| Teammates finished on disk; the reply never came or went unnoticed | A thread shows finished or paused with no message, a reply arrived while you were busy and was never read, an output file stopped changing, or you are about to end a turn waiting on a message. | 12 | [finished-on-disk-no-reply](finished-on-disk-no-reply.md) |
-| Your order collided with a tool rule, permission ceiling, guard or pin | A teammate refused a ruled helper or cannot run a removal; a gate or command guard refused the target you named; an approval prompt fired despite a chat pre-approval; you broke a rule you wrote | 10 | [order-collides-with-rule-or-guard](order-collides-with-rule-or-guard.md) |
+| Teammates finished on disk; the reply never came or went unnoticed | A thread shows finished or paused with no message, a reply arrived while you were busy and was never read, an output file stopped changing, or you are about to end a turn waiting on a message. | 14 | [finished-on-disk-no-reply](finished-on-disk-no-reply.md) |
+| Your order collided with a tool rule, permission ceiling, guard or pin | A teammate refused a ruled helper or cannot run a removal; a gate or command guard refused the target you named; an approval prompt fired despite a chat pre-approval; you broke a rule you wrote | 11 | [order-collides-with-rule-or-guard](order-collides-with-rule-or-guard.md) |
 | The reviewer or runner you named was not independent or not free | A reviewer stops at its own author check, runs the same model as the author, was pre-named and is busy when the artifact lands, would apply its own text, or an assignment breaks the independence rule | 10 | [reviewer-not-independent-or-free](reviewer-not-independent-or-free.md) |
 | Parallel work stalls behind one busy owner, open decision or slot cap | Teammates sit idle while one part of a document, one busy owner, one undecided batch of amendments, a runtime cap or a brief low-load window holds everything. | 8 | [stalled-behind-one-owner-or-decision](stalled-behind-one-owner-or-decision.md) |
-| A record is guessed or stale, or lives only in a message or worktree | A wrong commit id in a message, a report naming the previous reviewer, a stale roster, a brief pointing at a tree-local path, text only in a message lost, or untracked worktree files as the only copy. | 6 | [guessed-or-stale-id-name-path](guessed-or-stale-id-name-path.md) |
+| A record is guessed or stale, or lives only in a message or worktree | A wrong commit id in a message, a report naming the previous reviewer, a stale roster, a brief pointing at a tree-local path, text only in a message lost, or untracked worktree files as the only copy. | 7 | [guessed-or-stale-id-name-path](guessed-or-stale-id-name-path.md) |
 
 ## Class-level incidents
 

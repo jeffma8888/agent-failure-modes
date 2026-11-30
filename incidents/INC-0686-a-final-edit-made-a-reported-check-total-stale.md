@@ -6,7 +6,7 @@ classes: [false-green, checkpoint]
 severity: low
 status: mitigated
 topic: false-green/verified-a-different-target
-occurrences: 1
+occurrences: 3
 ---
 
 # INC-0686 - A final edit made a reported check total stale
@@ -42,6 +42,13 @@ The author disclosed the post-check edit and the lead ran separate checks on the
 ## Transferable rule
 
 > Rerun every reported check after the last edit and report only that run's output; output captured before any later write describes a different artifact, however small the edit.
+
+## Recurrences
+
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - Handoff notes gave byte sizes for three briefs differing from the files on disk by 824 bytes each; listing the files before sending found it. Whether the files were regenerated or the note typed from an earlier listing is not established. Rule: re-measure; read the file in full before sending.
+- 2026-11-29 - In a curation revision, duplicate checks ran on wording that had not been written yet. The curator reported rerunning them on the file after editing.
 
 ## Related
 

@@ -444,6 +444,7 @@ One rule per incident, ordered by severity then id.
 - **[INC-0697 / medium]** Track a never-run write brief as pending; close the thread or cancel the brief before a target's status changes, and if it has already edited the target, restore the protected bytes from version control and append the new material with a script that proves both parts are unchanged.
 - **[INC-0703 / medium]** For each assertion a test makes, check three prerequisites separately: what produces the asserted state, what reads it back, and where the test runs; a repair that supplies one of them does not show that the other two are present.
 - **[INC-0706 / medium]** Before logging one teammate's fault on another teammate's word, open the artifact the claim is about, such as the review or the page; an entry that names who erred needs the same evidence as a finding.
+- **[INC-0717 / medium]** Test every statement that nobody covers something against each row of the document's own comparison table, and make the review brief ask for one counterexample search per gap; a gap is an inference from absence, so name the closest product and say what it lacks.
 - **[INC-0046 / low]** In any script that writes externally, order every fallible local step first and every external write last, and dry-run the WHOLE script end to end against scratch copies before the real run, not just its hardest step.
 - **[INC-0047 / low]** In ordered rewrite lists (sed scripts, replacement files, routing tables) put specific rules before general ones, and verify on the OUTPUT, not on the rules.
 - **[INC-0048 / low]** Never cite an identifier produced by a step that has not returned yet. If call B needs a value from call A, B goes in a later block and quotes what A actually returned.
@@ -723,6 +724,12 @@ One rule per incident, ordered by severity then id.
 - **[INC-0714 / low]** Read the candidate records before drafting, open a record's page before citing it or listing it as related, and complete the reads an evidence cell claims before writing it; search results and rule summaries are not the page.
 - **[INC-0715 / low]** When a brief says you do not run version control, make your baseline by copying the file to scratch before the first edit and diff against that copy; a read-only version-control command is still one the brief rules out.
 - **[INC-0716 / low]** Scan the handoff for forbidden words after every edit, including words inside quotations.
+- **[INC-0718 / low]** Before saying a product does not document something, take the list of its pages from the site's sitemap or full navigation, not from the links on one page, and state the number of pages searched against the number that exist.
+- **[INC-0719 / low]** Assert the numbering base of a saved ledger's line numbers against the file it describes before a script uses them.
+- **[INC-0720 / low]** Request decompression on every fetch.
+- **[INC-0721 / low]** Before publishing a record that carries a promise from its source, such as a correction due later, check whether the promise has been kept and state the outcome with its date.
+- **[INC-0722 / low]** Copy a teammate's learnings section into a file when its message arrives; do not write it from memory later.
+- **[INC-0723 / low]** Read a tool's help for its result limit before running a ranked check.
 
 ## Practices
 

@@ -6,7 +6,7 @@ classes: [tooling-paths, stage-timeout]
 severity: low
 status: open
 topic: tooling-paths/tool-defaults-not-target
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0710 - A tool deadline returned control before long commands had finished
@@ -42,6 +42,12 @@ The missing tail exposed the incomplete first output, and the two read-only chec
 ## Transferable rule
 
 > Set an explicit foreground timeout on a call that may run long, and check that the command has finished before using its output; if the task continues in the background, wait for completion.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A duplicate-check batch in a curation run moved to the background despite a 35-second deadline. The curator waited for the completion notice before using its rankings.
 
 ## Related
 

@@ -6,7 +6,7 @@ classes: [observability, spec-and-scope]
 severity: low
 status: open
 topic: observability/missing-or-unverifiable-receipts
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0705 - A lead's notes recorded a hash without the bytes it covers, and a verified fact without the command that verified it
@@ -42,6 +42,12 @@ Checked: a byte-for-byte comparison with the expected file found them equal, thr
 ## Transferable rule
 
 > Write beside every hash the exact bytes it covers and the command that printed it, and beside every verified fact the command that verified it; where both files exist, verify by comparing them, since a hash in notes is a pointer, not the oracle.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A quotation check ran from an inline script that was not saved, so whether one spliced quotation was among those it tested cannot be shown. Rule: save the check script and its ledger with the fetched pages.
 
 ## Related
 

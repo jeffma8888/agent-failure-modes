@@ -6,7 +6,7 @@ classes: [delegation]
 severity: low
 status: open
 topic: delegation/order-collides-with-rule-or-guard
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0715 - An author ran a read-only version-control command to make a baseline copy although its brief says the author does not run version control
@@ -42,6 +42,12 @@ Checked: the input records the run's slips as caught by the author itself, by a 
 ## Transferable rule
 
 > When a brief says you do not run version control, make your baseline by copying the file to scratch before the first edit and diff against that copy; a read-only version-control command is still one the brief rules out.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - An author appended a version query for a forbidden version-control program to a diff command by reflex, even though the brief ruled out read-only calls too. The query touched no repository.
 
 ## Related
 

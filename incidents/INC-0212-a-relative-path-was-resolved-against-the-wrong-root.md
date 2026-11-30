@@ -6,7 +6,7 @@ classes: [tooling-paths]
 severity: medium
 status: fixed
 topic: tooling-paths/path-resolves-from-wrong-root
-occurrences: 2
+occurrences: 3
 ---
 
 # INC-0212 - A relative path was resolved against the wrong root
@@ -45,9 +45,10 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-29 - A review command tried to write a relative scratch path after changing directories. The resolved destination was outside the intended workspace and the write was refused.
+- 2026-11-29 - In a curation run, a file-view call resolved a relative path from the workspace root; the input lists the tool's error among the checks. Rule here: use absolute paths with file tools.
 
 ## Related
 

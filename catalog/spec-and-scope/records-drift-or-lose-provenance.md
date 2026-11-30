@@ -6,9 +6,18 @@
 
 **Rule:** Pin derived records to current source revisions, preserve reviewed bytes, and reconcile citations, counts, rulings, and signatures against the exact source; diff unchanged ranges before reviewing the actual delta.
 
-19 incidents, 24 occurrences. Ordered by occurrences, then severity, then id.
+20 incidents, 28 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
+
+### [INC-0713](../../incidents/INC-0713-document-figures-were-written-without-computing-them-from-th.md) - Document figures were written without computing them from the underlying source at the time of writing
+- occurrences 4, severity low, status mitigated
+- **Signature:** A document states a count, line number or byte delta taken from an earlier computation, typed in, copied from a report header or written before the calculation that produces it.
+- **Rule:** Compute every reported count, line number, or delta from the underlying file or exact strings before writing it; in a generated brief, insert values computed by the script that writes it.
+- **Recurrences:**
+  - 2026-11-29 - A cross-review brief typed eleven from a list; the count was nine fields and two notes with typographic quotes. The script comparison caught the fourth typed figure before sending. The generator now computes it; send no figure the script did not print.
+  - 2026-11-29 - A lead reported a spot check as 17 quotations on 10 pages to the maintainer, in a brief and in notes; the script lists 16 on 9, printed no total, and the lines were counted by eye. Next brief: a typed 33 on 21 became the computed 32 on 20. Rule: a report copies the script's printed total.
+  - 2026-11-29 - Three figures typed into a brief template were replaced by computed ones before the brief was sent; the input counts this as the sixth time a figure was typed first, and lists writing the brief generator among its checks.
 
 ### [INC-0198](../../incidents/INC-0198-a-ledger-derived-from-a-token-range-went-stale-when-a-row-jo.md) - A ledger derived from a token range went stale when a row joined the range
 - occurrences 3, severity medium, status fixed
@@ -99,17 +108,8 @@
 - **Signature:** A stored preference line states a motive or positive goal where the source stated only an exclusion, and a later decline cites that goal as its reason.
 - **Rule:** When compressing a preference, keep its polarity and scope (out versus merely ranked lower); never turn a motive clause into a gate, and use a stored preference as a reject reason only if it agrees with the rubric that scores it.
 
-### [INC-0680](../../incidents/INC-0680-re-checks-of-a-plan-revision-could-not-see-removed-condition.md) - Re-checks of a plan revision could not see removed conditions: one listed cells that got shorter, one checked only added text
-- occurrences 1, severity medium, status mitigated
-- **Signature:** A revision is verified by a proxy (which cells got shorter, whether the added text is sourced), and a condition the source requires is missing from a line that grew or was rewritten.
-- **Rule:** After any revision, diff old against new for removed words in every acceptance line and exit test, and compare each changed clause with the source requirement it traces to; neither a change in length nor a check that added text is sourced shows that a condition survived.
+The 3 entries below are listed by title only so this node stays under 12 KB. Open the page, or run `python3 tools/afm.py show INC-XXXX`, for its signature and rule.
 
-### [INC-0659](../../incidents/INC-0659-a-reviewer-called-a-correct-release-count-wrong-because-the.md) - A reviewer called a correct release count wrong because the feed had moved on since the document's date, and the real defect was a missing as-of date
-- occurrences 1, severity low, status mitigated
-- **Signature:** A review marks a number or a state as wrong after checking the live source, the document's date shows it was right when written, and the sentence carries no as-of date.
-- **Rule:** Write every time-varying fact with an as-of date; when reviewing one, check the document's date before calling it wrong, and report currency (stale since) separately from accuracy (wrong on its date).
-
-### [INC-0713](../../incidents/INC-0713-document-figures-were-written-without-computing-them-from-th.md) - Document figures were written without computing them from the underlying source at the time of writing
-- occurrences 1, severity low, status mitigated
-- **Signature:** A document states a count, line number or byte delta taken from an earlier computation, typed in, copied from a report header or written before the calculation that produces it.
-- **Rule:** Compute every reported count, line number, or delta from the underlying file or exact strings before writing it; in a generated brief, insert values computed by the script that writes it.
+- [INC-0680](../../incidents/INC-0680-re-checks-of-a-plan-revision-could-not-see-removed-condition.md) - Re-checks of a plan revision could not see removed conditions: one listed cells that got shorter, one checked only added text (n=1, medium)
+- [INC-0659](../../incidents/INC-0659-a-reviewer-called-a-correct-release-count-wrong-because-the.md) - A reviewer called a correct release count wrong because the feed had moved on since the document's date, and the real defect was a missing as-of date (n=1, low)
+- [INC-0721](../../incidents/INC-0721-a-record-drafted-from-an-earlier-log-entry-still-said-a-corr.md) - A record drafted from an earlier log entry still said a correction was due after it had been made (n=1, low)
