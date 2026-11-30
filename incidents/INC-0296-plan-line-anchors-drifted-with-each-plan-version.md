@@ -6,7 +6,7 @@ classes: [spec-and-scope, stale-module]
 severity: medium
 status: fixed
 topic: spec-and-scope/records-drift-or-lose-provenance
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0296 - Plan line anchors drifted with each plan version
@@ -42,6 +42,12 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 ## Transferable rule
 
 > Cite plan rows by identity; line drift alone is not a finding
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A cross-review looked up a source entry by physical line number and got another entry. Matching by the source row ID exposed the error.
 
 ## Related
 

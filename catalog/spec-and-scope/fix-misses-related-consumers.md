@@ -6,7 +6,7 @@
 
 **Rule:** Enumerate every sibling, call site, payload, and encoded rule affected by a change, then verify their exact contracts together; after a merge conflict inspect the entire merged file, including automatically resolved lines, and run the typecheck.
 
-9 incidents, 10 occurrences. Ordered by occurrences, then severity, then id.
+9 incidents, 11 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -16,6 +16,13 @@
 - **Rule:** When applying a fix, search for siblings of the named instance and report them
 - **Recurrences:**
   - 2026-11-27 - A rule from one review finding (refuse writes after a lease expires) was applied to one kind of write on a channel and not to the other; a second-model reviewer found it. Rule adopted: list every operation that crosses the boundary and apply the rule to each.
+
+### [INC-0677](../../incidents/INC-0677-a-plan-review-used-fixes-to-listed-rows-to-close-a-finding-a.md) - A plan review used fixes to listed rows to close a finding about every row
+- occurrences 2, severity medium, status mitigated
+- **Signature:** A finding about every row is treated as closed once the listed cases are fixed, but later reviews name more cases.
+- **Rule:** When a finding is quantified over every row, close it only on a complete per-row table produced under a written test, and have the reviewer rule on that table; the instances a review lists are samples of the scope, never the scope.
+- **Recurrences:**
+  - 2026-11-29 - A lead simulated a reviewer's repairs (bytes, structure, gates) before sending them: that proved the text applies cleanly, not that the list was complete, and the property stated of every row was not run over the whole table. One more row was missing; a ten-line script over the table finds it.
 
 ### [INC-0086](../../incidents/INC-0086-after-a-dependency-fix-two-rows-still-called-the-same-seed-f.md) - After a dependency fix, two rows still called the same seed function with different payloads
 - occurrences 1, severity medium, status fixed
@@ -36,11 +43,6 @@
 - occurrences 1, severity medium, status mitigated
 - **Signature:** One hard-coded external host was found in a page that must work offline, and a second, silent one existed on the server.
 - **Rule:** When one instance of a defect class appears, audit for the whole class before fixing only the instance.
-
-### [INC-0677](../../incidents/INC-0677-a-plan-review-used-fixes-to-listed-rows-to-close-a-finding-a.md) - A plan review used fixes to listed rows to close a finding about every row
-- occurrences 1, severity medium, status mitigated
-- **Signature:** A finding about every row is treated as closed once the listed cases are fixed, but later reviews name more cases.
-- **Rule:** When a finding is quantified over every row, close it only on a complete per-row table produced under a written test, and have the reviewer rule on that table; the instances a review lists are samples of the scope, never the scope.
 
 ### [INC-0459](../../incidents/INC-0459-a-new-required-argument-broke-an-older-direct-caller-that-th.md) - A new required argument broke an older direct caller that the change did not list
 - occurrences 1, severity low, status fixed

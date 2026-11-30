@@ -8,7 +8,7 @@ The signal you trust hides the truth: an outcome flag masks a chronically over-b
 
 **You are probably here if:** Logs, timing, counts or status look reassuring, but the underlying run, evidence or reported chronology cannot be verified.
 
-46 incidents filed here (59 occurrences); 59 more filed elsewhere are also tagged observability.
+47 incidents filed here (64 occurrences); 60 more filed elsewhere are also tagged observability.
 
 ## Topics
 
@@ -16,7 +16,7 @@ n = occurrences: incidents filed in the topic plus their repeats.
 
 | Topic | Go here if | n | Link |
 |---|---|---|---|
-| Missing evidence keeps findings unverified | You cannot verify a finding from inspectable evidence of the actual run, and repeated inspection still leaves the same questions open. | 20 | [missing-or-unverifiable-receipts](missing-or-unverifiable-receipts.md) |
+| Missing evidence keeps findings unverified | You cannot verify a finding from inspectable evidence of the actual run, and repeated inspection still leaves the same questions open. | 25 | [missing-or-unverifiable-receipts](missing-or-unverifiable-receipts.md) |
 | Timestamp labels disagree with the actual clock | A ruling, brief or receipt has a time ahead of the clock, a guessed label or a quoted clock value no call returned. | 17 | [clock-labels-without-clock-evidence](clock-labels-without-clock-evidence.md) |
 | A reassuring signal contradicts the underlying evidence | The reported result looks settled, but inspecting the actual target does not support what the signal or summary claims. | 15 | [misleading-metrics-and-status](misleading-metrics-and-status.md) |
 
@@ -46,7 +46,7 @@ Filed in this class but in none of its topics.
 
 ## Also tagged observability
 
-59 incidents filed under another home class also carry this class. Listed by the node where they live:
+60 incidents filed under another home class also carry this class. Listed by the node where they live:
 
 - [false-green/green-but-cases-never-ran](../false-green/green-but-cases-never-ran.md): INC-0239, INC-0253, INC-0266, INC-0283
 - [ipc-and-env](../ipc-and-env/README.md): INC-0049, INC-0059, INC-0068, INC-0325
@@ -78,6 +78,7 @@ Filed in this class but in none of its topics.
 - [test-isolation/green-alone-red-together](../test-isolation/green-alone-red-together.md): INC-0361
 - [test-isolation/the-test-itself-is-the-defect](../test-isolation/the-test-itself-is-the-defect.md): INC-0638
 - [tooling-paths](../tooling-paths/README.md): INC-0081
+- [tooling-paths/chain-ran-on-after-failure](../tooling-paths/chain-ran-on-after-failure.md): INC-0708
 - [tooling-paths/tool-defaults-not-target](../tooling-paths/tool-defaults-not-target.md): INC-0060
 
 ## Practices touching this class

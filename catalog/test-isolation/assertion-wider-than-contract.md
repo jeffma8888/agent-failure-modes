@@ -6,7 +6,7 @@
 
 **Rule:** Match the assertion to the contract: count only the identities the case created, never an unfiltered shared total or its delta; compare sorted copies for set membership; strip terminal codes, compare relative or resolved paths; derive expected inventories from source declarations, fail closed on a shape change; name explicitly, never by directory or pattern, the tool-owned paths a check skips.
 
-8 incidents, 8 occurrences. Ordered by occurrences, then severity, then id.
+8 incidents, 9 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -16,6 +16,13 @@
 - **Rule:** A test that counts a shared directory or table must count only what the case creates, by baseline delta or by name, because the per-test reset and seed change the total.
 - **Recurrences:**
   - [INC-0511](../../incidents/INC-0511-a-harness-test-failed-because-another-run-s-orphan-database.md) - 2026-11-02 - A harness test failed because another run's orphan database vanished mid-test, so the test depended on state it did not own
+
+### [INC-0537](../../incidents/INC-0537-a-protection-root-pinned-an-exact-seed-inventory-and-a-featu.md) - A protection root pinned an exact seed inventory, and a feature row that grew the seed turned it red
+- occurrences 2, severity low, status mitigated
+- **Signature:** An active root asserts an exact count of seeded records, and a feature branch adds more records.
+- **Rule:** A root that pins an exact inventory should derive it from the source declarations and fail closed on a shape change; a right-reason red from legitimate growth is fixed by a reviewed successor, never by the implementer editing the test.
+- **Recurrences:**
+  - 2026-11-29 - A cross-review verifier stopped on a hand-counted field total. Derive its expected total from the declared fields instead of entering it separately.
 
 ### [INC-0126](../../incidents/INC-0126-test-discovery-was-compared-with-an-absolute-scratch-prefix.md) - Test discovery was compared with an absolute scratch prefix that matched by accident, and guard omission mutants were not each killed
 - occurrences 1, severity medium, status fixed
@@ -41,8 +48,3 @@
 - occurrences 1, severity low, status fixed
 - **Signature:** A test failed after unrelated files were added.
 - **Rule:** Compare sorted copies when the contract is set membership, and keep order sensitive equality for contracts that define order
-
-### [INC-0537](../../incidents/INC-0537-a-protection-root-pinned-an-exact-seed-inventory-and-a-featu.md) - A protection root pinned an exact seed inventory, and a feature row that grew the seed turned it red
-- occurrences 1, severity low, status mitigated
-- **Signature:** An active root asserts an exact count of seeded records, and a feature branch adds more records.
-- **Rule:** A root that pins an exact inventory should derive it from the source declarations and fail closed on a shape change; a right-reason red from legitimate growth is fixed by a reviewed successor, never by the implementer editing the test.

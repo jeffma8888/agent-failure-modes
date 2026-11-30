@@ -8,7 +8,7 @@ Delegated work misfires at the handoff between lead and worker. The brief leaves
 
 **You are probably here if:** Delegated work stalls or misfires: finished files but no reply, a reviewer stopping at an author check, an order a rule refuses, a brief with a gap.
 
-51 incidents filed here (54 occurrences); 28 more filed elsewhere are also tagged delegation.
+53 incidents filed here (62 occurrences); 30 more filed elsewhere are also tagged delegation.
 
 ## Topics
 
@@ -16,11 +16,11 @@ n = occurrences: incidents filed in the topic plus their repeats.
 
 | Topic | Go here if | n | Link |
 |---|---|---|---|
-| The brief or plan left a gap the worker fell through | A worker scaffolded a loop a clause did not name, edited a file the brief never listed, stopped on an undefined term, got another role's template line, or hit a prerequisite the audit missed | 12 | [brief-or-plan-left-a-gap](brief-or-plan-left-a-gap.md) |
+| The brief or plan left a gap the worker fell through | A worker scaffolded a loop a clause did not name, edited a file the brief never listed, stopped on an undefined term, got another role's template line, or hit a prerequisite the audit missed | 14 | [brief-or-plan-left-a-gap](brief-or-plan-left-a-gap.md) |
+| Teammates finished on disk; the reply never came or went unnoticed | A thread shows finished or paused with no message, a reply arrived while you were busy and was never read, an output file stopped changing, or you are about to end a turn waiting on a message. | 12 | [finished-on-disk-no-reply](finished-on-disk-no-reply.md) |
+| Your order collided with a tool rule, permission ceiling, guard or pin | A teammate refused a ruled helper or cannot run a removal; a gate or command guard refused the target you named; an approval prompt fired despite a chat pre-approval; you broke a rule you wrote | 10 | [order-collides-with-rule-or-guard](order-collides-with-rule-or-guard.md) |
 | The reviewer or runner you named was not independent or not free | A reviewer stops at its own author check, runs the same model as the author, was pre-named and is busy when the artifact lands, would apply its own text, or an assignment breaks the independence rule | 10 | [reviewer-not-independent-or-free](reviewer-not-independent-or-free.md) |
-| Teammates finished on disk; the reply never came or went unnoticed | A thread shows finished or paused with no message, a reply arrived while you were busy and was never read, an output file stopped changing, or you are about to end a turn waiting on a message. | 9 | [finished-on-disk-no-reply](finished-on-disk-no-reply.md) |
-| Your order collided with a tool rule, permission ceiling, guard or pin | A teammate refused a ruled helper or cannot run a removal; a gate or command guard refused the target you named; an approval prompt fired despite a chat pre-approval; you broke a rule you wrote | 8 | [order-collides-with-rule-or-guard](order-collides-with-rule-or-guard.md) |
-| Parallel work stalls behind one busy owner, open decision or slot cap | Teammates sit idle while one part of a document, one busy owner, one undecided batch of amendments, a runtime cap or a brief low-load window holds everything. | 7 | [stalled-behind-one-owner-or-decision](stalled-behind-one-owner-or-decision.md) |
+| Parallel work stalls behind one busy owner, open decision or slot cap | Teammates sit idle while one part of a document, one busy owner, one undecided batch of amendments, a runtime cap or a brief low-load window holds everything. | 8 | [stalled-behind-one-owner-or-decision](stalled-behind-one-owner-or-decision.md) |
 | A record is guessed or stale, or lives only in a message or worktree | A wrong commit id in a message, a report naming the previous reviewer, a stale roster, a brief pointing at a tree-local path, text only in a message lost, or untracked worktree files as the only copy. | 6 | [guessed-or-stale-id-name-path](guessed-or-stale-id-name-path.md) |
 
 ## Class-level incidents
@@ -39,12 +39,13 @@ Filed in this class but in none of its topics.
 
 ## Also tagged delegation
 
-28 incidents filed under another home class also carry this class. Listed by the node where they live:
+30 incidents filed under another home class also carry this class. Listed by the node where they live:
 
 - [false-green/oracle-or-claim-written-from-memory](../false-green/oracle-or-claim-written-from-memory.md): INC-0042, INC-0651, INC-0657, INC-0694
 - [spec-and-scope/missing-or-late-prerequisites](../spec-and-scope/missing-or-late-prerequisites.md): INC-0109, INC-0115, INC-0242, INC-0304
 - [spec-and-scope/wrong-owner-path-or-scope](../spec-and-scope/wrong-owner-path-or-scope.md): INC-0074, INC-0076, INC-0197, INC-0251
 - [false-green/proxy-artifact-cited-as-evidence](../false-green/proxy-artifact-cited-as-evidence.md): INC-0232, INC-0233
+- [spec-and-scope/claims-outrun-available-evidence](../spec-and-scope/claims-outrun-available-evidence.md): INC-0704, INC-0706
 - [concurrency](../concurrency/README.md): INC-0557
 - [detector-fail-closed](../detector-fail-closed/README.md): INC-0693
 - [identity-and-keying/new-id-already-taken](../identity-and-keying/new-id-already-taken.md): INC-0671

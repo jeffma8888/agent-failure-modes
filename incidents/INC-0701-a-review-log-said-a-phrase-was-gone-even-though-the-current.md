@@ -6,7 +6,7 @@ classes: [spec-and-scope, false-green]
 severity: low
 status: open
 topic: spec-and-scope/claims-outrun-available-evidence
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0701 - A review log said a phrase was gone even though the current source page contained it
@@ -42,6 +42,12 @@ Checked: two reviews found the phrase on different dates and the lead confirmed 
 ## Transferable rule
 
 > Fetch and search the entire current source page before stating that particular text is absent.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A spot-check reported three phrases missing from a source page fetched with a 50 KB cap. The fetched size prompted a full fetch, which found all three before anything was written.
 
 ## Related
 

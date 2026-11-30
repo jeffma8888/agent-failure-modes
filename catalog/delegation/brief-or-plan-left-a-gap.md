@@ -6,7 +6,7 @@
 
 **Rule:** Close every hatch by name: forbid each escape route inline in one clause, list the only files a job may touch, define every term an independence rule uses, keep one template per role, derive dependency edges from what each file actually needs, and run a red check before the build agent starts.
 
-10 incidents, 12 occurrences. Ordered by occurrences, then severity, then id.
+10 incidents, 14 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -17,6 +17,14 @@
 - **Recurrences:**
   - 2026-11-27 - A story-to-specification map missed a dependency for a second client and then assigned a neighboring story by proximity. Rerunning the map and reading each pair against the acceptance text exposed the errors; derive each edge from the behavior the row actually promises.
   - 2026-11-27 - Two passes of a plan's dependency audit checked only that each story reaches the document specifying its surface, not the earlier story implementing the path its own test runs; the third pass found eight stories whose tests could only pass vacuously.
+
+### [INC-0678](../../incidents/INC-0678-a-per-row-prerequisite-sweep-read-acceptance-cells-and-exit.md) - A per-row prerequisite sweep read acceptance cells and exit tests but not the section that assigns each row its test level
+- occurrences 3, severity medium, status mitigated
+- **Signature:** A plan audit says every row reaches its prerequisites, yet a separate section of the same document (a verification or test-level section) assigns some rows to an environment they do not depend on.
+- **Rule:** Before sweeping a per-row property, list every place the document makes that kind of promise about a row (acceptance, exit tests, verification or test-level assignments) and sweep all of them; read each row together with the test level the document assigns to it.
+- **Recurrences:**
+  - 2026-11-29 - A plan reviewer's audit of which tests must depend on the installed stack read a verification table's evidence column and missed a test named in its column of steps to run there; the author, applying the repairs, listed it as a candidate it had not fixed. Audit the run column on its own.
+  - 2026-11-29 - A plan reviewer, having corrected from a verification table's evidence column to its column of steps a reviewer runs, treated that second column as the whole assignment; a third column names a case neither of the others assigns to any test. Reconciling all three with the exit tests exposed it.
 
 ### [INC-0016](../../incidents/INC-0016-anti-delegation-clause-must-forbid-scaffold-a-loop-too.md) - Anti-delegation clause must forbid 'scaffold a loop' too
 - occurrences 1, severity high, status mitigated
@@ -47,11 +55,6 @@
 - occurrences 1, severity medium, status mitigated
 - **Signature:** A rule says to stop if you authored or reviewed any part, and different agents read part and agent differently.
 - **Rule:** Define independence per agent instance, and name which artifacts block (wrote the test or judged its cases) and which only need disclosure (inventories, citation audits).
-
-### [INC-0678](../../incidents/INC-0678-a-per-row-prerequisite-sweep-read-acceptance-cells-and-exit.md) - A per-row prerequisite sweep read acceptance cells and exit tests but not the section that assigns each row its test level
-- occurrences 1, severity medium, status mitigated
-- **Signature:** A plan audit says every row reaches its prerequisites, yet a separate section of the same document (a verification or test-level section) assigns some rows to an environment they do not depend on.
-- **Rule:** Before sweeping a per-row property, list every place the document makes that kind of promise about a row (acceptance, exit tests, verification or test-level assignments) and sweep all of them; read each row together with the test level the document assigns to it.
 
 ### [INC-0644](../../incidents/INC-0644-a-brief-said-a-code-block-must-be-byte-identical-to-its-modu.md) - A brief said a code block must be byte-identical to its module, and the teammate planned to rename the checker's divider so the tests would sit in the document and still pass
 - occurrences 1, severity low, status mitigated

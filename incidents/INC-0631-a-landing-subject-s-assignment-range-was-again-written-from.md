@@ -14,7 +14,7 @@ recurrence_of: INC-0626
 
 **Catalog:** [root](../catalog/README.md) / [spec-and-scope](../catalog/spec-and-scope/README.md) / [Claims or instructions say more than the evidence supports](../catalog/spec-and-scope/claims-outrun-available-evidence.md)
 
-> **Recurrence of [INC-0626](./INC-0626-a-landing-subject-was-written-from-the-lead-s-expectation-of.md).** This record repeats an earlier failure and is kept for history; INC-0626 is the canonical record (5 occurrences in total) and carries the rule to apply.
+> **Recurrence of [INC-0626](./INC-0626-a-landing-subject-was-written-from-the-lead-s-expectation-of.md).** This record repeats an earlier failure and is kept for history; INC-0626 is the canonical record (6 occurrences in total) and carries the rule to apply.
 
 **Cost:** A landed commit subject named a wider range than its artifact, and an erratum records it.
 

@@ -6,7 +6,7 @@ classes: [spec-and-scope, observability]
 severity: medium
 status: fixed
 topic: spec-and-scope/requirements-and-limits-collide
-occurrences: 4
+occurrences: 6
 ---
 
 # INC-0127 - A document already at its hard size cap had no room for the next transcription, so the cap was met only after editing
@@ -45,8 +45,10 @@ Checked by the reviewer, engineer or lead who reported it. Not checked: whether 
 
 ## Recurrences
 
-Occurrences: 4. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 6. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-26 - A design document's first five sections used 69 KB of a 70 KB cap before the tail sections existed, forcing about 6 KB of trims over 70 exact-match edits; the skeleton had no per-section byte budget. A template check left to the end also found six sections missing a required table.
 - 2026-11-27 - A set of thirteen revisions consumed about 5,500 of the 5,548 bytes remaining under a document cap. Repeated byte counts showed that prose had to be trimmed five times during the work instead of budgeting trims first.
 - 2026-11-27 - Three sections exceeded byte allowances set in a capped document outline. A fill helper exposed the overruns; the follow-up rule required measuring each completed section against its allowance.
+- 2026-11-29 - A new status line for a byte-capped document was written without measuring it against the cap first. A budget assertion placed before the first write stopped the script, 11 bytes over; one retry. Rule: measure any text bound for a capped document before writing it.
+- 2026-11-29 - A status line for a byte-capped notes file was again written without measuring it first. The budget assertion stopped the script 13 bytes over the cap before any write; one retry. The assert-before-first-write rule held; measure capped text before writing it.

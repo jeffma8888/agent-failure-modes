@@ -6,7 +6,7 @@ classes: [detector-fail-open, detector-fail-closed, tooling-paths, observability
 severity: high
 status: fixed
 topic: detector-fail-open/wrong-parser-or-pattern
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0029 - When a check reports missing content, the extractor is the first suspect
@@ -42,6 +42,12 @@ The two counts were 81 against 83; reading the actual label format off disk reve
 ## Transferable rule
 
 > When a check reports missing content, suspect the extractor before the artifact: a false negative about content points at a destructive remedy. Count the units two ways (strict pattern versus loose structural) and let disagreement indict the measurement. Read the real format off disk before writing any repair, and never grade delegated work by a runner's success ledger.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A plan reviewer's quotation checker missed citations separated from their quotation by prose; a mismatch between the count of quotations found and the count checked stopped the append. Rule restated: assert that a checker covered every item before trusting its pass.
 
 ## Related
 

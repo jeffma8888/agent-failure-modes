@@ -6,7 +6,7 @@
 
 **Rule:** Pair every negative or absence check with a positive control from the same read and state that must flip it, use one negative per rejection reason, assert the exact error or element rather than any match, and for a reaction assert the target is absent before the action and present after it.
 
-12 incidents, 13 occurrences. Ordered by occurrences, then severity, then id.
+12 incidents, 14 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -16,6 +16,13 @@
 - **Rule:** Negative targets must exist; pair every guard with a positive control that must return the other value, and run one selftest on the real unpatched checker
 - **Recurrences:**
   - 2026-11-29 - A refusal check was planned before the operation it was supposed to reject would exist, so absence could stand in for refusal. The reviewer missed it on the first pass and found it when rechecking negative cases. Check that the operation exists before testing refusal.
+
+### [INC-0642](../../incidents/INC-0642-a-quote-check-passed-on-the-collector-s-own-annotations-beca.md) - A quote check passed on the collector's own annotations because it only asked whether the text appeared anywhere in the capture file
+- occurrences 2, severity medium, status fixed
+- **Signature:** A claim says the source names something, its supporting quote is in the capture file, and the same words are not on the live page.
+- **Rule:** Keep verbatim captures and collector notes in visibly separate blocks, and grade every quote against the verbatim block only; a match anywhere in a capture file is not a match in the source.
+- **Recurrences:**
+  - 2026-11-29 - A quotation-coverage count mixed a tool diagnostic in quotation marks with quotations from a document. Classify spans by their source before counting them. Not stated in the input: how the mixed count was noticed.
 
 ### [INC-0601](../../incidents/INC-0601-a-nested-driver-deleted-node-options-so-a-preload-capture-ne.md) - A nested driver deleted NODE_OPTIONS, so a preload capture never reached the nested harness and a zero counted from copied receipts was not zero
 - occurrences 1, severity high, status mitigated
@@ -51,11 +58,6 @@
 - occurrences 1, severity medium, status fixed
 - **Signature:** An assertion passed on a decoy that merely contained the expected text.
 - **Rule:** Prove a claim on the exact element or attribute, and show the oracle rejects a decoy
-
-### [INC-0642](../../incidents/INC-0642-a-quote-check-passed-on-the-collector-s-own-annotations-beca.md) - A quote check passed on the collector's own annotations because it only asked whether the text appeared anywhere in the capture file
-- occurrences 1, severity medium, status fixed
-- **Signature:** A claim says the source names something, its supporting quote is in the capture file, and the same words are not on the live page.
-- **Rule:** Keep verbatim captures and collector notes in visibly separate blocks, and grade every quote against the verbatim block only; a match anywhere in a capture file is not a match in the source.
 
 ### [INC-0058](../../incidents/INC-0058-a-broad-exception-handler-hid-the-difference-between-not-fou.md) - A broad exception handler hid the difference between 'not found' and 'unknown name'
 - occurrences 1, severity low, status fixed

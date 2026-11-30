@@ -8,7 +8,7 @@ Usable output, prior evidence or completion state is lost or left inaccessible. 
 
 **You are probably here if:** An interruption or edit loses output or prior evidence, or reviewed or completed work stays blocked or looks unfinished behind a hold or stale state.
 
-15 incidents filed here (17 occurrences); 20 more filed elsewhere are also tagged checkpoint.
+15 incidents filed here (19 occurrences); 20 more filed elsewhere are also tagged checkpoint.
 
 ## Incidents
 
@@ -21,6 +21,14 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - **Recurrences:**
   - 2026-11-26 - An approval was already in the review log, but the document header still called the same revision a draft. A later reviewer noticed the split; update the visible status in the same change that records approval.
   - 2026-11-29 - For four days a folder index showed outdated statuses for two documents: status had been changed in each document and never in the index. A third-round reviewer found it. Keep one status source, or update every copy in the same change and compare the copies by script.
+
+### [INC-0661](../../incidents/INC-0661-an-early-review-checkpoint-held-headings-but-no-findings.md) - An early review checkpoint held headings but no findings
+- occurrences 3, severity low, status mitigated
+- **Signature:** A review file exists early, but it still contains only headings after several checks have been completed.
+- **Rule:** Checkpoint completed checks and findings on disk every few checks or after a finding; do not count an outline with no results as a progress checkpoint.
+- **Recurrences:**
+  - 2026-11-29 - A curator left an empty checkpoint until writing the module in one pass. The input lists the curator's own re-reads as a check for the run, but does not say how this slip was noticed or report any lost work.
+  - 2026-11-29 - A curator's turn ended on the output limit before any edit was written. Write decisions to notes before a long edit, then make the edit in one scripted step.
 
 ### [INC-0006](../../incidents/INC-0006-checkpoint-first-a-killed-step-that-already-wrote-its-output.md) - Checkpoint-first: a killed step that already wrote its output still counts
 - occurrences 1, severity medium, status fixed
@@ -86,11 +94,6 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - occurrences 1, severity low, status mitigated
 - **Signature:** Plan rows read as open although merged work already delivered them.
 - **Rule:** When a freeze keeps a finished row open, record the delivering merge commit in its status text.
-
-### [INC-0661](../../incidents/INC-0661-an-early-review-checkpoint-held-headings-but-no-findings.md) - An early review checkpoint held headings but no findings
-- occurrences 1, severity low, status mitigated
-- **Signature:** A review file exists early, but it still contains only headings after several checks have been completed.
-- **Rule:** Checkpoint completed checks and findings on disk every few checks or after a finding; do not count an outline with no results as a progress checkpoint.
 
 ## Also tagged checkpoint
 

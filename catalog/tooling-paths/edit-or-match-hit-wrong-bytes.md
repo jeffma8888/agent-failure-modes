@@ -6,7 +6,7 @@
 
 **Rule:** Treat strings as bytes the tool will interpret: quote heredocs (<<'EOF'), anchor replacements on the whole unique line and diff afterwards, put specific rewrite rules before general ones, strip escape codes and trailing padding before matching, exclude your own command from process searches, and assert the match count.
 
-10 incidents, 10 occurrences. Ordered by occurrences, then severity, then id.
+12 incidents, 12 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -56,3 +56,13 @@
 - occurrences 1, severity low, status mitigated
 - **Signature:** A patch reports an error; the same change is retried, and inspection finds two copies of the insertion on disk.
 - **Rule:** Read the current target and diff after a failed patch before retrying; reconcile any writes already made and verify the completed change appears exactly once.
+
+### [INC-0709](../../incidents/INC-0709-counting-the-empty-field-after-a-final-newline-moved-an-inse.md) - Counting the empty field after a final newline moved an insertion one line late
+- occurrences 1, severity low, status open
+- **Signature:** A line scan places an insertion one line after the intended position in a file with a final newline.
+- **Rule:** Split text into lines with the terminators retained; do not count the empty field after a final newline as another line.
+
+### [INC-0711](../../incidents/INC-0711-an-anchored-insertion-put-a-script-statement-before-the-defi.md) - An anchored insertion put a script statement before the definition it needed
+- occurrences 1, severity low, status mitigated
+- **Signature:** The first run after an anchored insertion stops on an undefined name in the inserted line.
+- **Rule:** Anchor an insertion to the line it must follow rather than the nearest unique text; run the edited script before relying on it.

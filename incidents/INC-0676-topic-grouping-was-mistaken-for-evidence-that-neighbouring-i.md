@@ -6,7 +6,7 @@ classes: [spec-and-scope, identity-and-keying]
 severity: low
 status: mitigated
 topic: spec-and-scope/claims-outrun-available-evidence
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0676 - Topic grouping was mistaken for evidence that neighbouring incidents were repeats
@@ -42,6 +42,12 @@ Reported check: independent cross-model review reduced one group from nine propo
 ## Transferable rule
 
 > Mark a repeat only after comparing the candidate and canonical for the same mechanism AND the same preventing rule; topic membership or lexical similarity alone never establishes recurrence.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - Reviewing another module, a curator nearly decided two verdicts on a shared root cause alone, before testing whether the existing record's rule is one the new case's author could have followed. Caught on the curator's own re-reads.
 
 ## Provenance
 

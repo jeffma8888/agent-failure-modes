@@ -442,6 +442,8 @@ One rule per incident, ordered by severity then id.
 - **[INC-0694 / medium]** Treat a reviewer's suggested fix as unreviewed text: before forwarding it, apply it to a copy, hold it to the same checks as the author's text (its sources, decisions reserved elsewhere, inherited gates), and send any conflict to both reviewer and author for a ruling.
 - **[INC-0695 / medium]** Paste the report itself into the final message, verify the recipient-visible payload rather than accepting a send confirmation as proof of its contents, and retain any referenced file until the reader confirms receipt.
 - **[INC-0697 / medium]** Track a never-run write brief as pending; close the thread or cancel the brief before a target's status changes, and if it has already edited the target, restore the protected bytes from version control and append the new material with a script that proves both parts are unchanged.
+- **[INC-0703 / medium]** For each assertion a test makes, check three prerequisites separately: what produces the asserted state, what reads it back, and where the test runs; a repair that supplies one of them does not show that the other two are present.
+- **[INC-0706 / medium]** Before logging one teammate's fault on another teammate's word, open the artifact the claim is about, such as the review or the page; an entry that names who erred needs the same evidence as a finding.
 - **[INC-0046 / low]** In any script that writes externally, order every fallible local step first and every external write last, and dry-run the WHOLE script end to end against scratch copies before the real run, not just its hardest step.
 - **[INC-0047 / low]** In ordered rewrite lists (sed scripts, replacement files, routing tables) put specific rules before general ones, and verify on the OUTPUT, not on the rules.
 - **[INC-0048 / low]** Never cite an identifier produced by a step that has not returned yet. If call B needs a value from call A, B goes in a later block and quotes what A actually returned.
@@ -708,6 +710,19 @@ One rule per incident, ordered by severity then id.
 - **[INC-0699 / low]** Name the step that produced each reported result, and reread the note against the actual tool output to separate what the tool printed from what you derived independently.
 - **[INC-0700 / low]** Read briefs in the required order, resolve any overriding instructions before acting on either brief, and issue governed reads in a later block.
 - **[INC-0701 / low]** Fetch and search the entire current source page before stating that particular text is absent.
+- **[INC-0702 / low]** Expand every range of ids and every step named by description into ids before classifying the items of a table; a scan that counts only ids typed out in a cell misses the rest.
+- **[INC-0704 / low]** Take every statement about a path in a dependency graph, such as which edge or stories carry a prerequisite, from a query on the graph, not from reading rows; a check that the prerequisite is reached does not show through what.
+- **[INC-0705 / low]** Write beside every hash the exact bytes it covers and the command that printed it, and beside every verified fact the command that verified it; where both files exist, verify by comparing them, since a hash in notes is a pointer, not the oracle.
+- **[INC-0707 / low]** Key extracted entries by source ID and assert that the extracted and source ID sets are equal before comparing anything else.
+- **[INC-0708 / low]** Run a brittle read separately from writes; check the listing format before strict parsing, or use a parser that accepts its trailing text.
+- **[INC-0709 / low]** Split text into lines with the terminators retained; do not count the empty field after a final newline as another line.
+- **[INC-0710 / low]** Set an explicit foreground timeout on a call that may run long, and check that the command has finished before using its output; if the task continues in the background, wait for completion.
+- **[INC-0711 / low]** Anchor an insertion to the line it must follow rather than the nearest unique text; run the edited script before relying on it.
+- **[INC-0712 / low]** Disable bytecode generation in an import-based validator before it imports the files it checks; do not depend on every caller setting a flag.
+- **[INC-0713 / low]** Compute every reported count, line number, or delta from the underlying file or exact strings before writing it; in a generated brief, insert values computed by the script that writes it.
+- **[INC-0714 / low]** Read the candidate records before drafting, open a record's page before citing it or listing it as related, and complete the reads an evidence cell claims before writing it; search results and rule summaries are not the page.
+- **[INC-0715 / low]** When a brief says you do not run version control, make your baseline by copying the file to scratch before the first edit and diff against that copy; a read-only version-control command is still one the brief rules out.
+- **[INC-0716 / low]** Scan the handoff for forbidden words after every edit, including words inside quotations.
 
 ## Practices
 

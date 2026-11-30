@@ -6,7 +6,7 @@ classes: [spec-and-scope, false-green]
 severity: low
 status: mitigated
 topic: spec-and-scope/records-drift-or-lose-provenance
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0685 - Sentence punctuation changed the bytes inside purportedly exact quotes
@@ -42,6 +42,12 @@ The reviewer checked every excerpt against an exact source span and identified t
 ## Transferable rule
 
 > Keep added punctuation outside verbatim quotes and verify the complete text inside each pair of quotation marks against a contiguous span of the source.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - In a handoff, an author removed an ellipsis from inside a quotation. Caught by the author's own re-read of each quotation against its page. Rule restated: a quotation is character-exact, or it is a paraphrase without quotation marks.
 
 ## Related
 

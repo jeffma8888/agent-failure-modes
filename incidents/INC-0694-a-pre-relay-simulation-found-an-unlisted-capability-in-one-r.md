@@ -6,7 +6,7 @@ classes: [false-green, delegation, spec-and-scope]
 severity: medium
 status: mitigated
 topic: false-green/oracle-or-claim-written-from-memory
-occurrences: 1
+occurrences: 3
 ---
 
 # INC-0694 - A pre-relay simulation found an unlisted capability in one review amendment and gate changes for thirteen stories from dependency edits
@@ -42,6 +42,13 @@ Checked: the replacements were applied to a copy, the inherited gates were diffe
 ## Transferable rule
 
 > Treat a reviewer's suggested fix as unreviewed text: before forwarding it, apply it to a copy, hold it to the same checks as the author's text (its sources, decisions reserved elsewhere, inherited gates), and send any conflict to both reviewer and author for a ruling.
+
+## Recurrences
+
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A curator checked each of a reviewer's replacement texts against its source row: applied as written, they would have dropped six facts the rows state, so six became third texts. A replacement that removes an unsupported sentence can also remove a supported one.
+- 2026-11-29 - A curator tested a reviewer's replacement texts by asking whether each clause could be pointed to in its source, and found six that dropped a stated fact or added an unstated one, and one more addition in a field no finding covered. Apply the support test to a reviewer's replacement text as well.
 
 ## Related
 

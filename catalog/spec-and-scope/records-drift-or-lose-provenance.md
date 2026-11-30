@@ -6,7 +6,7 @@
 
 **Rule:** Pin derived records to current source revisions, preserve reviewed bytes, and reconcile citations, counts, rulings, and signatures against the exact source; diff unchanged ranges before reviewing the actual delta.
 
-18 incidents, 21 occurrences. Ordered by occurrences, then severity, then id.
+19 incidents, 24 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -18,12 +18,26 @@
   - 2026-11-19 - Hand-typed incident and class counts in a public repository description went stale as the corpus grew. A human noticed; tools/sync_repo_meta.py now generates the description from the corpus and the push checklist requires it. Cost: stale metadata and correction; no time estimate.
   - 2026-11-27 - A traceability table and the per-item trace column represented the same mapping but disagreed in about twenty places. A consistency script exposed the divergence; compare the mappings mechanically or generate one from the other.
 
+### [INC-0296](../../incidents/INC-0296-plan-line-anchors-drifted-with-each-plan-version.md) - Plan line anchors drifted with each plan version
+- occurrences 2, severity medium, status fixed
+- **Signature:** Correct line citations became off by one after a later plan revision.
+- **Rule:** Cite plan rows by identity; line drift alone is not a finding
+- **Recurrences:**
+  - 2026-11-29 - A cross-review looked up a source entry by physical line number and got another entry. Matching by the source row ID exposed the error.
+
 ### [INC-0302](../../incidents/INC-0302-a-plan-revision-left-stale-operative-text-that-only-an-indep.md) - A plan revision left stale operative text that only an independent review caught
 - occurrences 2, severity medium, status fixed
 - **Signature:** A revised plan still directed work to a superseded file and carried wrong counts.
 - **Rule:** After a revision, check every operative sentence and count against the replacement, using a reviewer who did not write it
 - **Recurrences:**
   - 2026-11-29 - A wrong count in a draft brief was first patched by adding a correction inside the sentence, which left the old count operative beside the new one; the writer rewrote the sentence whole before sending.
+
+### [INC-0685](../../incidents/INC-0685-sentence-punctuation-changed-the-bytes-inside-purportedly-ex.md) - Sentence punctuation changed the bytes inside purportedly exact quotes
+- occurrences 2, severity low, status mitigated
+- **Signature:** An exact-span check cannot find the text inside the quotation marks, but finds it when surrounding sentence punctuation is removed.
+- **Rule:** Keep added punctuation outside verbatim quotes and verify the complete text inside each pair of quotation marks against a contiguous span of the source.
+- **Recurrences:**
+  - 2026-11-29 - In a handoff, an author removed an ellipsis from inside a quotation. Caught by the author's own re-read of each quotation against its page. Rule restated: a quotation is character-exact, or it is a paraphrase without quotation marks.
 
 ### [INC-0055](../../incidents/INC-0055-a-scope-cut-was-mapped-against-the-previous-version-of-its-b.md) - A scope cut was mapped against the previous version of its baseline document
 - occurrences 1, severity medium, status fixed
@@ -49,11 +63,6 @@
 - occurrences 1, severity medium, status fixed
 - **Signature:** The unchanged part cost review time and hid the real delta.
 - **Rule:** Diff the downstream table first when a revision only adds upstream rows
-
-### [INC-0296](../../incidents/INC-0296-plan-line-anchors-drifted-with-each-plan-version.md) - Plan line anchors drifted with each plan version
-- occurrences 1, severity medium, status fixed
-- **Signature:** Correct line citations became off by one after a later plan revision.
-- **Rule:** Cite plan rows by identity; line drift alone is not a finding
 
 ### [INC-0326](../../incidents/INC-0326-a-signer-recomputed-the-declared-digest-before-signing-and-k.md) - A signer recomputed the declared digest before signing and kept the signature outside the hashed range
 - occurrences 1, severity medium, status fixed
@@ -100,7 +109,7 @@
 - **Signature:** A review marks a number or a state as wrong after checking the live source, the document's date shows it was right when written, and the sentence carries no as-of date.
 - **Rule:** Write every time-varying fact with an as-of date; when reviewing one, check the document's date before calling it wrong, and report currency (stale since) separately from accuracy (wrong on its date).
 
-### [INC-0685](../../incidents/INC-0685-sentence-punctuation-changed-the-bytes-inside-purportedly-ex.md) - Sentence punctuation changed the bytes inside purportedly exact quotes
+### [INC-0713](../../incidents/INC-0713-document-figures-were-written-without-computing-them-from-th.md) - Document figures were written without computing them from the underlying source at the time of writing
 - occurrences 1, severity low, status mitigated
-- **Signature:** An exact-span check cannot find the text inside the quotation marks, but finds it when surrounding sentence punctuation is removed.
-- **Rule:** Keep added punctuation outside verbatim quotes and verify the complete text inside each pair of quotation marks against a contiguous span of the source.
+- **Signature:** A document states a count, line number or byte delta taken from an earlier computation, typed in, copied from a report header or written before the calculation that produces it.
+- **Rule:** Compute every reported count, line number, or delta from the underlying file or exact strings before writing it; in a generated brief, insert values computed by the script that writes it.

@@ -8,7 +8,7 @@ Independent agents or sessions contend for one shared resource - a rate-limited 
 
 **You are probably here if:** Jobs stall, race or vanish because several agents or runs share one thing: a provider quota, a host lock or load gate, a cluster, a worktree, a script.
 
-20 incidents filed here (24 occurrences); 17 more filed elsewhere are also tagged concurrency.
+20 incidents filed here (25 occurrences); 17 more filed elsewhere are also tagged concurrency.
 
 ## Incidents
 
@@ -29,6 +29,13 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - **Rule:** Delete only the files you created, by name, never a parent directory you were pointed at; a successful create-parents call says nothing about ownership. Give each worker its own scratch subdirectory, never run a live control process from shared temp space, and report every delete.
 - **Recurrences:**
   - 2026-11-29 - An author's end-of-run clean-up removed cache files in the lead's scratch folder that the author had not created; reported in the author's own account. Rule restated: delete only what you created.
+
+### [INC-0700](../../incidents/INC-0700-a-parallel-batch-issued-later-reads-before-either-of-two-ord.md) - A parallel batch issued later reads before either of two ordered briefs could govern them
+- occurrences 2, severity low, status open
+- **Signature:** A call reads an overriding brief in the same parallel block as actions the brief is supposed to govern.
+- **Rule:** Read briefs in the required order, resolve any overriding instructions before acting on either brief, and issue governed reads in a later block.
+- **Recurrences:**
+  - 2026-11-29 - A curator read ordered briefs in parallel, so one could not inform the next. The input reports a draft-to-source re-read for the run, but does not say how the ordering slip was noticed or report an incorrect read that followed.
 
 ### [INC-0011](../../incidents/INC-0011-concurrent-agent-brains-silently-starve-and-kill-each-other.md) - Concurrent agent brains silently starve and kill each other
 - occurrences 1, severity critical, status mitigated
@@ -75,13 +82,9 @@ This class has no topics, so this node is the leaf. Ordered by occurrences, then
 - **Signature:** A script that other threads run is rewritten in place, and a running shell fails at a line number that no longer matches.
 - **Rule:** Never rewrite a script in place while any process may run it; write a new file and switch names, and quote the helper hash in the evidence that used it.
 
-### [INC-0554](../../incidents/INC-0554-a-host-wide-load-gate-held-a-one-shot-time-windowed-check-un.md) - A host-wide load gate held a one-shot, time-windowed check until its window passed, because processes outside the team drove the load
-- occurrences 1, severity medium, status open
-- **Signature:** Every runtime job, from a full suite to one read-only browser check, waits for the same host one-minute load average to fall under a fixed limit, while processes the team does not own set that load.
-- **Rule:** Do not let one host-wide load threshold admit every job alike: size the gate to the job, attribute the load to its owners first, and reserve capacity for any observation that has a deadline.
-
 The 8 entries below are listed by title only so this node stays under 12 KB. Open the page, or run `python3 tools/afm.py show INC-XXXX`, for its signature and rule.
 
+- [INC-0554](../../incidents/INC-0554-a-host-wide-load-gate-held-a-one-shot-time-windowed-check-un.md) - A host-wide load gate held a one-shot, time-windowed check until its window passed, because processes outside the team drove the load (n=1, medium)
 - [INC-0575](../../incidents/INC-0575-a-lock-design-passed-its-own-14-tests-and-a-reviewer-s-four.md) - A lock design passed its own 14 tests, and a reviewer's four forced interleavings each broke it (n=1, medium)
 - [INC-0445](../../incidents/INC-0445-a-migration-lock-covered-the-whole-branch-when-it-needed-to.md) - A migration lock covered the whole branch when it needed to cover only the generators and schema paths (n=1, low)
 - [INC-0471](../../incidents/INC-0471-drafts-proposed-test-database-ports-by-reading-tracked-text.md) - Drafts proposed test database ports by reading tracked text, and two clashed with each other and two with live listeners (n=1, low)
@@ -89,7 +92,6 @@ The 8 entries below are listed by title only so this node stays under 12 KB. Ope
 - [INC-0556](../../incidents/INC-0556-a-polling-host-lock-does-not-serve-waiters-in-order-so-a-tes.md) - A polling host lock does not serve waiters in order, so a test run queued after its own setup took the lock first and failed on a database setup had not created (n=1, low)
 - [INC-0557](../../incidents/INC-0557-the-lock-holder-waited-for-the-load-to-fall-while-still-hold.md) - The lock holder waited for the load to fall while still holding the host lock, and eleven agents fed that one lock, so waits of 20 minutes became normal (n=1, low)
 - [INC-0558](../../incidents/INC-0558-two-agents-cancelled-their-queued-heavy-jobs-by-task-id-duri.md) - Two agents cancelled their queued heavy jobs by task id during a pause, but the queued shells survived; one later took the host lock and ran its test after the agent had reported it cancelled (n=1, low)
-- [INC-0700](../../incidents/INC-0700-a-parallel-batch-issued-later-reads-before-either-of-two-ord.md) - A parallel batch issued later reads before either of two ordered briefs could govern them (n=1, low)
 
 ## Also tagged concurrency
 

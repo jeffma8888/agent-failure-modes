@@ -6,7 +6,7 @@ classes: [checkpoint]
 severity: low
 status: mitigated
 topic: null
-occurrences: 1
+occurrences: 3
 ---
 
 # INC-0661 - An early review checkpoint held headings but no findings
@@ -42,3 +42,10 @@ The reviewers noticed the missing or delayed entries in their own runs. Recovery
 ## Transferable rule
 
 > Checkpoint completed checks and findings on disk every few checks or after a finding; do not count an outline with no results as a progress checkpoint.
+
+## Recurrences
+
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A curator left an empty checkpoint until writing the module in one pass. The input lists the curator's own re-reads as a check for the run, but does not say how this slip was noticed or report any lost work.
+- 2026-11-29 - A curator's turn ended on the output limit before any edit was written. Write decisions to notes before a long edit, then make the edit in one scripted step.

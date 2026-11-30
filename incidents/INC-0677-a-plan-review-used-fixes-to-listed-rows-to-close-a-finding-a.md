@@ -6,7 +6,7 @@ classes: [spec-and-scope, false-green]
 severity: medium
 status: mitigated
 topic: spec-and-scope/fix-misses-related-consumers
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0677 - A plan review used fixes to listed rows to close a finding about every row
@@ -42,6 +42,12 @@ Checked: the reviews surfaced more instances, and the keyword probe still return
 ## Transferable rule
 
 > When a finding is quantified over every row, close it only on a complete per-row table produced under a written test, and have the reviewer rule on that table; the instances a review lists are samples of the scope, never the scope.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A lead simulated a reviewer's repairs (bytes, structure, gates) before sending them: that proved the text applies cleanly, not that the list was complete, and the property stated of every row was not run over the whole table. One more row was missing; a ten-line script over the table finds it.
 
 ## Related
 

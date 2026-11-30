@@ -6,7 +6,7 @@ classes: [delegation, false-green]
 severity: medium
 status: mitigated
 topic: delegation/finished-on-disk-no-reply
-occurrences: 1
+occurrences: 4
 ---
 
 # INC-0695 - An author's final message was the unexpanded text of a command meant to print its report; the send confirmation was taken as delivery and the report file deleted
@@ -42,6 +42,14 @@ Checked: the lead read the literal message, looked for the named file and recons
 ## Transferable rule
 
 > Paste the report itself into the final message, verify the recipient-visible payload rather than accepting a send confirmation as proof of its contents, and retain any referenced file until the reader confirms receipt.
+
+## Recurrences
+
+Occurrences: 4. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A curator's final message arrived as an unexpanded command substitution naming a report file that was never written; its review file was complete. The lead caught it by reading the message's first line and listing the directory.
+- 2026-11-29 - A final report arrived wrapped in literal shell syntax despite a plain-text instruction. The recipient checked its first and last lines and stripped the wrapper; this time the report text itself was complete.
+- 2026-11-29 - A reviewer's final message used a literal shell substitution around a here-document despite a plain-text instruction. The lead saw the wrapper on the first and last lines; the full report was inside, so nothing was lost. The lead now checks both lines of every report for shell syntax.
 
 ## Related
 

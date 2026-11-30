@@ -6,7 +6,7 @@
 
 **Rule:** Trace each step to its actual inputs, declared callable seams, owners, and approvals, then order required prerequisites before consumers without inventing dependencies or stubs.
 
-12 incidents, 12 occurrences. Ordered by occurrences, then severity, then id.
+13 incidents, 13 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -54,6 +54,11 @@
 - occurrences 1, severity medium, status fixed
 - **Signature:** A spec required records emitted early in a run to carry an identifier that was not created until later in the run.
 - **Rule:** Put the authorization point before the first event that must carry the identity, and test the forged-object negative
+
+### [INC-0703](../../incidents/INC-0703-a-repair-gave-two-tests-the-deployment-they-run-on-but-the-p.md) - A repair gave two tests the deployment they run on, but the path that reads back the state they assert was outside their dependencies
+- occurrences 1, severity medium, status mitigated
+- **Signature:** A repair adds the deployment a test runs on, and the test still cannot run, because the path that reads back the state it asserts is not among its dependencies.
+- **Rule:** For each assertion a test makes, check three prerequisites separately: what produces the asserted state, what reads it back, and where the test runs; a repair that supplies one of them does not show that the other two are present.
 
 ### [INC-0063](../../incidents/INC-0063-a-spec-that-tightened-validation-before-the-data-migration-m.md) - A spec that tightened validation before the data migration made every real-data test fail
 - occurrences 1, severity low, status fixed

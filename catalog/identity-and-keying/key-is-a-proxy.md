@@ -6,7 +6,7 @@
 
 **Rule:** Identify a thing by its canonical identity and derive everything else from it: compare resolved real paths not strings, verify path-to-digest pairs not membership, derive display names from ids, record the tool versions with any stored proof and compare them at use, read identities from the log rather than memory, and keep one fact per field.
 
-7 incidents, 7 occurrences. Ordered by occurrences, then severity, then id.
+8 incidents, 8 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -44,3 +44,8 @@
 - occurrences 1, severity low, status fixed
 - **Signature:** Two commits were named the wrong way round in an instruction.
 - **Rule:** Read the log for every commit a job text names before acting on it, and record the correction
+
+### [INC-0707](../../incidents/INC-0707-a-document-comparison-ran-on-missing-or-incorrectly-keyed-en.md) - A document comparison ran on missing or incorrectly keyed entries
+- occurrences 1, severity low, status mitigated
+- **Signature:** One parser omits requirements in other priority forms; another reports mismatches with titles as its keys.
+- **Rule:** Key extracted entries by source ID and assert that the extracted and source ID sets are equal before comparing anything else.

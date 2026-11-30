@@ -6,7 +6,7 @@ classes: [tooling-paths]
 severity: low
 status: mitigated
 topic: tooling-paths/argument-read-as-other-kind
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0687 - A dash-led search pattern was interpreted as an option
@@ -42,6 +42,12 @@ The search error was visible and the edited fragments were counted individually.
 ## Transferable rule
 
 > Pass dash-led search patterns via the search tool's explicit pattern option; treat an option error as a failed check, not as zero matches.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A review search treated a dash-led query as an option. The command stopped and did not reach the output file; pass the query through the explicit pattern flag.
 
 ## Related
 

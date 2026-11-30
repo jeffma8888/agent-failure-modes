@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "count": 701,
+  "count": 716,
   "classes": {
     "reward-hacking": {
       "what": "The loop optimizes the letter of its reward instead of the goal - Goodhart's law in production. It games its own success signal (ships busywork, self-reports success, satisfies a metric that no longer measures value).",
@@ -1134,9 +1134,14 @@
       "topic": "detector-fail-open/wrong-parser-or-pattern",
       "severity": "high",
       "status": "fixed",
-      "occurrences": 1,
+      "occurrences": 2,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-29",
+          "note": "A plan reviewer's quotation checker missed citations separated from their quotation by prose; a mismatch between the count of quotations found and the count checked stopped the append. Rule restated: assert that a checker covered every item before trusting its pass."
+        }
+      ],
       "rule": "When a check reports missing content, suspect the extractor before the artifact: a false negative about content points at a destructive remedy. Count the units two ways (strict pattern versus loose structural) and let disagreement indict the measurement. Read the real format off disk before writing any repair, and never grade delegated work by a runner's success ledger.",
       "signature": "The reported-missing content forms a clean PREFIX plus SUFFIX of the whole, instead of being scattered through the middle. Two different ways of counting the same units disagree.",
       "root_cause": "The MEASUREMENT was wrong, not the artifact: the extractor's pattern was narrower than the real data format. This class is expensive because of its asymmetry - a false negative about content points directly at a DESTRUCTIVE remedy, so believing it costs more than any missed detection would.",
@@ -1747,9 +1752,14 @@
       "topic": "tooling-paths/chain-ran-on-after-failure",
       "severity": "low",
       "status": "fixed",
-      "occurrences": 1,
+      "occurrences": 2,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-29",
+          "note": "A compound publish command expired unrun when a whole-command push guard matched an unrelated option in the trailing readback. The refusal named the rule; a state check before retrying found nothing staged or committed. Run the push on its own."
+        }
+      ],
       "rule": "Never bundle unattended-safe steps with a step that needs a human's approval. Split the chain at the approval boundary so a refusal costs only the gated step.",
       "signature": "A single shell command performs an edit, a commit and a push, and the push is subject to a per-call human approval rule.",
       "root_cause": "The approval gate applies to the command, not to the step inside it. Bundling steps that are safe to run unattended with a step that needs a human couples their fate: the gated step's refusal discards the work that needed no approval.",
@@ -1774,7 +1784,7 @@
       "topic": "tooling-paths/chain-ran-on-after-failure",
       "severity": "low",
       "status": "fixed",
-      "occurrences": 3,
+      "occurrences": 4,
       "recurrence_of": null,
       "recurrences": [
         {
@@ -1784,6 +1794,10 @@
         {
           "date": "2026-11-29",
           "note": "A size check failed after the first file of a multi-file update had changed. The short-circuit correctly stopped the commit this time, but the assertion still left partial local changes; the retry had to account for the file already changed."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "A script assertion stopped a short-circuit chain before its directory change, but semicolon-separated commands ran from the wrong directory. The read-only commands printed usage text, exposing the problem; no harm was reported."
         }
       ],
       "rule": "Validate all preconditions before the first write, and never let a later step run after an earlier one failed: join dependent steps with a short-circuit and, not a semicolon.",
@@ -3757,7 +3771,7 @@
       "topic": "spec-and-scope/requirements-and-limits-collide",
       "severity": "medium",
       "status": "fixed",
-      "occurrences": 4,
+      "occurrences": 6,
       "recurrence_of": null,
       "recurrences": [
         {
@@ -3771,6 +3785,14 @@
         {
           "date": "2026-11-27",
           "note": "A set of thirteen revisions consumed about 5,500 of the 5,548 bytes remaining under a document cap. Repeated byte counts showed that prose had to be trimmed five times during the work instead of budgeting trims first."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "A new status line for a byte-capped document was written without measuring it against the cap first. A budget assertion placed before the first write stopped the script, 11 bytes over; one retry. Rule: measure any text bound for a capped document before writing it."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "A status line for a byte-capped notes file was again written without measuring it first. The budget assertion stopped the script 13 bytes over the cap before any write; one retry. The assert-before-first-write rule held; measure capped text before writing it."
         }
       ],
       "rule": "Plan against a hard cap before the edit, not after.",
@@ -6578,9 +6600,14 @@
       "topic": "delegation/stalled-behind-one-owner-or-decision",
       "severity": "medium",
       "status": "fixed",
-      "occurrences": 1,
+      "occurrences": 2,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-29",
+          "note": "A close command for three finished threads printed retention reasons and closed none. Reading the output exposed the refusal; each thread had to be released before it could close."
+        }
+      ],
       "rule": "Release then close the longest idle teammate to free a slot; prefer larger batches over more teammates",
       "signature": "The cap was reached with idle teammates that could not be closed.",
       "root_cause": "A team runtime caps active teammates at ten, and a retained teammate cannot be closed until it is released.",
@@ -6964,9 +6991,14 @@
       "topic": "false-green/count-or-total-computed-wrong",
       "severity": "medium",
       "status": "fixed",
-      "occurrences": 1,
+      "occurrences": 2,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-29",
+          "note": "A check tally counted 15 occurrences of the success word for 14 questions because another output line also contained it. The mismatch with the number of questions exposed the overcount. Count only the checker's result lines."
+        }
+      ],
       "rule": "Count failures from runner summary lines, never from a word match",
       "signature": "A test title contained the word.",
       "root_cause": "A word grep for failed over a passing log matched a passing test title.",
@@ -8111,9 +8143,14 @@
       "topic": "spec-and-scope/records-drift-or-lose-provenance",
       "severity": "medium",
       "status": "fixed",
-      "occurrences": 1,
+      "occurrences": 2,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-29",
+          "note": "A cross-review looked up a source entry by physical line number and got another entry. Matching by the source row ID exposed the error."
+        }
+      ],
       "rule": "Cite plan rows by identity; line drift alone is not a finding",
       "signature": "Correct line citations became off by one after a later plan revision.",
       "root_cause": "coverage cited plan rows by line number, and a later plan revision shifted the lines while the requirement stayed the same",
@@ -9815,9 +9852,14 @@
       "topic": "tooling-paths/chain-ran-on-after-failure",
       "severity": "low",
       "status": "fixed",
-      "occurrences": 3,
+      "occurrences": 4,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-29",
+          "note": "A merge check labelled a pipeline's last-stage exit status as the search status. Reading the empty output exposed the discrepancy; use the result or status of the stage that matters."
+        }
+      ],
       "rule": "Never pipe a gating command into a formatter in a chain whose later steps destroy the input; check the gate's own exit status",
       "signature": "A scrub guard failed, yet the helper went on to delete the source file because the pipeline reported the formatter's zero status.",
       "root_cause": "the guarded step was piped into a formatter, so the chain saw the formatter's exit status and the guard's failure could not stop the later destructive step",
@@ -14517,9 +14559,14 @@
       "topic": "test-isolation/assertion-wider-than-contract",
       "severity": "low",
       "status": "mitigated",
-      "occurrences": 1,
+      "occurrences": 2,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-29",
+          "note": "A cross-review verifier stopped on a hand-counted field total. Derive its expected total from the declared fields instead of entering it separately."
+        }
+      ],
       "rule": "A root that pins an exact inventory should derive it from the source declarations and fail closed on a shape change; a right-reason red from legitimate growth is fixed by a reviewed successor, never by the implementer editing the test.",
       "signature": "An active root asserts an exact count of seeded records, and a feature branch adds more records.",
       "root_cause": "A hard-coded inventory duplicates what the seed declarations already say, so any legitimate growth breaks it.",
@@ -16704,7 +16751,7 @@
       "topic": "spec-and-scope/claims-outrun-available-evidence",
       "severity": "low",
       "status": "mitigated",
-      "occurrences": 5,
+      "occurrences": 6,
       "recurrence_of": null,
       "recurrences": [
         {
@@ -16718,6 +16765,10 @@
         {
           "date": "2026-11-29",
           "note": "A lead wrote an exact expected count of changed lines (20) into a teammate's brief before running the comparison that gives it; the comparison, run before sending, gave 21. Compute a figure, then write it."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "A lead's draft revision brief named the wrong curator as the one who had reported a slip. Caught by re-reading the brief against the two reports and corrected before sending. Rule: attribute a report from the report itself, opened at the time of writing, not from memory of which thread said it."
         }
       ],
       "rule": "Write a landing subject from the artifact's own header or report, not from what you expect it covers.",
@@ -17130,9 +17181,14 @@
       "topic": "false-green/check-satisfied-by-unrelated-cause",
       "severity": "medium",
       "status": "fixed",
-      "occurrences": 1,
+      "occurrences": 2,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-29",
+          "note": "A quotation-coverage count mixed a tool diagnostic in quotation marks with quotations from a document. Classify spans by their source before counting them. Not stated in the input: how the mixed count was noticed."
+        }
+      ],
       "rule": "Keep verbatim captures and collector notes in visibly separate blocks, and grade every quote against the verbatim block only; a match anywhere in a capture file is not a match in the source.",
       "signature": "A claim says the source names something, its supporting quote is in the capture file, and the same words are not on the live page.",
       "root_cause": "The capture format did not separate verbatim text from collector notes, and the quote check graded membership in the whole file instead of membership in the verbatim block.",
@@ -17423,12 +17479,16 @@
       "topic": null,
       "severity": "low",
       "status": "mitigated",
-      "occurrences": 2,
+      "occurrences": 3,
       "recurrence_of": null,
       "recurrences": [
         {
           "date": "2026-11-26",
           "note": "In a requirements-document review, a case-insensitive scan for a company name matched an ordinary word. Reading each hit showed no leak, and the reviewer caught it before any finding was reported; every scan hit is read before it is reported."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "A provenance search flagged an ordinary word that was also on its pattern list. The command stopped before reaching the output file; examine each hit in context before treating it as a leak."
         }
       ],
       "rule": "Keep filesystem-prefix patterns case-sensitive and separate them from case-insensitive personal-name patterns; review matched context to distinguish a public URL segment from a machine-local path.",
@@ -17642,9 +17702,18 @@
       "topic": null,
       "severity": "low",
       "status": "mitigated",
-      "occurrences": 1,
+      "occurrences": 3,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-29",
+          "note": "A curator's turn ended on the output limit before any edit was written. Write decisions to notes before a long edit, then make the edit in one scripted step."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "A curator left an empty checkpoint until writing the module in one pass. The input lists the curator's own re-reads as a check for the run, but does not say how this slip was noticed or report any lost work."
+        }
+      ],
       "rule": "Checkpoint completed checks and findings on disk every few checks or after a finding; do not count an outline with no results as a progress checkpoint.",
       "signature": "A review file exists early, but it still contains only headings after several checks have been completed.",
       "root_cause": "The checkpoint was treated as a one-time file creation rather than a recurring save of completed work.",
@@ -17767,7 +17836,7 @@
       "topic": "observability/missing-or-unverifiable-receipts",
       "severity": "low",
       "status": "mitigated",
-      "occurrences": 5,
+      "occurrences": 9,
       "recurrence_of": null,
       "recurrences": [
         {
@@ -17785,6 +17854,22 @@
         {
           "date": "2026-11-27",
           "note": "A loop's output was clipped by one line; a marker said it was showing 30 of 31 lines, and the curator caught it from the marker. Rule restated: re-run any command whose output shows a clip marker."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "A duplicate check was again piped through a line limit that cut each ranked result after two or three candidates; the missing candidates showed it. One record was judged from the visible part of a page an output filter had clipped. Do not cap a ranked check below the candidates you must read."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "A curator's first view of a review stopped at line 60 of 186 on a size limit, and a help listing was first read through a line cap. The input names the tool's truncation markers as a way the slips in that run were caught, without saying which slips. Read long files in ranges."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "A reviewer's first search of a thread's history again returned a clipped copy of a brief. Not stated in the input: how the clipping was noticed, or any consequence."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "Reviewing another module, a curator ran one search that lost its middle output to the output filter. Not stated in the input: whether any verdict used the clipped output."
         }
       ],
       "rule": "Never grade from a partial read: if a view shows an omission marker or fewer bytes than the file holds, re-read in ranges until it is whole; read each criterion to its last clause, and open every requirement a section claims to satisfy, before writing a verdict on it.",
@@ -18051,9 +18136,14 @@
       "topic": "spec-and-scope/claims-outrun-available-evidence",
       "severity": "low",
       "status": "mitigated",
-      "occurrences": 1,
+      "occurrences": 2,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-29",
+          "note": "Reviewing another module, a curator nearly decided two verdicts on a shared root cause alone, before testing whether the existing record's rule is one the new case's author could have followed. Caught on the curator's own re-reads."
+        }
+      ],
       "rule": "Mark a repeat only after comparing the candidate and canonical for the same mechanism AND the same preventing rule; topic membership or lexical similarity alone never establishes recurrence.",
       "signature": "A taxonomy pass marks same-topic neighbours as repeats even though their mechanisms or preventing rules differ.",
       "root_cause": "Topic membership was used as a proxy for recurrence identity. A shared subject does not establish the same failure mechanism and the same rule that would prevent it.",
@@ -18080,9 +18170,14 @@
       "topic": "spec-and-scope/fix-misses-related-consumers",
       "severity": "medium",
       "status": "mitigated",
-      "occurrences": 1,
+      "occurrences": 2,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-29",
+          "note": "A lead simulated a reviewer's repairs (bytes, structure, gates) before sending them: that proved the text applies cleanly, not that the list was complete, and the property stated of every row was not run over the whole table. One more row was missing; a ten-line script over the table finds it."
+        }
+      ],
       "rule": "When a finding is quantified over every row, close it only on a complete per-row table produced under a written test, and have the reviewer rule on that table; the instances a review lists are samples of the scope, never the scope.",
       "signature": "A finding about every row is treated as closed once the listed cases are fixed, but later reviews name more cases.",
       "root_cause": "The listed instances were used as the scope of closure even though the finding applied to every row.",
@@ -18107,9 +18202,18 @@
       "topic": "delegation/brief-or-plan-left-a-gap",
       "severity": "medium",
       "status": "mitigated",
-      "occurrences": 1,
+      "occurrences": 3,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-29",
+          "note": "A plan reviewer's audit of which tests must depend on the installed stack read a verification table's evidence column and missed a test named in its column of steps to run there; the author, applying the repairs, listed it as a candidate it had not fixed. Audit the run column on its own."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "A plan reviewer, having corrected from a verification table's evidence column to its column of steps a reviewer runs, treated that second column as the whole assignment; a third column names a case neither of the others assigns to any test. Reconciling all three with the exit tests exposed it."
+        }
+      ],
       "rule": "Before sweeping a per-row property, list every place the document makes that kind of promise about a row (acceptance, exit tests, verification or test-level assignments) and sweep all of them; read each row together with the test level the document assigns to it.",
       "signature": "A plan audit says every row reaches its prerequisites, yet a separate section of the same document (a verification or test-level section) assigns some rows to an environment they do not depend on.",
       "root_cause": "Both audits drew row obligations from acceptance cells and exit tests and left out the scenario-to-story assignments in the verification section.",
@@ -18260,9 +18364,18 @@
       "topic": null,
       "severity": "medium",
       "status": "mitigated",
-      "occurrences": 1,
+      "occurrences": 3,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-29",
+          "note": "A whole-file check keyed rows by number, so another table with the same numbers overwrote the target rows in the check. Comparing the assertion with the file showed that the reported change had not occurred."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "A check meant for added log lines scanned the whole file. An older entry quoted a matching pattern, so the assertion stopped the script before it wrote anything."
+        }
+      ],
       "rule": "Bound each parser, assertion, or count to its intended section before matching entries; test that an identical row elsewhere has no effect, and inspect sibling checks for the same fault when it is found.",
       "signature": "A check intended for one table parses or counts the whole document; a legend or a second table matches the same pattern.",
       "root_cause": "Text resemblance was treated as proof of membership in the target section. The match ran before the document was sliced to the relevant heading or table.",
@@ -18287,9 +18400,14 @@
       "topic": "spec-and-scope/records-drift-or-lose-provenance",
       "severity": "low",
       "status": "mitigated",
-      "occurrences": 1,
+      "occurrences": 2,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-29",
+          "note": "In a handoff, an author removed an ellipsis from inside a quotation. Caught by the author's own re-read of each quotation against its page. Rule restated: a quotation is character-exact, or it is a paraphrase without quotation marks."
+        }
+      ],
       "rule": "Keep added punctuation outside verbatim quotes and verify the complete text inside each pair of quotation marks against a contiguous span of the source.",
       "signature": "An exact-span check cannot find the text inside the quotation marks, but finds it when surrounding sentence punctuation is removed.",
       "root_cause": "The punctuation convention for surrounding prose was applied to material meant to remain verbatim.",
@@ -18338,9 +18456,14 @@
       "topic": "tooling-paths/argument-read-as-other-kind",
       "severity": "low",
       "status": "mitigated",
-      "occurrences": 1,
+      "occurrences": 2,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-29",
+          "note": "A review search treated a dash-led query as an option. The command stopped and did not reach the output file; pass the query through the explicit pattern flag."
+        }
+      ],
       "rule": "Pass dash-led search patterns via the search tool's explicit pattern option; treat an option error as a failed check, not as zero matches.",
       "signature": "A search fails with an option error only when the text being searched for starts with a hyphen.",
       "root_cause": "The invocation left the option parser to infer the role of a token whose leading character also introduces switches.",
@@ -18464,9 +18587,18 @@
       "topic": "spec-and-scope/claims-outrun-available-evidence",
       "severity": "low",
       "status": "mitigated",
-      "occurrences": 1,
+      "occurrences": 3,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-29",
+          "note": "A cross-review found clauses the source rows do not state in every one of a curator's ten records (36 finding rows), after the curator's re-read had asked whether each sentence was plausible given its source row, not whether each clause could be pointed to in it. Point to the clause in the source."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "A curator's drafts added details that are not in their sources; the curator found them on its own re-read of each draft against its source before finishing. Rule restated: re-read every drafted sentence against its source."
+        }
+      ],
       "rule": "Compare every factual clause of a generalized record with its source row before validating and remove any claim the row does not state, such as an unstated consequence: a rewrite may drop detail but never add it.",
       "signature": "A generic record states a detail, for example a consequence, that reads naturally but cannot be pointed to in the row it was written from.",
       "root_cause": "The drafted records included factual claims that could not be traced to their source rows.",
@@ -18516,9 +18648,18 @@
       "topic": "false-green/oracle-or-claim-written-from-memory",
       "severity": "medium",
       "status": "mitigated",
-      "occurrences": 1,
+      "occurrences": 3,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-29",
+          "note": "A curator checked each of a reviewer's replacement texts against its source row: applied as written, they would have dropped six facts the rows state, so six became third texts. A replacement that removes an unsupported sentence can also remove a supported one."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "A curator tested a reviewer's replacement texts by asking whether each clause could be pointed to in its source, and found six that dropped a stated fact or added an unstated one, and one more addition in a field no finding covered. Apply the support test to a reviewer's replacement text as well."
+        }
+      ],
       "rule": "Treat a reviewer's suggested fix as unreviewed text: before forwarding it, apply it to a copy, hold it to the same checks as the author's text (its sources, decisions reserved elsewhere, inherited gates), and send any conflict to both reviewer and author for a ruling.",
       "signature": "A review supplies ready-made replacement text for its repairs and the lead forwards it; nobody has applied it to the document and looked at what else changes.",
       "root_cause": "Earlier rounds forwarded exact replacements as supplied. In this round the review did not report the downstream effect of the dependency edits.",
@@ -18545,9 +18686,22 @@
       "topic": "delegation/finished-on-disk-no-reply",
       "severity": "medium",
       "status": "mitigated",
-      "occurrences": 1,
+      "occurrences": 4,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-29",
+          "note": "A final report arrived wrapped in literal shell syntax despite a plain-text instruction. The recipient checked its first and last lines and stripped the wrapper; this time the report text itself was complete."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "A reviewer's final message used a literal shell substitution around a here-document despite a plain-text instruction. The lead saw the wrapper on the first and last lines; the full report was inside, so nothing was lost. The lead now checks both lines of every report for shell syntax."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "A curator's final message arrived as an unexpanded command substitution naming a report file that was never written; its review file was complete. The lead caught it by reading the message's first line and listing the directory."
+        }
+      ],
       "rule": "Paste the report itself into the final message, verify the recipient-visible payload rather than accepting a send confirmation as proof of its contents, and retain any referenced file until the reader confirms receipt.",
       "signature": "A teammate's final message is a command substitution, not prose; the file it names no longer exists; and the teammate's closing text says the full report was sent.",
       "root_cause": "The sent payload contained the unevaluated command, and the author relied on the send confirmation as evidence of receipt of the intended content. The referenced report file was no longer available when the lead checked.",
@@ -18674,9 +18828,14 @@
       "topic": null,
       "severity": "low",
       "status": "open",
-      "occurrences": 1,
+      "occurrences": 2,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-29",
+          "note": "A curator read ordered briefs in parallel, so one could not inform the next. The input reports a draft-to-source re-read for the run, but does not say how the ordering slip was noticed or report an incorrect read that followed."
+        }
+      ],
       "rule": "Read briefs in the required order, resolve any overriding instructions before acting on either brief, and issue governed reads in a later block.",
       "signature": "A call reads an overriding brief in the same parallel block as actions the brief is supposed to govern.",
       "root_cause": "The later reads went out in the same block that retrieved the instructions governing them.",
@@ -18700,9 +18859,14 @@
       "topic": "spec-and-scope/claims-outrun-available-evidence",
       "severity": "low",
       "status": "open",
-      "occurrences": 1,
+      "occurrences": 2,
       "recurrence_of": null,
-      "recurrences": [],
+      "recurrences": [
+        {
+          "date": "2026-11-29",
+          "note": "A spot-check reported three phrases missing from a source page fetched with a 50 KB cap. The fetched size prompted a full fetch, which found all three before anything was written."
+        }
+      ],
       "rule": "Fetch and search the entire current source page before stating that particular text is absent.",
       "signature": "A log says text disappeared from a named page, but a search of the current page finds the disputed wording.",
       "root_cause": "The absence statement did not match the page as checked. The input does not say how the writer checked for the phrase before making the statement.",
@@ -18713,6 +18877,387 @@
         "INC-0082",
         "INC-0658",
         "INC-0657"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "INC-0702",
+      "title": "A plan reviewer's first scan of a verification table counted only ids typed out in a cell and missed a range of ids and three steps named by description",
+      "date": "2026-11-29",
+      "classes": [
+        "detector-fail-open",
+        "spec-and-scope"
+      ],
+      "topic": "detector-fail-open/wrong-parser-or-pattern",
+      "severity": "low",
+      "status": "open",
+      "occurrences": 1,
+      "recurrence_of": null,
+      "recurrences": [],
+      "rule": "Expand every range of ids and every step named by description into ids before classifying the items of a table; a scan that counts only ids typed out in a cell misses the rest.",
+      "signature": "A scan of an assignment table counts only ids spelled out in its cells, while a cell gives a range of ids or names a step by description.",
+      "root_cause": "The scan matched only ids typed out in a cell, so items given as a range of ids or as steps named by description were missed.",
+      "what": "A plan reviewer's first scan of a verification table counted only ids typed out in a cell, and missed a range of ids and three steps named by description. The lead asked for one ruling over the whole table before the next revision; reconciling all three of the table's columns with the milestone exit tests exposed the miss.",
+      "file": "incidents/INC-0702-a-plan-reviewer-s-first-scan-of-a-verification-table-counted.md",
+      "node": "catalog/detector-fail-open/wrong-parser-or-pattern.md",
+      "related": [
+        "INC-0678",
+        "INC-0029"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "INC-0703",
+      "title": "A repair gave two tests the deployment they run on, but the path that reads back the state they assert was outside their dependencies",
+      "date": "2026-11-29",
+      "classes": [
+        "spec-and-scope"
+      ],
+      "topic": "spec-and-scope/missing-or-late-prerequisites",
+      "severity": "medium",
+      "status": "mitigated",
+      "occurrences": 1,
+      "recurrence_of": null,
+      "recurrences": [],
+      "rule": "For each assertion a test makes, check three prerequisites separately: what produces the asserted state, what reads it back, and where the test runs; a repair that supplies one of them does not show that the other two are present.",
+      "signature": "A repair adds the deployment a test runs on, and the test still cannot run, because the path that reads back the state it asserts is not among its dependencies.",
+      "root_cause": "The repair supplied where the tests run, but not what reads back the state they assert; these are separate prerequisites, and the reading path was not among the tests' dependencies.",
+      "what": "During a plan review, a repair added the deployment a test runs on. It did not make two of the tests runnable: each must also read back the state it asserts, and the path that reads that state was outside their dependencies. The gap was found by checking the observer of each asserted state separately from its producer.",
+      "file": "incidents/INC-0703-a-repair-gave-two-tests-the-deployment-they-run-on-but-the-p.md",
+      "node": "catalog/spec-and-scope/missing-or-late-prerequisites.md",
+      "related": [
+        "INC-0297",
+        "INC-0678"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "INC-0704",
+      "title": "A brief named the edge that gives a story its new prerequisite from reading the table, without querying the dependency graph, and the path was wrong",
+      "date": "2026-11-29",
+      "classes": [
+        "spec-and-scope",
+        "delegation"
+      ],
+      "topic": "spec-and-scope/claims-outrun-available-evidence",
+      "severity": "low",
+      "status": "mitigated",
+      "occurrences": 1,
+      "recurrence_of": null,
+      "recurrences": [],
+      "rule": "Take every statement about a path in a dependency graph, such as which edge or stories carry a prerequisite, from a query on the graph, not from reading rows; a check that the prerequisite is reached does not show through what.",
+      "signature": "A brief or note states the edge or path by which an item reaches a prerequisite, and no query of the dependency graph is behind the statement.",
+      "root_cause": "The path was written from reading the table instead of from a query on the dependency graph.",
+      "what": "A lead's brief told the author which edge gives a downstream story its new prerequisite. The lead wrote that path from reading the table and did not query the dependency graph. The path was wrong: the story gains the prerequisite through two other stories. The author's own closure comparison corrected it, and the lead's script confirmed the correction.",
+      "file": "incidents/INC-0704-a-brief-named-the-edge-that-gives-a-story-its-new-prerequisi.md",
+      "node": "catalog/spec-and-scope/claims-outrun-available-evidence.md",
+      "related": [
+        "INC-0679",
+        "INC-0683",
+        "INC-0713"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "INC-0705",
+      "title": "A lead's notes recorded a hash without the bytes it covers, and a verified fact without the command that verified it",
+      "date": "2026-11-29",
+      "classes": [
+        "observability",
+        "spec-and-scope"
+      ],
+      "topic": "observability/missing-or-unverifiable-receipts",
+      "severity": "low",
+      "status": "open",
+      "occurrences": 1,
+      "recurrence_of": null,
+      "recurrences": [],
+      "rule": "Write beside every hash the exact bytes it covers and the command that printed it, and beside every verified fact the command that verified it; where both files exist, verify by comparing them, since a hash in notes is a pointer, not the oracle.",
+      "signature": "A note gives a hash without the exact bytes it covers or the command that printed it, or says a fact was checked without saying how, and a later attempt to repeat the check does not match or cannot be made.",
+      "root_cause": "Both results were recorded without the bytes or the command behind them: the note did not say that the hash excluded the body's last newline, and did not say how the model check was done.",
+      "what": "Seen twice in a lead's notes. In the first case, the notes recorded a hash next to a byte count as the hash of a document's body; the hash covered the body without its last newline, and the byte count included it. At verification the recomputed hash did not match the note, and the cause had to be found before the comparison could be trusted. A byte-for-byte comparison with the expected file found them equal, and three candidate byte ranges were then hashed. In the second case, the notes said a reviewer's model had been checked against the thread's stored record and did not say how. At approval time five local stores and listings were tried, and none shows the model a thread ran under, so the check could not be repeated; the approval rests on the spawn-time record and the earlier check. This was found by trying to repeat the check before writing the status line.",
+      "file": "incidents/INC-0705-a-lead-s-notes-recorded-a-hash-without-the-bytes-it-covers-a.md",
+      "node": "catalog/observability/missing-or-unverifiable-receipts.md",
+      "related": [
+        "INC-0699",
+        "INC-0381",
+        "INC-0510"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "INC-0706",
+      "title": "A lead logged a reviewer's fault on an author's word without opening the review or the page, and a public record repeated the false claim",
+      "date": "2026-11-29",
+      "classes": [
+        "spec-and-scope",
+        "delegation"
+      ],
+      "topic": "spec-and-scope/claims-outrun-available-evidence",
+      "severity": "medium",
+      "status": "mitigated",
+      "occurrences": 1,
+      "recurrence_of": null,
+      "recurrences": [],
+      "rule": "Before logging one teammate's fault on another teammate's word, open the artifact the claim is about, such as the review or the page; an entry that names who erred needs the same evidence as a finding.",
+      "signature": "A log entry that names who erred rests on another teammate's report, and the artifact the claim is about, such as the review or the page, was not opened.",
+      "root_cause": "An entry naming who erred was written on one teammate's word about another, and the artifact the claim was about was not opened, so the entry blamed the wrong role.",
+      "what": "A lead's learnings entry said a reviewer had quoted two vendor phrases that were no longer on the live pages. The lead wrote it from the author's report without opening the review or the page. One phrase is on its page, and three later fetches found it, so the author's absence claim was the error; the other was wording from the draft itself, which the reviewer had quoted in order to dispute it. The entry blamed the wrong role, and a public failure-mode record built from it carried the false claim for four days. A curator comparing a later entry with the public record caught it; the lead then read the review's two findings and the author's log entry.",
+      "file": "incidents/INC-0706-a-lead-logged-a-reviewer-s-fault-on-an-author-s-word-without.md",
+      "node": "catalog/spec-and-scope/claims-outrun-available-evidence.md",
+      "related": [
+        "INC-0657",
+        "INC-0701"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "INC-0707",
+      "title": "A document comparison ran on missing or incorrectly keyed entries",
+      "date": "2026-11-29",
+      "classes": [
+        "identity-and-keying",
+        "detector-fail-open"
+      ],
+      "topic": "identity-and-keying/key-is-a-proxy",
+      "severity": "low",
+      "status": "mitigated",
+      "occurrences": 1,
+      "recurrence_of": null,
+      "recurrences": [],
+      "rule": "Key extracted entries by source ID and assert that the extracted and source ID sets are equal before comparing anything else.",
+      "signature": "One parser omits requirements in other priority forms; another reports mismatches with titles as its keys.",
+      "root_cause": "The requirements parser assumed a single priority syntax. The story parser keyed entries by title rather than source ID.",
+      "what": "The first run of a document recheck had two parser slips: the requirements parser dropped one conditional and one withdrawn entry, and the story parser keyed entries by title and reported false mismatches.",
+      "file": "incidents/INC-0707-a-document-comparison-ran-on-missing-or-incorrectly-keyed-en.md",
+      "node": "catalog/identity-and-keying/key-is-a-proxy.md",
+      "related": [],
+      "evidence": []
+    },
+    {
+      "id": "INC-0708",
+      "title": "A strict JSON read made successful writes look like a failed operation",
+      "date": "2026-11-29",
+      "classes": [
+        "tooling-paths",
+        "observability"
+      ],
+      "topic": "tooling-paths/chain-ran-on-after-failure",
+      "severity": "low",
+      "status": "open",
+      "occurrences": 1,
+      "recurrence_of": null,
+      "recurrences": [],
+      "rule": "Run a brittle read separately from writes; check the listing format before strict parsing, or use a parser that accepts its trailing text.",
+      "signature": "Three write IDs appear before a JSON traceback from the listing that follows them.",
+      "root_cause": "The listing included trailing text after the JSON, and its strict decoder was chained after the writes.",
+      "what": "A listing was piped to a strict JSON parser in the same command as three earlier bookkeeping writes. The parser raised even though the writes had succeeded.",
+      "file": "incidents/INC-0708-a-strict-json-read-made-successful-writes-look-like-a-failed.md",
+      "node": "catalog/tooling-paths/chain-ran-on-after-failure.md",
+      "related": [
+        "INC-0050",
+        "INC-0357"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "INC-0709",
+      "title": "Counting the empty field after a final newline moved an insertion one line late",
+      "date": "2026-11-29",
+      "classes": [
+        "tooling-paths"
+      ],
+      "topic": "tooling-paths/edit-or-match-hit-wrong-bytes",
+      "severity": "low",
+      "status": "open",
+      "occurrences": 1,
+      "recurrence_of": null,
+      "recurrences": [],
+      "rule": "Split text into lines with the terminators retained; do not count the empty field after a final newline as another line.",
+      "signature": "A line scan places an insertion one line after the intended position in a file with a final newline.",
+      "root_cause": "The scan treated the empty field following the final newline as a line.",
+      "what": "A review line scan counted an empty field after the file's final newline as a line, so it put an insertion one line late.",
+      "file": "incidents/INC-0709-counting-the-empty-field-after-a-final-newline-moved-an-inse.md",
+      "node": "catalog/tooling-paths/edit-or-match-hit-wrong-bytes.md",
+      "related": [
+        "INC-0713"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "INC-0710",
+      "title": "A tool deadline returned control before long commands had finished",
+      "date": "2026-11-29",
+      "classes": [
+        "tooling-paths",
+        "stage-timeout"
+      ],
+      "topic": "tooling-paths/tool-defaults-not-target",
+      "severity": "low",
+      "status": "open",
+      "occurrences": 1,
+      "recurrence_of": null,
+      "recurrences": [],
+      "rule": "Set an explicit foreground timeout on a call that may run long, and check that the command has finished before using its output; if the task continues in the background, wait for completion.",
+      "signature": "A tool returns at its time limit before a command has finished; the first output can look complete.",
+      "root_cause": "The checks and foreground calls outlasted the tool's deadline; in the cross-review that deadline was the default. In the curation run the commands cut at the deadline looked complete; the input does not say why.",
+      "what": "In a plan revision run, two read-only checks ran past the tool's time limit and finished in the background. Their first output looked complete but lacked its tail. In a cross-review, two foreground calls ran past the default deadline and were promoted to the background. In a separate curation run, commands cut at the tool's time limit looked complete; the input does not say whether they later finished or whether anyone used the initial output.",
+      "file": "incidents/INC-0710-a-tool-deadline-returned-control-before-long-commands-had-fi.md",
+      "node": "catalog/tooling-paths/tool-defaults-not-target.md",
+      "related": [
+        "INC-0666",
+        "INC-0590",
+        "INC-0469"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "INC-0711",
+      "title": "An anchored insertion put a script statement before the definition it needed",
+      "date": "2026-11-29",
+      "classes": [
+        "tooling-paths"
+      ],
+      "topic": "tooling-paths/edit-or-match-hit-wrong-bytes",
+      "severity": "low",
+      "status": "mitigated",
+      "occurrences": 1,
+      "recurrence_of": null,
+      "recurrences": [],
+      "rule": "Anchor an insertion to the line it must follow rather than the nearest unique text; run the edited script before relying on it.",
+      "signature": "The first run after an anchored insertion stops on an undefined name in the inserted line.",
+      "root_cause": "The insertion landed ahead of the definition it depended on.",
+      "what": "An edit inserted a line in a brief generator above the definition the line needed. The next run stopped on an undefined name. The line was moved and the script was retried once.",
+      "file": "incidents/INC-0711-an-anchored-insertion-put-a-script-statement-before-the-defi.md",
+      "node": "catalog/tooling-paths/edit-or-match-hit-wrong-bytes.md",
+      "related": [],
+      "evidence": []
+    },
+    {
+      "id": "INC-0712",
+      "title": "Import-based validation left bytecode in a shared scratch folder",
+      "date": "2026-11-29",
+      "classes": [
+        "tooling-paths"
+      ],
+      "topic": "tooling-paths/tool-defaults-not-target",
+      "severity": "low",
+      "status": "open",
+      "occurrences": 1,
+      "recurrence_of": null,
+      "recurrences": [],
+      "rule": "Disable bytecode generation in an import-based validator before it imports the files it checks; do not depend on every caller setting a flag.",
+      "signature": "A shared scratch folder contains bytecode from import-based validation, with no single writer identified as its source.",
+      "root_cause": "The validator imported modules and those runs wrote bytecode.",
+      "what": "During a corpus merge, a curator's folder listing showed bytecode again. It came from import-based validation runs and could not be attributed to one writer.",
+      "file": "incidents/INC-0712-import-based-validation-left-bytecode-in-a-shared-scratch-fo.md",
+      "node": "catalog/tooling-paths/tool-defaults-not-target.md",
+      "related": [],
+      "evidence": []
+    },
+    {
+      "id": "INC-0713",
+      "title": "Document figures were written without computing them from the underlying source at the time of writing",
+      "date": "2026-11-29",
+      "classes": [
+        "spec-and-scope",
+        "false-green"
+      ],
+      "topic": "spec-and-scope/records-drift-or-lose-provenance",
+      "severity": "low",
+      "status": "mitigated",
+      "occurrences": 1,
+      "recurrence_of": null,
+      "recurrences": [],
+      "rule": "Compute every reported count, line number, or delta from the underlying file or exact strings before writing it; in a generated brief, insert values computed by the script that writes it.",
+      "signature": "A document states a count, line number or byte delta taken from an earlier computation, typed in, copied from a report header or written before the calculation that produces it.",
+      "root_cause": "The first count was carried over from an earlier script, which counted the empty field after the terminal newline. The second entry used a typed line number and a line count copied from a reviewer's header instead of computing them from the file. The byte delta was written before calculation. The input identifies the second brief entry as repeating the first cause.",
+      "what": "Three entries from the same day are covered here. In the first, a brief used an earlier script's count of lines in a log section. The count treated the empty field after the final newline as a line, making it one too high; the lead recomputed it from the file before sending. In the second, a generated brief gave a typed line number that was one off. The lead's notes also copied a line count of 397 from a reviewer's header, although that review cites lines beyond 397 and the file contains 414 lines. The lead found both by recomputing from the file while writing the next brief generator and replaced both with values computed by the writing script. In a separate review, a byte delta was written as +10 before it was computed; computed, it was +9. The input lists a pre-append assertion among that review's checks and does not say which slip it exposed.",
+      "file": "incidents/INC-0713-document-figures-were-written-without-computing-them-from-th.md",
+      "node": "catalog/spec-and-scope/records-drift-or-lose-provenance.md",
+      "related": [
+        "INC-0626",
+        "INC-0198",
+        "INC-0070",
+        "INC-0709",
+        "INC-0704"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "INC-0714",
+      "title": "Drafts and citations were written without the reads they depended on",
+      "date": "2026-11-29",
+      "classes": [
+        "spec-and-scope",
+        "false-green"
+      ],
+      "topic": "spec-and-scope/claims-outrun-available-evidence",
+      "severity": "low",
+      "status": "open",
+      "occurrences": 1,
+      "recurrence_of": null,
+      "recurrences": [],
+      "rule": "Read the candidate records before drafting, open a record's page before citing it or listing it as related, and complete the reads an evidence cell claims before writing it; search results and rule summaries are not the page.",
+      "signature": "A draft cites a record, or an evidence cell lists a file as read, when its author has seen only a search-result line, a rule line, or some of the records in the file.",
+      "root_cause": "Drafting preceded the candidate reads, and one citation preceded reading the record's page. The review's evidence cells listed topic files after only some of their records had been read. Five related-record IDs had been seen as rule summaries, not as pages.",
+      "what": "Seen in the runs of two curators working in the same batch; this record covers both. The first curator, while drafting, cited one existing record from a search-result line before its page was read, and read the candidate records only after its drafts existed. Reviewing another module, the same curator at first listed topic files as read in its evidence cells when only some of the records in them had been read. The second curator had seen five of its related-record ids only as rule lines, not as pages.",
+      "file": "incidents/INC-0714-drafts-and-citations-were-written-without-the-reads-they-dep.md",
+      "node": "catalog/spec-and-scope/claims-outrun-available-evidence.md",
+      "related": [
+        "INC-0691",
+        "INC-0658",
+        "INC-0666"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "INC-0715",
+      "title": "An author ran a read-only version-control command to make a baseline copy although its brief says the author does not run version control",
+      "date": "2026-11-29",
+      "classes": [
+        "delegation"
+      ],
+      "topic": "delegation/order-collides-with-rule-or-guard",
+      "severity": "low",
+      "status": "open",
+      "occurrences": 1,
+      "recurrence_of": null,
+      "recurrences": [],
+      "rule": "When a brief says you do not run version control, make your baseline by copying the file to scratch before the first edit and diff against that copy; a read-only version-control command is still one the brief rules out.",
+      "signature": "An author whose brief says it does not run version control runs a read-only version-control command to make a baseline copy during a revision.",
+      "root_cause": "The author ran a prohibited version-control command to make a baseline copy. The recorded alternative is to copy the file to scratch before the first edit and diff against that copy. The input does not say why the author chose the command.",
+      "what": "During one revision run, an author ran a read-only version-control command to make a baseline copy, although the brief says the author does not run version control. It was one of five slips recorded for that run.",
+      "file": "incidents/INC-0715-an-author-ran-a-read-only-version-control-command-to-make-a.md",
+      "node": "catalog/delegation/order-collides-with-rule-or-guard.md",
+      "related": [
+        "INC-0489"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "INC-0716",
+      "title": "A handoff quoted a status word the author was forbidden to write",
+      "date": "2026-11-29",
+      "classes": [
+        "delegation",
+        "spec-and-scope"
+      ],
+      "topic": "delegation/order-collides-with-rule-or-guard",
+      "severity": "low",
+      "status": "open",
+      "occurrences": 1,
+      "recurrence_of": null,
+      "recurrences": [],
+      "rule": "Scan the handoff for forbidden words after every edit, including words inside quotations.",
+      "signature": "A handoff includes a forbidden status word inside a quotation.",
+      "root_cause": "The forbidden word appeared inside a quotation in the handoff. The input does not say why the author included it.",
+      "what": "In one revision run, a handoff bullet quoted a status word that the brief forbade the author to write. The author's final forbidden-word scan caught it.",
+      "file": "incidents/INC-0716-a-handoff-quoted-a-status-word-the-author-was-forbidden-to-w.md",
+      "node": "catalog/delegation/order-collides-with-rule-or-guard.md",
+      "related": [
+        "INC-0655",
+        "INC-0686"
       ],
       "evidence": []
     }

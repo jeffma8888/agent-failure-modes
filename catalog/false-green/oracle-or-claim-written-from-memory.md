@@ -6,7 +6,7 @@
 
 **Rule:** Bind every oracle, locator, identifier and behavior claim to its source of truth at the installed or pinned version: cite the line that renders or defines it and search for each name. Treat a fix or review claim as a new claim to verify, and review independently by deriving your own list before reading the author's. Run a new root green on unchanged code before any mutation.
 
-14 incidents, 16 occurrences. Ordered by occurrences, then severity, then id.
+14 incidents, 18 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -17,6 +17,14 @@
 - **Recurrences:**
   - 2026-11-25 - A research reviewer counted ten partner hosts on a page that lists eleven; the author read the fetched page instead of copying the review's number. A reviewer's fact about a source page is a hypothesis to verify, as with framework behaviour.
   - 2026-11-25 - A reviewer attributed a changelog fact to the newest release, and the lead copied that attribution into a revision brief and long-term memory without opening the release page; the author's fetch showed it shipped several releases earlier.
+
+### [INC-0694](../../incidents/INC-0694-a-pre-relay-simulation-found-an-unlisted-capability-in-one-r.md) - A pre-relay simulation found an unlisted capability in one review amendment and gate changes for thirteen stories from dependency edits
+- occurrences 3, severity medium, status mitigated
+- **Signature:** A review supplies ready-made replacement text for its repairs and the lead forwards it; nobody has applied it to the document and looked at what else changes.
+- **Rule:** Treat a reviewer's suggested fix as unreviewed text: before forwarding it, apply it to a copy, hold it to the same checks as the author's text (its sources, decisions reserved elsewhere, inherited gates), and send any conflict to both reviewer and author for a ruling.
+- **Recurrences:**
+  - 2026-11-29 - A curator checked each of a reviewer's replacement texts against its source row: applied as written, they would have dropped six facts the rows state, so six became third texts. A replacement that removes an unsupported sentence can also remove a supported one.
+  - 2026-11-29 - A curator tested a reviewer's replacement texts by asking whether each clause could be pointed to in its source, and found six that dropped a stated fact or added an unstated one, and one more addition in a field no finding covered. Apply the support test to a reviewer's replacement text as well.
 
 ### [INC-0523](../../incidents/INC-0523-three-test-roots-by-three-authors-used-the-same-guessed-loca.md) - Three test roots by three authors used the same guessed locator for a generated field that the installed library does not render
 - occurrences 2, severity medium, status mitigated
@@ -59,11 +67,6 @@
 - occurrences 1, severity medium, status mitigated
 - **Signature:** A cited URL has no fetch behind it in the current revision, and the link returns 404.
 - **Rule:** Fetch every URL before you cite it or hand it to anyone, and copy it from the page that loaded; quote only text from a fetch made in the revision that cites it. A remembered or reconstructed route is a guess, and so is wording from an earlier visit.
-
-### [INC-0694](../../incidents/INC-0694-a-pre-relay-simulation-found-an-unlisted-capability-in-one-r.md) - A pre-relay simulation found an unlisted capability in one review amendment and gate changes for thirteen stories from dependency edits
-- occurrences 1, severity medium, status mitigated
-- **Signature:** A review supplies ready-made replacement text for its repairs and the lead forwards it; nobody has applied it to the document and looked at what else changes.
-- **Rule:** Treat a reviewer's suggested fix as unreviewed text: before forwarding it, apply it to a copy, hold it to the same checks as the author's text (its sources, decisions reserved elsewhere, inherited gates), and send any conflict to both reviewer and author for a ruling.
 
 ### [INC-0455](../../incidents/INC-0455-a-provenance-check-that-the-generator-can-never-satisfy-the.md) - A provenance check that the generator can never satisfy: the zero parent id on every snapshot
 - occurrences 1, severity low, status fixed

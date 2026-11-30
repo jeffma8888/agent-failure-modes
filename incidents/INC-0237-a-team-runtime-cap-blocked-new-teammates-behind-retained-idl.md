@@ -6,7 +6,7 @@ classes: [delegation, concurrency]
 severity: medium
 status: fixed
 topic: delegation/stalled-behind-one-owner-or-decision
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0237 - A team runtime cap blocked new teammates behind retained idle ones
@@ -42,6 +42,12 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 ## Transferable rule
 
 > Release then close the longest idle teammate to free a slot; prefer larger batches over more teammates
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A close command for three finished threads printed retention reasons and closed none. Reading the output exposed the refusal; each thread had to be released before it could close.
 
 ## Related
 

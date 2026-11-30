@@ -8,7 +8,7 @@ A time or load limit, not the work, decides the outcome. A hard cap beneath your
 
 **You are probably here if:** Work dies at a repeatable duration, passes alone but times out in a suite, or never starts because a load or deadline gate refuses it.
 
-39 incidents filed here (39 occurrences); 10 more filed elsewhere are also tagged stage-timeout.
+39 incidents filed here (39 occurrences); 11 more filed elsewhere are also tagged stage-timeout.
 
 ## Topics
 
@@ -37,7 +37,7 @@ Filed in this class but in none of its topics.
 
 ## Also tagged stage-timeout
 
-10 incidents filed under another home class also carry this class. Listed by the node where they live:
+11 incidents filed under another home class also carry this class. Listed by the node where they live:
 
 - [false-green/red-for-the-wrong-reason](../false-green/red-for-the-wrong-reason.md): INC-0236, INC-0291
 - [checkpoint](../checkpoint/README.md): INC-0006
@@ -47,6 +47,7 @@ Filed in this class but in none of its topics.
 - [observability/misleading-metrics-and-status](../observability/misleading-metrics-and-status.md): INC-0007
 - [observability/missing-or-unverifiable-receipts](../observability/missing-or-unverifiable-receipts.md): INC-0444
 - [spec-and-scope/requirements-and-limits-collide](../spec-and-scope/requirements-and-limits-collide.md): INC-0071
+- [tooling-paths/tool-defaults-not-target](../tooling-paths/tool-defaults-not-target.md): INC-0710
 - [verdict-token](../verdict-token/README.md): INC-0005
 
 ## Practices touching this class

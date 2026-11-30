@@ -6,9 +6,16 @@
 
 **Rule:** Compute counts from structured sources (runner summary lines, parsed tables, the exact bytes executed) with the same formula as the earlier record, reconcile by item identity rather than totals, and cross-check any count by a second method before it reaches a verdict.
 
-7 incidents, 9 occurrences. Ordered by occurrences, then severity, then id.
+7 incidents, 10 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
+
+### [INC-0252](../../incidents/INC-0252-a-word-grep-reported-a-failure-in-a-passing-log.md) - A word grep reported a failure in a passing log
+- occurrences 2, severity medium, status fixed
+- **Signature:** A test title contained the word.
+- **Rule:** Count failures from runner summary lines, never from a word match
+- **Recurrences:**
+  - 2026-11-29 - A check tally counted 15 occurrences of the success word for 14 questions because another output line also contained it. The mismatch with the number of questions exposed the overcount. Count only the checker's result lines.
 
 ### [INC-0259](../../incidents/INC-0259-sum-every-runner-the-earlier-record-summed.md) - Sum every runner the earlier record summed
 - occurrences 2, severity medium, status fixed
@@ -28,11 +35,6 @@
 - occurrences 1, severity medium, status fixed
 - **Signature:** Totals matched while the contents differed.
 - **Rule:** Explain a count change by file identity, not by totals.
-
-### [INC-0252](../../incidents/INC-0252-a-word-grep-reported-a-failure-in-a-passing-log.md) - A word grep reported a failure in a passing log
-- occurrences 1, severity medium, status fixed
-- **Signature:** A test title contained the word.
-- **Rule:** Count failures from runner summary lines, never from a word match
 
 ### [INC-0310](../../incidents/INC-0310-a-coverage-ledger-keyed-on-report-names-missed-a-scoped-run.md) - A coverage ledger keyed on report names missed a scoped run of the exact bytes
 - occurrences 1, severity medium, status fixed

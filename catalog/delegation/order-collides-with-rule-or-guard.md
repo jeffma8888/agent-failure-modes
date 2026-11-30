@@ -6,7 +6,7 @@
 
 **Rule:** Before issuing an order, read it against the executor's tool rules and permission ceiling and the guards or digest pins of every command and file it names; a ruling never overrides those rules, a shared service restart belongs to its owner, and the rules you write for teammates bind your own shell too.
 
-8 incidents, 8 occurrences. Ordered by occurrences, then severity, then id.
+10 incidents, 10 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -49,3 +49,13 @@
 - occurrences 1, severity low, status mitigated
 - **Signature:** The target named in the order was on the list of targets the named command refuses.
 - **Rule:** Before naming a target in an order, read the guards of every command you name against that target.
+
+### [INC-0715](../../incidents/INC-0715-an-author-ran-a-read-only-version-control-command-to-make-a.md) - An author ran a read-only version-control command to make a baseline copy although its brief says the author does not run version control
+- occurrences 1, severity low, status open
+- **Signature:** An author whose brief says it does not run version control runs a read-only version-control command to make a baseline copy during a revision.
+- **Rule:** When a brief says you do not run version control, make your baseline by copying the file to scratch before the first edit and diff against that copy; a read-only version-control command is still one the brief rules out.
+
+### [INC-0716](../../incidents/INC-0716-a-handoff-quoted-a-status-word-the-author-was-forbidden-to-w.md) - A handoff quoted a status word the author was forbidden to write
+- occurrences 1, severity low, status open
+- **Signature:** A handoff includes a forbidden status word inside a quotation.
+- **Rule:** Scan the handoff for forbidden words after every edit, including words inside quotations.

@@ -8,7 +8,7 @@ An identifier or claim binds data, approval or ownership to the wrong object or 
 
 **You are probably here if:** A lookup lands on the wrong thing: one identical reason across many inputs, entries vanish, a new id was already taken, a revision is tied to the wrong commit.
 
-37 incidents filed here (39 occurrences); 20 more filed elsewhere are also tagged identity-and-keying.
+38 incidents filed here (40 occurrences); 20 more filed elsewhere are also tagged identity-and-keying.
 
 ## Topics
 
@@ -19,7 +19,7 @@ n = occurrences: incidents filed in the topic plus their repeats.
 | A file-replacement (supersession) record is refused or claims too much | A record saying which file replaces which is refused or over-claims: duplicate edge, more edges than approved, name outside its family, old path in pending form, old digest not on main, unsorted list. | 12 | [replacement-record-malformed](replacement-record-malformed.md) |
 | A newly minted id or name collides with one already in use | A new id, batch name, enum name or short key turns out to be taken: entries vanish, a branch already exists, a cache serves another record's data, a refused id is reissued, a status silently narrows. | 10 | [new-id-already-taken](new-id-already-taken.md) |
 | An approval or activation names the wrong commit or line of history | A gate tying a revision to its approval refuses or wrongly passes: the named commit is not an ancestor, predates what it approves, is HEAD mid-merge, precedes review; a merge leaves activation due. | 9 | [approval-names-wrong-commit](approval-names-wrong-commit.md) |
-| A name, path string or digest stands in for the real identity, drifts | Two values that must agree were typed separately (display name vs model id, two spellings of one path, digest vs its path, commit order from memory); a proof omits a dimension; one field, many facts. | 7 | [key-is-a-proxy](key-is-a-proxy.md) |
+| A name, path string or digest stands in for the real identity, drifts | Two values that must agree were typed separately (display name vs model id, two spellings of one path, digest vs its path, commit order from memory); a proof omits a dimension; one field, many facts. | 8 | [key-is-a-proxy](key-is-a-proxy.md) |
 
 ## Class-level incidents
 

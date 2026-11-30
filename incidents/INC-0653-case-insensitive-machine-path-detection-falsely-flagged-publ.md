@@ -6,7 +6,7 @@ classes: [detector-fail-closed]
 severity: low
 status: mitigated
 topic: null
-occurrences: 2
+occurrences: 3
 ---
 
 # INC-0653 - Case-insensitive machine-path detection falsely flagged public API user URLs
@@ -45,9 +45,10 @@ The two hits were inspected and found to be public URL paths rather than machine
 
 ## Recurrences
 
-Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
 
 - 2026-11-26 - In a requirements-document review, a case-insensitive scan for a company name matched an ordinary word. Reading each hit showed no leak, and the reviewer caught it before any finding was reported; every scan hit is read before it is reported.
+- 2026-11-29 - A provenance search flagged an ordinary word that was also on its pattern list. The command stopped before reaching the output file; examine each hit in context before treating it as a leak.
 
 ## Related
 

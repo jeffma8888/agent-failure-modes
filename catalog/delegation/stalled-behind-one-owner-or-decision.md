@@ -6,14 +6,16 @@
 
 **Rule:** Split what can proceed from what must wait. Discriminators: sign the stable re-checked part of a document and name what stays held; separate apply-now amendments from author-decides; start the red phase while a recheck runs; redo a mechanical merge yourself and prove the delta path by path; release idle teammates to free slots; dispatch gated runs the moment the window opens.
 
-7 incidents, 7 occurrences. Ordered by occurrences, then severity, then id.
+7 incidents, 8 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
 ### [INC-0237](../../incidents/INC-0237-a-team-runtime-cap-blocked-new-teammates-behind-retained-idl.md) - A team runtime cap blocked new teammates behind retained idle ones
-- occurrences 1, severity medium, status fixed
+- occurrences 2, severity medium, status fixed
 - **Signature:** The cap was reached with idle teammates that could not be closed.
 - **Rule:** Release then close the longest idle teammate to free a slot; prefer larger batches over more teammates
+- **Recurrences:**
+  - 2026-11-29 - A close command for three finished threads printed retention reasons and closed none. Reading the output exposed the refusal; each thread had to be released before it could close.
 
 ### [INC-0277](../../incidents/INC-0277-sign-the-stable-re-checked-part-of-a-design-addendum-instead.md) - Sign the stable re-checked part of a design addendum instead of waiting
 - occurrences 1, severity medium, status fixed

@@ -14,7 +14,7 @@ recurrence_of: INC-0357
 
 **Catalog:** [root](../catalog/README.md) / [tooling-paths](../catalog/tooling-paths/README.md) / [A shell chain ran on after a failed step, or a refusal sank safe steps](../catalog/tooling-paths/chain-ran-on-after-failure.md)
 
-> **Recurrence of [INC-0357](./INC-0357-a-landing-helper-piped-a-guarded-commit-into-a-formatter-so.md).** This record repeats an earlier failure and is kept for history; INC-0357 is the canonical record (3 occurrences in total) and carries the rule to apply.
+> **Recurrence of [INC-0357](./INC-0357-a-landing-helper-piped-a-guarded-commit-into-a-formatter-so.md).** This record repeats an earlier failure and is kept for history; INC-0357 is the canonical record (4 occurrences in total) and carries the rule to apply.
 
 **Cost:** None: the tests happened to pass, so nothing bad shipped; the gate was simply not a gate.
 

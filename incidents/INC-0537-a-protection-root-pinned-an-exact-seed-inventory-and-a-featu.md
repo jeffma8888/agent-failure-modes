@@ -6,7 +6,7 @@ classes: [test-isolation]
 severity: low
 status: mitigated
 topic: test-isolation/assertion-wider-than-contract
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0537 - A protection root pinned an exact seed inventory, and a feature row that grew the seed turned it red
@@ -42,6 +42,12 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 ## Transferable rule
 
 > A root that pins an exact inventory should derive it from the source declarations and fail closed on a shape change; a right-reason red from legitimate growth is fixed by a reviewed successor, never by the implementer editing the test.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A cross-review verifier stopped on a hand-counted field total. Derive its expected total from the declared fields instead of entering it separately.
 
 ## Related
 

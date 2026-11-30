@@ -6,7 +6,7 @@ classes: [false-green, spec-and-scope]
 severity: medium
 status: fixed
 topic: false-green/check-satisfied-by-unrelated-cause
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0642 - A quote check passed on the collector's own annotations because it only asked whether the text appeared anywhere in the capture file
@@ -42,6 +42,12 @@ Checked: the page was re-fetched and the claims compared with its wording. Not c
 ## Transferable rule
 
 > Keep verbatim captures and collector notes in visibly separate blocks, and grade every quote against the verbatim block only; a match anywhere in a capture file is not a match in the source.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A quotation-coverage count mixed a tool diagnostic in quotation marks with quotations from a document. Classify spans by their source before counting them. Not stated in the input: how the mixed count was noticed.
 
 ## Related
 

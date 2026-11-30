@@ -6,7 +6,7 @@ classes: [tooling-paths, checkpoint]
 severity: low
 status: fixed
 topic: tooling-paths/chain-ran-on-after-failure
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0050 - Bundling safe local steps with an approval-gated step loses the local steps when the gate refuses
@@ -42,6 +42,12 @@ The refusal message said the command was refused, and a status check showed noth
 ## Transferable rule
 
 > Never bundle unattended-safe steps with a step that needs a human's approval. Split the chain at the approval boundary so a refusal costs only the gated step.
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A compound publish command expired unrun when a whole-command push guard matched an unrelated option in the trailing readback. The refusal named the rule; a state check before retrying found nothing staged or committed. Run the push on its own.
 
 ## Related
 

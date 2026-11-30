@@ -6,7 +6,7 @@
 
 **Rule:** Prove extraction and classification against actual-format records, malformed input and adversarial decoys inside the full failure boundary; require plausible parsed values and the exact intended output evidence before trusting silence or a match.
 
-9 incidents, 13 occurrences. Ordered by occurrences, then severity, then id.
+10 incidents, 15 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -27,9 +27,11 @@
   - 2026-11-27 - While curating records, an extraction pattern stopped at the hyphens in file names and printed nothing. The curator read the empty output as a failed extraction, not as zero matches. Rule restated: check an extraction's empty output against a line that must match.
 
 ### [INC-0029](../../incidents/INC-0029-when-a-check-reports-missing-content-the-extractor-is-the-fi.md) - When a check reports missing content, the extractor is the first suspect
-- occurrences 1, severity high, status fixed
+- occurrences 2, severity high, status fixed
 - **Signature:** The reported-missing content forms a clean PREFIX plus SUFFIX of the whole, instead of being scattered through the middle. Two different ways of counting the same units disagree.
 - **Rule:** When a check reports missing content, suspect the extractor before the artifact: a false negative about content points at a destructive remedy. Count the units two ways (strict pattern versus loose structural) and let disagreement indict the measurement. Read the real format off disk before writing any repair, and never grade delegated work by a runner's success ledger.
+- **Recurrences:**
+  - 2026-11-29 - A plan reviewer's quotation checker missed citations separated from their quotation by prose; a mismatch between the count of quotations found and the count checked stopped the append. Rule restated: assert that a checker covered every item before trusting its pass.
 
 ### [INC-0077](../../incidents/INC-0077-keeping-an-error-prefix-did-not-keep-the-downstream-classifi.md) - Keeping an error prefix did not keep the downstream classification, and a free-text reason could carry markers or secrets
 - occurrences 1, severity high, status mitigated
@@ -60,3 +62,8 @@
 - occurrences 1, severity low, status mitigated
 - **Signature:** A router's first-ranked topic shares a word with the record (a word such as label, memory or fix), but the topic's go-here-if line describes a different mechanism.
 - **Rule:** Treat a lexical router's first hit as a candidate: read the topic's admission criterion and compare it with the record's mechanism before assigning the topic.
+
+### [INC-0702](../../incidents/INC-0702-a-plan-reviewer-s-first-scan-of-a-verification-table-counted.md) - A plan reviewer's first scan of a verification table counted only ids typed out in a cell and missed a range of ids and three steps named by description
+- occurrences 1, severity low, status open
+- **Signature:** A scan of an assignment table counts only ids spelled out in its cells, while a cell gives a range of ids or names a step by description.
+- **Rule:** Expand every range of ids and every step named by description into ids before classifying the items of a table; a scan that counts only ids typed out in a cell misses the rest.

@@ -6,7 +6,7 @@
 
 **Rule:** Never let a tool guess what a token is: pass each item once in its one explicit form, check which name and options the runner actually takes before briefing a run, treat a selection error before any test as 'not run'; a tool that cannot tell must fail closed, never create or copy by guess.
 
-12 incidents, 12 occurrences. Ordered by occurrences, then severity, then id.
+12 incidents, 13 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -24,6 +24,13 @@
 - **Rule:** A runner selection error before any test is not run, never a red; briefs name the base row.
 - **Recurrences:**
   - [INC-0604](../../incidents/INC-0604-a-row-runner-selected-by-family-while-the-brief-named-a-revi.md) - 2026-11-04 - A row runner selected by family while the brief named a revision, so the run stopped before the harness
+
+### [INC-0687](../../incidents/INC-0687-a-dash-led-search-pattern-was-interpreted-as-an-option.md) - A dash-led search pattern was interpreted as an option
+- occurrences 2, severity low, status mitigated
+- **Signature:** A search fails with an option error only when the text being searched for starts with a hyphen.
+- **Rule:** Pass dash-led search patterns via the search tool's explicit pattern option; treat an option error as a failed check, not as zero matches.
+- **Recurrences:**
+  - 2026-11-29 - A review search treated a dash-led query as an option. The command stopped and did not reach the output file; pass the query through the explicit pattern flag.
 
 ### [INC-0137](../../incidents/INC-0137-a-database-adapter-created-an-absent-database-even-with-sche.md) - A database adapter created an absent database even with schema push disabled
 - occurrences 1, severity medium, status fixed
@@ -54,8 +61,3 @@
 - occurrences 1, severity low, status mitigated
 - **Signature:** A runner cannot run one case, so people ask for private drivers.
 - **Rule:** A second request for a part-row driver means the runner needs a case filter; until it has one, ask for each sanction.
-
-### [INC-0687](../../incidents/INC-0687-a-dash-led-search-pattern-was-interpreted-as-an-option.md) - A dash-led search pattern was interpreted as an option
-- occurrences 1, severity low, status mitigated
-- **Signature:** A search fails with an option error only when the text being searched for starts with a hyphen.
-- **Rule:** Pass dash-led search patterns via the search tool's explicit pattern option; treat an option error as a failed check, not as zero matches.

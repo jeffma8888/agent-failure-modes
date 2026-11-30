@@ -6,7 +6,7 @@ classes: [delegation, spec-and-scope]
 severity: medium
 status: mitigated
 topic: delegation/brief-or-plan-left-a-gap
-occurrences: 1
+occurrences: 3
 ---
 
 # INC-0678 - A per-row prerequisite sweep read acceptance cells and exit tests but not the section that assigns each row its test level
@@ -42,6 +42,13 @@ Checked: the author's re-read exposed the omitted verification section, and read
 ## Transferable rule
 
 > Before sweeping a per-row property, list every place the document makes that kind of promise about a row (acceptance, exit tests, verification or test-level assignments) and sweep all of them; read each row together with the test level the document assigns to it.
+
+## Recurrences
+
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A plan reviewer's audit of which tests must depend on the installed stack read a verification table's evidence column and missed a test named in its column of steps to run there; the author, applying the repairs, listed it as a candidate it had not fixed. Audit the run column on its own.
+- 2026-11-29 - A plan reviewer, having corrected from a verification table's evidence column to its column of steps a reviewer runs, treated that second column as the whole assignment; a third column names a case neither of the others assigns to any test. Reconciling all three with the exit tests exposed it.
 
 ## Related
 

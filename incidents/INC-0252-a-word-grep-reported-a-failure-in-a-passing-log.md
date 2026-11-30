@@ -6,7 +6,7 @@ classes: [false-green, observability]
 severity: medium
 status: fixed
 topic: false-green/count-or-total-computed-wrong
-occurrences: 1
+occurrences: 2
 ---
 
 # INC-0252 - A word grep reported a failure in a passing log
@@ -42,6 +42,12 @@ Checked by the person who reported it. Not checked: whether the new rule prevent
 ## Transferable rule
 
 > Count failures from runner summary lines, never from a word match
+
+## Recurrences
+
+Occurrences: 2. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A check tally counted 15 occurrences of the success word for 14 questions because another output line also contained it. The mismatch with the number of questions exposed the overcount. Count only the checker's result lines.
 
 ## Related
 

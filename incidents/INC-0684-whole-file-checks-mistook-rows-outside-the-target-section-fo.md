@@ -6,7 +6,7 @@ classes: [detector-fail-closed, false-green, tooling-paths]
 severity: medium
 status: mitigated
 topic: null
-occurrences: 1
+occurrences: 3
 ---
 
 # INC-0684 - Whole-file checks mistook rows outside the target section for evidence
@@ -42,6 +42,13 @@ The legend, duplicate-key assertion, log table, and independent row tally locate
 ## Transferable rule
 
 > Bound each parser, assertion, or count to its intended section before matching entries; test that an identical row elsewhere has no effect, and inspect sibling checks for the same fault when it is found.
+
+## Recurrences
+
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A check meant for added log lines scanned the whole file. An older entry quoted a matching pattern, so the assertion stopped the script before it wrote anything.
+- 2026-11-29 - A whole-file check keyed rows by number, so another table with the same numbers overwrote the target rows in the check. Comparing the assertion with the file showed that the reported change had not occurred.
 
 ## Related
 

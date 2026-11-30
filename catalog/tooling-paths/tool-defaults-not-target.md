@@ -6,7 +6,7 @@
 
 **Rule:** Pin tools by absolute path and verify each wrapper, launch form and config exists and behaves as assumed in THIS shell before relying on it; close gates only through the canonical entry; read the tool's error stream and name the failure class before attributing a failure to the target.
 
-11 incidents, 13 occurrences. Ordered by occurrences, then severity, then id.
+13 incidents, 15 occurrences. Ordered by occurrences, then severity, then id.
 
 ## Incidents
 
@@ -67,3 +67,13 @@
 - occurrences 1, severity low, status mitigated
 - **Signature:** Every item in a bulk fetch fails at command dispatch before any source can be retrieved.
 - **Rule:** Before batching a new CLI invocation, run one representative request through the exact dispatch path and verify the intended result; do not multiply an untested command route.
+
+### [INC-0710](../../incidents/INC-0710-a-tool-deadline-returned-control-before-long-commands-had-fi.md) - A tool deadline returned control before long commands had finished
+- occurrences 1, severity low, status open
+- **Signature:** A tool returns at its time limit before a command has finished; the first output can look complete.
+- **Rule:** Set an explicit foreground timeout on a call that may run long, and check that the command has finished before using its output; if the task continues in the background, wait for completion.
+
+### [INC-0712](../../incidents/INC-0712-import-based-validation-left-bytecode-in-a-shared-scratch-fo.md) - Import-based validation left bytecode in a shared scratch folder
+- occurrences 1, severity low, status open
+- **Signature:** A shared scratch folder contains bytecode from import-based validation, with no single writer identified as its source.
+- **Rule:** Disable bytecode generation in an import-based validator before it imports the files it checks; do not depend on every caller setting a flag.

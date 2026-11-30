@@ -6,7 +6,7 @@ classes: [spec-and-scope]
 severity: low
 status: mitigated
 topic: spec-and-scope/claims-outrun-available-evidence
-occurrences: 1
+occurrences: 3
 ---
 
 # INC-0692 - A rewrite of private notes into generic records added five details that the source rows do not contain
@@ -42,6 +42,13 @@ Checked: the curator re-read each record against its row and removed five detail
 ## Transferable rule
 
 > Compare every factual clause of a generalized record with its source row before validating and remove any claim the row does not state, such as an unstated consequence: a rewrite may drop detail but never add it.
+
+## Recurrences
+
+Occurrences: 3. Repeats of this failure are recorded here instead of as new incidents.
+
+- 2026-11-29 - A cross-review found clauses the source rows do not state in every one of a curator's ten records (36 finding rows), after the curator's re-read had asked whether each sentence was plausible given its source row, not whether each clause could be pointed to in it. Point to the clause in the source.
+- 2026-11-29 - A curator's drafts added details that are not in their sources; the curator found them on its own re-read of each draft against its source before finishing. Rule restated: re-read every drafted sentence against its source.
 
 ## Related
 
